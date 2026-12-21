@@ -43,6 +43,9 @@ jobs:
       - name: Build Astro site
         run: bun run build
 
+      - name: Check generated pages and internal links
+        run: bun test
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

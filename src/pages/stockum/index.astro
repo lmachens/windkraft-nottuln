@@ -1,0 +1,83 @@
+---
+import Default from '../../layouts/Default.astro';
+import Chapters from '../../components/Chapters.astro';
+import { sources } from '../../data/updates';
+import StockumTimeline from '../../components/StockumTimeline.astro';
+---
+<Default title="Windpark Stockum: Planung, Vorbescheid und Klage | Nottuln" description="Warum von sechs, sieben und acht Anlagen die Rede ist. Die Planung der Stadtwerke Münster, die Stellungnahme des Kreises und was über den Genehmigungsantrag bekannt ist.">
+  <article class="reader">
+    <h1>Wie weit ist der Windpark Stockum?</h1>
+    <p class="lead">Die Stadtwerke Münster planen sechs Windräder. Ein Vorbescheid liegt nach ihren Angaben vor. Er erlaubt noch keinen Bau. Ob der vollständige Genehmigungsantrag beim Kreis eingegangen ist, geht aus den hier verlinkten Quellen nicht hervor.</p>
+    <p class="stamp">Stand: <time datetime="2026-12-18">18. Dezember 2026</time> · Höhenvergleich ergänzt am 19. Dezember 2026 · <a href="/anlagen/#kartenansicht">Frühere Planung: ungefähre Lage auf der Karte</a></p>
+    <nav class="jump-list" aria-label="Fragen zu Stockum"><a href="#versprechen">Strom und Geld im Faktencheck</a><a href="/betroffenheit/#wohnlage">Was bedeutet das für mein Haus?</a><a href="/betroffenheit/#mitreden">Wie kann ich mitreden?</a></nav>
+    <Chapters items={[["anzahl","Sechs, sieben oder acht?"],["anlagentyp","Typ und Höhe"],["verlauf","Chronologie"],["vorbescheid","Vorbescheid"],["klage","Klage"],["antrag","Antrag und Zeitplan"],["versprechen","Angaben der Stadtwerke"]]} />
+    <section id="anzahl">
+      <h2>Sechs, sieben oder acht?</h2>
+      <p>Wer von acht Anlagen spricht, kann eine frühere Planung meinen. Wer die heutige Projektseite liest, findet sechs. Entscheidend ist, auf welchen Zeitpunkt und welches Dokument sich eine Zahl bezieht.</p>
+      <StockumTimeline />
+      <p>Das sind verschiedene Stände derselben Planung. Die Zahl sechs ist weder eine Zahl genehmigter Anlagen noch ein Nachweis über den Inhalt eines eingereichten Antrags.</p>
+    </section>
+    <section id="anlagentyp">
+      <h2>Wie hoch sollen die sechs Windräder werden?</h2>
+      <p>Die <a href={sources.project}>Stadtwerke Münster</a> nennen auf ihrer Projektseite sechs Windräder, aber weder einen Anlagentyp noch die Maße der Rotoren. <strong>Woher kommt dann die Angabe von 266 Metern?</strong></p>
+      <p>Die <a href="https://windsinn-nottuln.info/2025/04/12/antraege-fuer-19-anlagen/">Westfälischen Nachrichten vom 12. April 2025 (Nachdruck bei Windsinn, Standorte 10 bis 17)</a> berichteten unter Berufung auf den Kreis über <strong>acht</strong> Anlagen im Vorbescheidsverfahren. Für sechs nannten sie 179 Meter Nabenhöhe und 175 Meter Rotordurchmesser. Das ergibt 266,5 Meter bis zur obersten und 91,5 Meter bis zur untersten Blattspitze. Für die beiden anderen nannten sie Gesamthöhen von 245,5 und 199,5 Metern.</p>
+      <p>Ob die sechs heute geplanten Windräder genau die sechs mit 266,5 Metern aus der damaligen Übersicht sind, geht aus der Projektseite nicht hervor. <a href="/technik/#generationen">Welche Größen sich für andere Nottulner Planungen nachprüfen lassen</a></p>
+    </section>
+    <section id="verlauf">
+      <h2>Was ist wann passiert?</h2>
+      <p>Der Rat entscheidet über die gemeindliche Planung, der Kreis über den Antrag. Die Stadtwerke beschreiben, was sie bauen möchten. Die folgenden Schritte haben deshalb unterschiedliche Wirkungen.</p>
+      <ol class="record">
+        <li><time datetime="2023-09-19">19. September 2023</time><h3>Der Rat ändert die kommunale Planung</h3>
+          <p>Der Rat beschloss, die bisherigen Konzentrationszonen für Windenergie aufzuheben. Die Gemeinde verweist darauf in der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=63575&type=do#page=3">Niederschrift vom 27. August 2024, S. 3 (PDF)</a>. Der Ratsbeschluss betrifft den Planungsrahmen, keine Genehmigung in Stockum.</p></li>
+        <li id="vorbescheid"><span>Frühjahr 2025 laut Stadtwerken</span><h3>Ein Vorbescheid für das Projekt</h3>
+          <p>Die <a href={sources.project}>Stadtwerke Münster</a> schreiben, der Vorbescheid bestätige die planungsrechtliche Eignung der Standorte. Welche Fragen die Behörde verbindlich beantwortet hat, richtet sich nach dem Bescheid selbst. <a href="/gesetze/#vorbescheid">Wie weit reicht die Bindung?</a></p></li>
+        <li><time datetime="2025-04-17">17. April 2025</time><h3>Die Änderung des Regionalplans wird wirksam</h3>
+          <p>Den regionalen Rahmen hatte der Regionalrat bereits am 31. März festgestellt. Mit der Bekanntmachung am 17. April wurde die Änderung rechtswirksam. Die <a href={sources.region}>Bezirksregierung Münster</a> dokumentiert beide Daten. In derselben <a href="https://recht.nrw.de/gvnrw/2025-s385/">Bekanntmachung</a> steht, dass die Region ihr Flächenziel für Windenergie erreicht hat. Das ändert die <a href="/gesetze/#regionalplan">Regeln außerhalb von Windenergiegebieten</a>. Es sagt nicht, welche Fragen der Vorbescheid für Stockum schon entschieden hat.</p></li>
+        <li><time datetime="2025-09-18">18. September 2025</time><h3>Der Kreis erläutert den Umfang seiner Prüfung</h3>
+          <p>Der <a href={sources.district}>Kreis Coesfeld</a> erklärte zu den in Nottuln diskutierten Anlagen, er habe die grundsätzliche planungsrechtliche Zulässigkeit geprüft und ob Ziele der Raumordnung offensichtlich entgegenstehen. Die umfassende Prüfung von Artenschutz, Natur- und Landschaftsschutz und Immissionsschutz ordnete er dem späteren Verfahren zu.</p>
+          <p>Der Kreis schrieb damals, es liege kein Vollantrag vor. Diese Aussage stammt aus dem September 2025 und ist keine Auskunft über Dezember 2026. Die Stellungnahme nennt keine einzelnen Stockumer Standorte.</p>
+          <p><strong>Was wurde aus den Vorwürfen auf Flugblättern?</strong> Der Kreis erklärte, er habe nach Abschluss der Prüfung nicht auf eine Gesetzesänderung warten dürfen. Er wies auch den Vorwurf persönlicher Beteiligung zurück: Weder der Landrat noch Angehörige der Kreisverwaltung seien an den geplanten Anlagen beteiligt. Das ist die Auskunft der Behörde, keine unabhängige Prüfung. Auch ob der Vorbescheid rechtmäßig war, entscheidet im Streitfall das Gericht.</p></li>
+        <li id="klage"><time datetime="2026-05-30">30. Mai 2026 · Pressebericht</time><h3>Der Eingang einer Klage wird bestätigt</h3>
+          <p>Laut WN bestätigte das Oberverwaltungsgericht in Münster der Zeitung den Eingang einer Klage gegen den Kreis. Ziel ist die Aufhebung des Vorbescheids. Der Eingang ist keine gerichtliche Entscheidung über die Einwände.</p>
+          <p class="stamp">WN, 30. Mai 2026, S. 17, „Klage liegt beim Oberverwaltungsgericht Münster“. Dieser Bericht belegt den damaligen Stand, nicht den heutigen Verfahrensausgang.</p></li>
+        <li id="aufsicht"><time datetime="2026-07-11">11. Juli 2026 · Pressebericht</time><h3>Musste der Rat zustimmen?</h3>
+          <p>Gegenwind Nottuln wollte den Rat bei einem Projekt dieser Größe stärker einbezogen sehen. Die Kommunalaufsicht des Kreises sah laut WN keinen Grund einzuschreiten. Es ging um die <a href="/gesetze/#einvernehmen">Zuständigkeit für das gemeindliche Einvernehmen</a>, nicht um ein Urteil über die Klage.</p>
+          <p class="stamp">WN, 11. Juli 2026, S. 17, „Kreis sieht keine Verfahrensfehler“.</p></li>
+        <li id="klagestand"><time datetime="2026-11-24">24. November 2026 · Bericht nach Angaben der Initiative</time><h3>Von welcher Planung handelt die Klage?</h3>
+          <p>Die WN berichteten unter Berufung auf eine Mitteilung von Windsinn über die laufende Klage gegen den Vorbescheid und die Bereitschaft, auch gegen eine spätere Genehmigung vorzugehen. Im Bericht geht es um die frühere Planung mit acht Anlagen. Das ist kein Hinweis auf eine Rückkehr von sechs auf acht und kein Beleg für eine zweite Klage.</p>
+          <p class="stamp">WN, 24. November 2026, S. 15, „Bürger wollen Widerstand fortsetzen“.</p></li>
+      </ol>
+    </section>
+    <section id="antrag">
+      <h2>Was ist als Nächstes angekündigt?</h2>
+      <p>Die <a href={sources.project}>Stadtwerke</a> rechnen auf ihrer Projektseite mit der Einreichung des Genehmigungsantrags im Jahr 2026. Als frühesten Zeitpunkt für Bau und Betrieb nennen sie 2028, wenn die Genehmigung erteilt wird.</p>
+      <p class="note"><strong>Eine Ankündigung ist keine Eingangsbestätigung.</strong> Ein Datum für den Antragseingang oder einen Baubeginn lässt sich daraus nicht ableiten.</p>
+    </section>
+    <section id="versprechen">
+      <h2>Was stellen die Stadtwerke für Stockum in Aussicht?</h2>
+      <p>Auf ihrer <a href={sources.project}>Projektseite für Nottuln</a> nennen die Stadtwerke Münster drei Zahlen: rund 30.000 Haushalte, einen sechsstelligen Betrag pro Jahr für Nottuln und 90 Prozent der Gewerbesteuer. Welche davon kann ich nachrechnen?</p>
+      <h3>Reicht der Strom für 30.000 Haushalte?</h3>
+      <p>Die Stadtwerke vergleichen die jährliche Stromerzeugung der sechs geplanten Anlagen mit dem Verbrauch von rund 30.000 Haushalten. Wie viel Strom damit gemeint ist, hängt vom angenommenen Verbrauch ab. Schon 500 Kilowattstunden mehr oder weniger pro Haushalt machen bei 30.000 Haushalten 15 Millionen Kilowattstunden im Jahr aus. <a href="/buergerbeteiligung/#ertrag">Wie die Stadtwerke bei einem anderen Projekt rechnen</a>.</p>
+      <p>Ich setze einmal 3.000 und einmal 3.500 Kilowattstunden je Haushalt und Jahr an. Das ergibt 90 beziehungsweise 105 Millionen Kilowattstunden. Zum Vergleich: Für <strong>ganz Nottuln</strong>, nicht allein für Privathaushalte, weist der <a href={sources.atlas}>Energieatlas NRW (Excel, Blatt „Stromverbrauch“, 2024)</a> rund 63 Millionen Kilowattstunden Nettostromverbrauch aus. Die beiden Beispiele entsprechen also etwa dem 1,4- und dem 1,7-Fachen dieses Jahresverbrauchs.</p>
+      <p>Beide Rechnungen gehen von der Haushaltszahl der Stadtwerke aus. Sie bestätigen sie nicht unabhängig und sind keine Unter- und Obergrenze für den Ertrag. Dafür bräuchte ich die Ertragsprognose in Kilowattstunden und die Annahmen zu Wind und Abschaltungen. <a href="/verstehen/#strom">Warum auch bei einem Überschuss Strom fehlen kann</a></p>
+      <h3>Wann wären es sechs Stellen für Nottuln?</h3>
+      <p>Die Stadtwerke schreiben: „Allein für Nottuln wäre das pro Jahr ein sechsstelliger Betrag.“ Bei 0,2 Cent je Kilowattstunde müssten Nottuln dafür rechnerisch mindestens 50 Millionen Kilowattstunden zugerechnet werden: 50 Millionen mal 0,002 Euro ergeben 100.000 Euro.</p>
+      <p>Wenn die beiden Beispielmengen vollständig zählen, wären das 180.000 oder 210.000 Euro für <strong>alle betroffenen Gemeinden zusammen</strong>. Bei 180.000 Euro müsste Nottuln mehr als die Hälfte erhalten. Bei 210.000 Euro würde knapp die Hälfte reichen.</p>
+      <p>Das Angebot nach <a href={sources.eeg}>§ 6 Abs. 2 EEG</a> ist bei Windrädern an Land mit mehr als einem Megawatt freiwillig. Entscheidet sich der Betreiber dafür, muss er es allen betroffenen Gemeinden machen. Für den Anteil zählt die Gemeindefläche im 2.500-Meter-Kreis um jeden einzelnen Turm. Die Haushaltszahl verrät weder diese Anteile noch die anrechenbare Strommenge. <a href="/#gemeindeanteil">Wie die Gemeindegrenze die Zahlung verändert</a> · <a href="/buergerbeteiligung/#kommune">Was außer der Einspeisung mitzählt</a></p>
+      <p><strong>Und die Pflicht in NRW?</strong> Gilt das <a href={sources.buergeng}>Bürgerenergiegesetz NRW</a> für ein Vorhaben, muss der Vorhabenträger eine Beteiligung anbieten. Fehlt bei Inbetriebnahme der ersten Anlage der Nachweis einer Vereinbarung, greift die <a href="/gesetze/#buergenG">Ersatzbeteiligung</a>. Deren Angebot über 0,2 Cent je Kilowattstunde kann zugleich das Angebot nach § 6 EEG sein. Daraus werden nicht automatisch 0,4 Cent.</p>
+      <p>Die <a href="/vor-ort/#haushalt">50.000 Euro im Haushaltsplan für 2027</a> bestätigen die Prognose für Stockum nicht. Bei erteilter Genehmigung wäre der Betrieb laut Stadtwerken frühestens 2028 möglich.</p>
+      <h3>Was ist mit den 90 Prozent Gewerbesteuer?</h3>
+      <p>„Auch 90 Prozent der Gewerbesteuer würden die Stadtwerke Münster in Nottuln zahlen.“ Das ist eine Aussage der <a href={sources.project}>Stadtwerke</a> über ihr Projekt. Aus dem Gesetz allein folgt diese Quote nicht. <a href={sources.tax}>§ 29 Abs. 1 Nr. 2 GewStG</a> gewichtet bei den dort genannten Betrieben die installierte Leistung mit neun Zehnteln und die Arbeitslöhne mit einem Zehntel. Diese Sonderregel gilt für Betriebe, die ausschließlich die dort beschriebenen Wind- oder Solaranlagen betreiben. Wie die Stadtwerke das Projekt organisatorisch umsetzen, ist aus ihrer Ankündigung nicht ersichtlich. Aufgeteilt wird der Steuermessbetrag. Wie viel Geld die Gemeinden daraus einnehmen, hängt auch von ihren Hebesätzen ab. <a href="/faktenchecks/gewerbesteuer/">Ein Beispiel mit zwei Gemeinden</a></p>
+      <h3>Kann ich mich selbst beteiligen?</h3>
+      <p>Die Stadtwerke nennen ein Nachrangdarlehen oder eine Genossenschaft als Möglichkeiten. Daraus geht noch nicht hervor, zu welchen Bedingungen jemand in Stockum Geld anlegen könnte. <a href="/buergerbeteiligung/#modelle">Welche Rechte und Risiken unterscheiden die Modelle?</a></p>
+      <nav class="jump-list" aria-label="Zu Stockum weiterlesen"><a href="/vor-ort/">Weitere Vorhaben</a><a href="/betroffenheit/">Fragen für Anwohner</a><a href="/betroffenheit/#mitreden">Mitreden im Verfahren</a><a href="/petition/">Petition</a></nav>
+    </section>
+  </article>
+</Default>
+<style>
+  .reader .record{list-style:none;padding-inline-start:.55rem;margin-top:2rem}
+  .reader .record li{position:relative;padding:0 0 1.8rem 1.7rem;border-left:2px solid var(--color-border);margin:0}
+  .record li::before{content:'';position:absolute;left:-.57rem;top:.47rem;width:.9rem;height:.9rem;border-radius:50%;border:2px solid var(--color-primary);background:var(--color-white)}
+  .reader .record li:last-child{padding-bottom:0;border-left-color:transparent}.record li :is(time,span){font-weight:600;color:var(--color-primary)}.reader .record h3{margin:.35rem 0}.reader .record p{margin:.5rem 0}
+  @media(max-width:500px){.reader .record li{padding-left:1rem}}
+</style>

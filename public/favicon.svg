@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1a5f6a"/>
-      <stop offset="100%" style="stop-color:#7da87b"/>
-    </linearGradient>
-  </defs>
-  <circle cx="16" cy="16" r="16" fill="url(#grad)"/>
-  <!-- Windrad: Mast -->
-  <path d="M14 15 L13 31 L19 31 L18 15" fill="white" opacity="0.7"/>
-  <!-- Windrad: Nabe -->
-  <circle cx="16" cy="14" r="3" fill="white"/>
-  <!-- Windrad: Rotorblätter -->
-  <path d="M14.5 12 L16 1 L17.5 12 Z" fill="white"/>
-  <path d="M16 12 L30 21 L16 15 Z" fill="white"/>
-  <path d="M16 12 L2 21 L16 15 Z" fill="white"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><clipPath id="round"><circle cx="24" cy="24" r="24"/></clipPath></defs><g clip-path="url(#round)"><path fill="#103948" d="M0 0H48V48H0Z"/><circle cx="36" cy="12" r="5" fill="#f3cb61"/><path fill="#fff" d="M22 20L25 20 26 44H21ZM24 21L21 13 22 1 25 14ZM24 21L31 22 42 32 29 26ZM24 21L19 27 5 31 16 24Z"/><circle cx="23.5" cy="21" r="3" fill="white"/><path d="M0 33Q26 34 48 46V48H0Z" fill="#7bc1a3"/><path d="M0 49Q32 31 48 35V48Z" fill="#268c83"/></g></svg>

@@ -1,4 +1,5 @@
 ---
+import Chapters from '../../components/Chapters.astro';
 import Default from '../../layouts/Default.astro';
 import '../../styles/gesetze.css';
 
@@ -14,527 +15,431 @@ const meta = {
   description={meta.description}
   ogDescription={meta.ogDescription}
 >
+  <article class="reader laws">
+    <h1>Recht und Verfahren</h1>
+    <p class="lead">Was entscheidet die Gemeinde, was prüft der Kreis? Und welche Regeln gelten für Abstände, Artenschutz und Beteiligung?</p>
+    <p class="stamp">Stand: 18. Dezember 2026. Am 19. Dezember ergänzt: Ausgleich und Ersatz sowie Zahlungen an die Gemeinde. Am 21. Dezember ergänzt: tieffrequente Geräusche. Diese Übersicht ersetzt keine Rechtsberatung.</p>
+    <Chapters items={[
+      ['genehmigung','Genehmigungsverfahren'],['vorbescheid','Vorbescheid'],['beteiligung','Einwendungen'],['rechtsschutz','Unterlagen und Rechtsschutz'],['einvernehmen','Gemeindliches Einvernehmen'],
+      ['standort','Standort und Regionalplan'],['windbg','Sonderverfahren nach WindBG'],['schutzgebiete','Schutzgebiete'],['artenschutz','Artenschutz'],['eingriffsregelung','Ausgleich und Ersatzgeld'],
+      ['abstaende','Abstände und Immissionsschutz'],['repowering','Repowering'],['bedraengung','Optische Wirkung'],['laerm','Schall und Richtwerte'],['beteiligung-finanziell','Finanzielle Beteiligung']
+    ]} />
+    <section class="law-section" id="genehmigung">
+        <h2>Genehmigungsverfahren</h2>
+        <p class="section-intro">Ein möglicher Ablauf für ein großes Windrad im förmlichen Verfahren: Ein Vorbescheid ist optional. Im vereinfachten Verfahren entfällt die hier gezeigte öffentliche Auslegung. Ob gebaut werden darf, hängt vom Ausgang des Verfahrens ab.</p>
 
-    <main class="content">
-        <div class="container container--narrow">
-            <div class="content__header">
-                <h1>Gesetze & Verfahren</h1>
-                <p>Welche Gesetze regeln Windenergie? Was passiert bei einem Genehmigungsverfahren? Hier finden Sie die wichtigsten Rechtsgrundlagen - verständlich erklärt.</p>
+        <div class="timeline">
+            <div class="timeline-step">
+                <div class="timeline-step__dot">1</div>
+                <div class="timeline-step__label">Vorbescheid</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-step__dot">2</div>
+                <div class="timeline-step__label">Genehmigungs-antrag</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-step__dot">3</div>
+                <div class="timeline-step__label">Öffentliche Auslegung</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-step__dot">4</div>
+                <div class="timeline-step__label">Genehmigung</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-step__dot">5</div>
+                <div class="timeline-step__label">Bau</div>
             </div>
         </div>
 
-        <div class="container container--narrow">
-                <div class="content__body">
-                    <div class="intro-box">
-                        <strong>Warum diese Seite?</strong> In der Windkraft-Debatte fallen viele Gesetzes-Abkürzungen: BImSchG, BauGB, EEG, BNatSchG. Was sich dahinter verbirgt und welche Rechte Bürger haben, ist oft unklar. Diese Seite erklärt die wichtigsten Rechtsgrundlagen - mit Bezug zu Nottuln und Links zu den Gesetzestexten.
-                    </div>
-
-                    <!-- Block 1: Genehmigungsverfahren -->
-                    <section class="law-section" id="genehmigung">
-                        <h2>Genehmigungsverfahren</h2>
-                        <p class="section-intro">Windenergieanlagen brauchen eine immissionsschutzrechtliche Genehmigung. Der Weg von der ersten Anfrage bis zum Bau durchläuft mehrere Stufen.</p>
-
-                        <div class="timeline">
-                            <div class="timeline-step">
-                                <div class="timeline-step__dot">1</div>
-                                <div class="timeline-step__label">Vorbescheid</div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="timeline-step__dot">2</div>
-                                <div class="timeline-step__label">Genehmigungs-antrag</div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="timeline-step__dot">3</div>
-                                <div class="timeline-step__label">Öffentliche Auslegung</div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="timeline-step__dot">4</div>
-                                <div class="timeline-step__label">Genehmigung</div>
-                            </div>
-                            <div class="timeline-step">
-                                <div class="timeline-step__dot">5</div>
-                                <div class="timeline-step__label">Bau</div>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="vorbescheid">
-                            <h3 class="law-title">Was ist ein Vorbescheid?</h3>
-                            <div class="law-content">
-                                <p>Ein Vorbescheid klärt vorab, ob eine Anlage an einem bestimmten Standort <strong>grundsätzlich zulässig</strong> ist. Er ist noch keine Baugenehmigung - es werden nur einzelne Genehmigungsvoraussetzungen geprüft, zum Beispiel ob der Standort planungsrechtlich in Frage kommt.</p>
-                                <p><strong>Erteilung:</strong> §9 Abs. 1 BImSchG ist eine <strong>Soll-Vorschrift</strong>: "Auf Antrag <em>soll</em> durch Vorbescheid [...] entschieden werden." Das bedeutet: Die Behörde muss im Regelfall positiv bescheiden, wenn die geprüften Voraussetzungen erfüllt sind. Ein Restermessen besteht in atypischen Ausnahmefällen - praktisch ist die Soll-Vorschrift aber einem Anspruch sehr nahe.</p>
-                                <p><strong>Bindungswirkung:</strong> Wenn ein Vorbescheid erteilt wurde, gilt die Rechtslage zum Zeitpunkt der Erteilung. Selbst wenn sich danach Gesetze oder Pläne ändern, bleibt der Vorbescheid gültig (Bestandsschutz). Der Antragsteller muss allerdings innerhalb der Gültigkeitsdauer den vollständigen Genehmigungsantrag stellen.</p>
-                                <p><strong>Seit Juli 2024</strong> gibt es mit §9 Abs. 1a BImSchG einen vereinfachten Vorbescheid speziell für Windenergieanlagen. Seit Februar 2025 gilt dieser vereinfachte Vorbescheid <strong>nicht mehr</strong> für Standorte außerhalb ausgewiesener Windenergiegebiete (§9 Abs. 1a S. 2).</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die Vorbescheide wurden seit Anfang 2025 erteilt, auf Grundlage der damals geltenden Rechtslage. Da alle geprüften Voraussetzungen erfüllt waren, war der Kreis nach §9 BImSchG im Regelfall zur positiven Bescheidung verpflichtet. Die Vorbescheide genießen Bestandsschutz: Auch wenn sich die Rechtslage danach geändert hat (Regionalplan, §36a LPlG NRW), bleiben sie gültig. Das vollständige Genehmigungsverfahren mit allen Gutachten steht noch aus.
-                                </div>
-                                <div style="background: #f8f6f0; border-radius: 6px; padding: var(--space-sm); margin-top: var(--space-sm);">
-                                    <p style="margin: 0 0 var(--space-xs) 0;"><strong>Relevante Rechtsprechung:</strong></p>
-                                    <ul style="margin: 0 0 0 var(--space-md); padding: 0; font-size: 0.9375rem;">
-                                        <li><strong>OVG Berlin-Brandenburg</strong> (Az. 7 A 13/25, 19.09.2025): Betraf eine Klage auf Erteilung eines Vorbescheids ausserhalb eines Windenergiegebiets. Das Gericht verneinte den Anspruch nach §9 Abs. 1a S. 2 BImSchG. Nicht direkt auf Nottuln übertragbar: In Stockum wurden die Vorbescheide bereits vor Inkrafttreten der Einschränkung erteilt und geniessen Bestandsschutz. (<a href="https://gesetze.berlin.de/bsbe/document/NJRE001622283" target="_blank" rel="noopener">Volltext</a>)</li>
-                                        <li><strong>OVG Münster</strong> (Sundern, 23.02.2026): Betraf die fehlende Umweltverträglichkeitsprüfung (UVP) bei einem Windpark - also ein anderes Verfahrensthema als die planungsrechtliche Zulässigkeit der Nottulner Vorbescheide.</li>
-                                    </ul>
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bimschg/__9.html" target="_blank" rel="noopener">§9 BImSchG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="bimschg">
-                            <h3 class="law-title">Immissionsschutzrechtliche Genehmigung</h3>
-                            <div class="law-content">
-                                <p>Windenergieanlagen ab einer bestimmten Größe brauchen eine Genehmigung nach dem Bundes-Immissionsschutzgesetz (BImSchG). Diese Genehmigung ist umfassend - sie ersetzt viele Einzelgenehmigungen und prüft alle relevanten Aspekte auf einmal.</p>
-                                <p><strong>Was wird geprüft?</strong></p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Schallimmissionen</strong> - Einhaltung der Grenzwerte nach TA Lärm</li>
-                                    <li><strong>Schattenwurf</strong> - Maximal zulässige Beschattung der Nachbarschaft</li>
-                                    <li><strong>Artenschutz</strong> - Auswirkungen auf geschützte Tier- und Pflanzenarten</li>
-                                    <li><strong>Umweltverträglichkeit (UVP)</strong> - Bei 3+ Anlagen oder FFH-Nähe als Pflichtprüfung</li>
-                                    <li><strong>Standsicherheit</strong> - Statik und technische Sicherheit</li>
-                                </ul>
-                                <p>Zuständig ist in NRW die <strong>untere Immissionsschutzbehörde</strong> beim Kreis.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Zuständig ist der Kreis Coesfeld. Die Genehmigungsanträge für die laut Gemeinde geplanten 17 WEA (7 verschiedene Betreiber) werden 2026 erwartet.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bimschg/__4.html" target="_blank" rel="noopener">§4 BImSchG</a> (Genehmigungspflicht), <a href="https://www.gesetze-im-internet.de/bimschg/__10.html" target="_blank" rel="noopener">§10 BImSchG</a> (Genehmigungsverfahren)</p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="beteiligung">
-                            <h3 class="law-title">Öffentlichkeitsbeteiligung</h3>
-                            <div class="law-content">
-                                <p>Beim förmlichen Genehmigungsverfahren nach §10 BImSchG werden die Antragsunterlagen <strong>öffentlich ausgelegt</strong> - in der Regel für einen Monat. In dieser Zeit kann jeder Bürger die Unterlagen einsehen und <strong>Einwendungen erheben</strong>.</p>
-                                <p><strong>So funktioniert es:</strong></p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li>Die Auslegung wird im Amtsblatt und in örtlichen Tageszeitungen bekanntgemacht</li>
-                                    <li>Bürger können die Unterlagen einsehen (auch online, wenn die Behörde es anbietet)</li>
-                                    <li>Einwendungen müssen schriftlich und fristgerecht eingereicht werden</li>
-                                    <li>Bei fristgerechten Einwendungen gibt es einen Erörterungstermin, bei dem Einwender ihre Bedenken mündlich vortragen können</li>
-                                    <li>Die Behörde muss alle Einwendungen in ihrer Entscheidung berücksichtigen</li>
-                                </ul>
-                                <p>Gegen die erteilte Genehmigung kann Widerspruch eingelegt oder Klage erhoben werden.</p>
-                                <p><strong>Wichtig: Vereinfachtes Verfahren.</strong> Bei weniger als 20 Windrädern (wie in Stockum mit 6 Anlagen) wird in der Regel das vereinfachte Verfahren nach <a href="https://www.gesetze-im-internet.de/bimschg/__19.html" target="_blank" rel="noopener">§19 BImSchG</a> durchgeführt. Dabei gibt es keine förmliche Öffentlichkeitsbeteiligung - also keine automatische Auslegung der Unterlagen und keinen formalen Einwendungstermin. Bürger behalten aber das Recht auf <strong>Akteneinsicht</strong> auf Antrag, können informelle Einwände bei der Behörde einreichen und haben das volle <strong>Klagerecht</strong> gegen die erteilte Genehmigung. Die Gemeinde wird über das <a href="https://www.gesetze-im-internet.de/bbaug/__36.html" target="_blank" rel="noopener">Einvernehmen nach §36 BauGB</a> immer beteiligt. Alle materiellen Schutzstandards (Lärm, Schatten, Abstände) gelten unabhängig von der Verfahrensart.</p>
-                                <p class="law-reference">Rechtsgrundlagen: <a href="https://www.gesetze-im-internet.de/bimschg/__10.html" target="_blank" rel="noopener">§10 BImSchG</a> (förmlich), <a href="https://www.gesetze-im-internet.de/bimschg/__19.html" target="_blank" rel="noopener">§19 BImSchG</a> (vereinfacht)</p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="einvernehmen">
-                            <h3 class="law-title">Gemeindliches Einvernehmen (§36 BauGB)</h3>
-                            <div class="law-content">
-                                <p>Bevor die Genehmigungsbehörde (hier der Kreis) über ein Vorhaben im Außenbereich entscheidet, holt sie das <strong>Einvernehmen der Gemeinde</strong> ein - deren baurechtliche Zustimmung. Das Einvernehmen ist <strong>keine politische Ermessensentscheidung</strong>: Ist ein Vorhaben nach den planungsrechtlichen und gesetzlichen Vorgaben zulässig, muss die Gemeinde ihr Einvernehmen erteilen. Versagen darf sie es nur aus den in §36 in Verbindung mit den §§31, 33 bis 35 BauGB genannten Gründen.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die Bürgerinitiative Gegenwind hatte die Kommunalaufsicht des Kreises Coesfeld prüfen lassen, ob das gemeindliche Einvernehmen für den Windpark Stockum korrekt zustande gekommen ist - unter anderem, ob der Rat stärker hätte eingebunden werden müssen. Die Kommunalaufsicht kam zu dem Ergebnis, dass das Verfahren rechtlich nicht zu beanstanden ist; ein kommunalaufsichtliches Einschreiten sei nicht angezeigt. Das gemeindliche Einvernehmen nach §36 BauGB sei "ein Geschäft der laufenden Verwaltung" und habe daher keiner Entscheidung durch Rat oder Ausschuss bedurft, erläuterte Kreissprecher Tobias König. "Sind die rechtlichen Voraussetzungen erfüllt, bleibt der Verwaltung kein Entscheidungsspielraum." Eine andere Entscheidung wäre nach Einschätzung des Kreises nicht rechtmäßig gewesen (Westfälische Nachrichten, 11.07.2026).
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__36.html" target="_blank" rel="noopener">§36 BauGB</a></p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Block 2: Wo dürfen WEA gebaut werden? -->
-                    <section class="law-section" id="standort">
-                        <h2>Wo dürfen Windräder gebaut werden?</h2>
-                        <p class="section-intro">Windenergieanlagen sind im Außenbereich grundsätzlich zulässig. Seit 2025 gelten in Nottuln zusätzlich die Windenergiebereiche des Regionalplans.</p>
-
-                        <div class="law-item" id="privilegierung">
-                            <h3 class="law-title">Privilegierung im Außenbereich (§35 BauGB)</h3>
-                            <div class="law-content">
-                                <p>Windenergieanlagen gehören zu den <strong>privilegierten Vorhaben</strong> im Außenbereich. Das bedeutet: Außerhalb von Ortschaften sind sie grundsätzlich zulässig, solange keine öffentlichen Belange entgegenstehen (z.B. Naturschutz, Denkmalschutz, Flugsicherheit).</p>
-                                <p>Diese Privilegierung ist das <strong>Fundament</strong> der Windenergie in Deutschland. Sie gilt seit 1997 und stellt sicher, dass Windräder nicht auf die wenigen Flächen beschränkt werden, die eine Gemeinde in ihrem Flächennutzungsplan ausweist.</p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__35.html" target="_blank" rel="noopener">§35 Abs. 1 Nr. 5 BauGB</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="regionalplan">
-                            <h3 class="law-title">Regionalplan und Windenergiebereiche</h3>
-                            <div class="law-content">
-                                <p>Die Bezirksregierung Münster hat im Regionalplan <strong>Windenergiebereiche</strong> festgelegt. Seit dem 17. April 2025 (Rechtskraft des Regionalplans) gilt: Neue Windenergieanlagen sind nur noch innerhalb dieser Bereiche nach §35 BauGB privilegiert.</p>
-                                <p>In Nottuln gibt es <strong>3 Windenergiebereiche</strong>. Wo genau diese liegen, zeigt die interaktive Karte.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die meisten der laut Gemeinde 17 geplanten WEA liegen außerhalb der ausgewiesenen Windenergiebereiche. Sie wurden aber <strong>vor dem Stichtag</strong> (17.04.2025) per Vorbescheid genehmigt und genießen daher Bestandsschutz.
-                                </div>
-                                <p class="cross-ref"><a href="/anlagen/">Interaktive Karte mit Windenergiebereichen</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__35.html" target="_blank" rel="noopener">§35 BauGB</a>, <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 BauGB</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="uebergangssteuerung">
-                            <h3 class="law-title">Übergangssteuerung Windenergie (§36a LPlG NRW)</h3>
-                            <div class="law-content">
-                                <p>Seit dem <strong>15. Februar 2025</strong> gilt in NRW ein sogenanntes Moratorium: Genehmigungen für Windenergieanlagen <strong>außerhalb</strong> der in Regionalplänen vorgesehenen Windenergiegebiete werden vorübergehend ausgesetzt. Die Regelung soll den Regionalplanungsträgern Zeit geben, ihre Planung abzuschließen, und einen unkontrollierten Zubau außerhalb geplanter Gebiete verhindern.</p>
-                                <p><strong>Ausnahmen:</strong> Repowering bestehender Anlagen (§16b BImSchG), Anträge mit vollständigen Unterlagen vor dem <strong>15. April 2024</strong> sowie Verfahren, die wegen Ablauf gesetzlicher Fristen hätten beschieden werden müssen. Die Bezirksregierung kann im Einzelfall weitere Ausnahmen zulassen.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die Stockum-Vorbescheide wurden am 29.01.2025 erteilt - also <strong>vor Inkrafttreten</strong> des §36a (15.02.2025). Das Moratorium betrifft diese Vorbescheide daher nicht, da sie bereits vor der Neuregelung erteilt waren und Bestandsschutz genießen.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.wirtschaft.nrw/uebergangssteuerung-windenergie-faq" target="_blank" rel="noopener">§36a LPlG NRW (FAQ des Wirtschaftsministeriums NRW)</a> · <a href="https://landesplanung.nrw.de/erlass-zur-lenkung-des-windenergieausbaus-der-uebergangszeit" target="_blank" rel="noopener">Erlass zur Lenkung des Windenergieausbaus (Landesplanung NRW)</a> · <a href="https://www.bezreg-muenster.de/im-fokus/energiewende-der-region/windenergie" target="_blank" rel="noopener">Regionalplan Münsterland (Bezirksregierung Münster, wirksam 17.04.2025)</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="windbg">
-                            <h3 class="law-title">Wind-an-Land-Gesetz (WindBG)</h3>
-                            <div class="law-content">
-                                <p>Das Wind-an-Land-Gesetz verpflichtet die Bundesländer, bis 2032 einen bestimmten Anteil ihrer Fläche für Windenergie auszuweisen. Für NRW sind das <strong>1,8%</strong> der Landesfläche. Die Umsetzung erfolgt über die Regionalpläne.</p>
-                                <p class="cross-ref"><a href="/quellen/">Weitere Details im Quellenverzeichnis</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/windbg/" target="_blank" rel="noopener">WindBG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="eeg">
-                            <h3 class="law-title">Überragendes öffentliches Interesse (§2 EEG)</h3>
-                            <div class="law-content">
-                                <p>Seit 2023 liegt die Errichtung und der Betrieb von Windenergieanlagen im <strong>überragenden öffentlichen Interesse</strong> und dient der <strong>öffentlichen Sicherheit</strong>. Das steht direkt im Erneuerbare-Energien-Gesetz.</p>
-                                <p>Was bedeutet das konkret? Bei allen behördlichen Abwägungsentscheidungen - ob Denkmalschutz, Bauordnungsrecht, Landesforst- oder Naturschutzrecht - wird die Windenergie <strong>besonders hoch gewichtet</strong>. Das Interesse an der Windenergie setzt sich regelmäßig durch und kann nur in atypischen Ausnahmefällen überwunden werden (<a href="https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=OVG+Mecklenburg-Vorpommern&Datum=23.02.2023&Aktenzeichen=5+K+171/22" target="_blank" rel="noopener">OVG Greifswald, 23.02.2023</a>).</p>
-                                <p>Dabei gilt: <strong>Alternativstandorte</strong> sind kein Argument gegen ein konkretes Projekt. Das OVG hat klargestellt, dass die Existenz anderer möglicher Standorte die Abwägung nicht abschwächen darf - das würde die gesetzgeberische Wertung unterlaufen. Diese Regelung gilt für <strong>jede einzelne</strong> Erneuerbare-Energien-Anlage, nicht nur für Großprojekte. Auch die EU-Notfallverordnung 2022/2577/EU sichert den Vorrang europarechtlich ab.</p>
-                                <p>Strikte fachrechtliche Anforderungen wie Immissionsrichtwerte, artenschutzrechtliche Verbote oder Standsicherheit bleiben davon <strong>unberührt</strong> - sie müssen weiterhin eingehalten werden.</p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/eeg_2014/__2.html" target="_blank" rel="noopener">§2 EEG</a> · Analyse: <a href="https://stiftung-umweltenergierecht.de/blog/das-ueberragende-oeffentliche-interesse-%C2%A7-2-eeg-2023-in-der-praxis/" target="_blank" rel="noopener">Stiftung Umweltenergierecht</a></p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Block 3: Schutzgebiete und Artenschutz -->
-                    <section class="law-section" id="schutzgebiete">
-                        <h2>Schutzgebiete und Artenschutz</h2>
-                        <p class="section-intro">Windenergie und Naturschutz stehen oft in einem Spannungsfeld. Die Gesetze definieren klare Regeln, welche Gebiete geschützt sind und wie Artenschutz bei der Genehmigung berücksichtigt wird.</p>
-
-                        <div class="law-item" id="ffh">
-                            <h3 class="law-title">FFH-Gebiete (Natura 2000)</h3>
-                            <div class="law-content">
-                                <p>FFH-Gebiete (Fauna-Flora-Habitat) gehören zum europaweiten <strong>Natura-2000-Netzwerk</strong> und schützen besonders wertvolle Lebensräume und Arten. Innerhalb von FFH-Gebieten sind Windenergieanlagen ein <strong>hartes Ausschlusskriterium</strong> - sie dürfen dort nicht gebaut werden.</p>
-                                <p>Auch in der Umgebung von FFH-Gebieten ist eine <strong>FFH-Verträglichkeitsprüfung</strong> erforderlich, wenn das Vorhaben das Schutzgebiet beeinträchtigen könnte. Dabei wird geprüft, ob die Erhaltungsziele des Gebiets gefährdet werden.</p>
-                                <p class="cross-ref"><a href="/anlagen/">FFH-Gebiete auf der Karte anzeigen</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:31992L0043" target="_blank" rel="noopener">FFH-Richtlinie 92/43/EWG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__34.html" target="_blank" rel="noopener">§34 BNatSchG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="nsg">
-                            <h3 class="law-title">Naturschutzgebiete (NSG)</h3>
-                            <div class="law-content">
-                                <p>Naturschutzgebiete sind ebenfalls ein <strong>hartes Ausschlusskriterium</strong> für Windenergieanlagen. In NSG und einem Pufferbereich darum herum dürfen keine WEA errichtet werden.</p>
-                                <p>Die genauen Abstände hängen von der Art des NSG ab. Bei NSG mit europäisch geschützten Arten (die gleichzeitig FFH- oder Vogelschutzgebiet sind) gelten strengere Maßstäbe als bei rein nationalen NSG.</p>
-                                <p class="cross-ref"><a href="/anlagen/">NSG auf der Karte anzeigen</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__23.html" target="_blank" rel="noopener">§23 BNatSchG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="lsg">
-                            <h3 class="law-title">Landschaftsschutzgebiete (LSG)</h3>
-                            <div class="law-content">
-                                <p>Landschaftsschutzgebiete sind <strong>kein Ausschlusskriterium</strong> für Windenergieanlagen. Das Gesetz ist hier eindeutig:</p>
-                                <p>Seit dem 1. Februar 2023 regelt §26 Abs. 3 BNatSchG: In einem Landschaftsschutzgebiet sind Windenergieanlagen <strong>"nicht verboten"</strong>, wenn sich der Standort in einem ausgewiesenen Windenergiegebiet befindet. Es ist keine Befreiung und keine Ausnahme nach §67 BNatSchG erforderlich - das Bauverbot greift schlicht nicht. Diese Regelung gilt auch dann, wenn die Schutzgebietsverordnung Windenergie ausdrücklich verbietet. Als Bundesrecht kann sie weder durch Landesgesetze noch durch Schutzgebietsverordnungen überwunden werden.</p>
-                                <p>Bis die Flächenziele des WindBG erreicht sind, gilt diese Freistellung sogar <strong>über die ausgewiesenen Windenergiegebiete hinaus</strong> im gesamten LSG. Eine Ausnahme besteht nur für Natura2000-Gebiete und UNESCO-Welterbestätten.</p>
-                                <p class="cross-ref"><a href="/anlagen/">LSG auf der Karte anzeigen</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__26.html" target="_blank" rel="noopener">§26 Abs. 3 BNatSchG</a>, <a href="https://www.gesetze-im-internet.de/windbg/__2.html" target="_blank" rel="noopener">§2 Nr. 1 WindBG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="befreiung">
-                            <h3 class="law-title">Befreiung von Naturschutzverboten (§67 BNatSchG)</h3>
-                            <div class="law-content">
-                                <p>Auch wenn ein Naturschutzverbot grundsätzlich greift (z.B. in einem LSG), kann die Naturschutzbehörde im Einzelfall eine <strong>Befreiung</strong> erteilen. §67 BNatSchG nennt dafür zwei Voraussetzungen:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Überwiegendes öffentliches Interesse:</strong> Die Durchführung des Vorhabens muss aus Gründen des überwiegenden öffentlichen Interesses notwendig sein</li>
-                                    <li><strong>Unzumutbare Belastung:</strong> Alternativ kann eine Befreiung erteilt werden, wenn das Verbot zu einer unzumutbaren Belastung führen würde</li>
-                                </ul>
-                                <p>Windenergie ist nach §2 EEG ein überragendes öffentliches Interesse, das sich in der Abwägung regelmäßig durchsetzt. Bei Befreiungen nach §67 bleibt formal eine Alternativenprüfung bestehen - praktisch fehlt es aber angesichts der massiven Ausbauziele, der hohen Flächenkonkurrenz und der schwierigen Grundeigentumsverhältnisse vielfach an realen Ausweichstandorten.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Für die bereits geplanten WEA spielt §67 keine Rolle - deren Vorbescheide wurden vor dem Stichtag des Regionalplans erteilt. Relevant wäre §67 für hypothetische neue Anträge außerhalb der Windenergiebereiche: Dort wäre eine Befreiung theoretisch denkbar, praktisch aber kaum durchsetzbar, weil der Regionalplan andere Flächen für Windenergie vorsieht.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__67.html" target="_blank" rel="noopener">§67 BNatSchG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="artenschutz">
-                            <h3 class="law-title">Artenschutzrecht (§44 BNatSchG)</h3>
-                            <div class="law-content">
-                                <p>Unabhängig vom Standort müssen bei jeder WEA-Genehmigung die <strong>artenschutzrechtlichen Verbote</strong> beachtet werden. §44 BNatSchG verbietet es, wild lebende Tiere besonders geschützter Arten zu töten, erheblich zu stören oder ihre Fortpflanzungsstätten zu beschädigen.</p>
-                                <p>Wichtig: Nicht jeder getötete Vogel ist ein Verstoß. Das Tötungsverbot greift erst, wenn das Tötungsrisiko <strong>signifikant erhöht</strong> ist - also deutlich über dem allgemeinen Lebensrisiko liegt, das mit jedem Verkehrsweg oder technischen Vorhaben im Naturraum verbunden ist (BVerwG 9 A 14.07).</p>
-                                <p><strong>BNatSchG-Novelle 2022 (§45b):</strong> Der Gesetzgeber hat den Artenschutz bei Windenergie grundlegend standardisiert. Anlage 1 des BNatSchG enthält eine <strong>abschließende Liste</strong> von 15 kollisionsgefährdeten Brutvogelarten mit verbindlichen Abständen. Für den Rotmilan - die in Nottuln relevanteste Art - gelten:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Nahbereich (500 m):</strong> Tötungsrisiko gilt als signifikant erhöht</li>
-                                    <li><strong>Zentraler Prüfbereich (1.200 m):</strong> Anhaltspunkte für erhöhtes Risiko - kann durch Habitatanalyse oder Schutzmaßnahmen (z.B. Antikollisionssysteme, bedarfsgerechte Abschaltung) widerlegt werden</li>
-                                    <li><strong>Erweiterter Prüfbereich (3.500 m):</strong> Risiko gilt als nicht signifikant erhöht, es sei denn besondere Habitatnutzung wird nachgewiesen</li>
-                                </ul>
-                                <p>Diese gesetzlichen Abstände ersetzen die früheren Länderleitfäden und das "Helgoländer Papier" (LAG VSW), die rechtlich nicht verbindlich waren. Die Behörde darf keine weiteren Brutvogelarten als kollisionsgefährdet einstufen (OVG Münster 22 A 1184/18). Bei Einhaltung der Abstände kann statt einer vertieften Untersuchung direkt eine Vermeidungsmaßnahme festgelegt werden.</p>
-                                <p class="cross-ref"><a href="/#natur">Artenschutz-Faktencheck auf der Startseite</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__44.html" target="_blank" rel="noopener">§44 BNatSchG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__45b.html" target="_blank" rel="noopener">§45b BNatSchG</a>, <a href="https://www.buzer.de/Anlage_1_BNatSchG.htm" target="_blank" rel="noopener">Anlage 1 BNatSchG</a> (Artenliste und Abstände)</p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="artenschutzabgabe">
-                            <h3 class="law-title">Artenschutzabgabe (§6 WindBG, §45d BNatSchG)</h3>
-                            <div class="law-content">
-                                <p>Windenergiebetreiber finanzieren aktiven Artenschutz. In ausgewiesenen Windenergiegebieten ordnet die Behörde geeignete Schutzmaßnahmen an. Sind keine geeigneten Maßnahmen verfügbar oder fehlen Daten, zahlt der Betreiber eine <strong>jährliche Artenschutzabgabe</strong>:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>3.000 EUR pro MW und Jahr</strong> im Regelfall</li>
-                                    <li><strong>450 EUR pro MW und Jahr</strong> wenn bereits Vogelschutz-Abschaltungen angeordnet wurden oder die Investitionskosten für Schutzmaßnahmen 17.000 EUR/MW übersteigen</li>
-                                </ul>
-                                <p>Die Mittel fließen zweckgebunden in <strong>nationale Artenhilfsprogramme</strong> (§45d Abs. 1 BNatSchG), die das Bundesamt für Naturschutz zum dauerhaften Schutz der durch Windenergie betroffenen Arten erstellt.</p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/windbg/__6.html" target="_blank" rel="noopener">§6 WindBG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__45d.html" target="_blank" rel="noopener">§45d BNatSchG</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="eingriffsregelung">
-                            <h3 class="law-title">Eingriffsregelung (§15 BNatSchG)</h3>
-                            <div class="law-content">
-                                <p>Wer in Natur und Landschaft eingreift, muss den Eingriff kompensieren. Das Bundesnaturschutzgesetz sieht dafür eine <strong>dreistufige Kaskade</strong> vor:</p>
-                                <ol style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Vermeidung:</strong> Eingriff so gering wie möglich halten (z.B. Standort optimieren, Bauzeiten an Brutzeiten anpassen)</li>
-                                    <li><strong>Ausgleich/Ersatz:</strong> Nicht vermeidbare Eingriffe durch Naturschutzmaßnahmen kompensieren (z.B. Hecken pflanzen, Flächen renaturieren, Nistkästen installieren)</li>
-                                    <li><strong>Ersatzgeld:</strong> Wenn weder Ausgleich noch Ersatz möglich oder sinnvoll sind, zahlt der Betreiber einen Geldbetrag an die untere Naturschutzbehörde</li>
-                                </ol>
-                                <p>Bei Windenergieanlagen fallen Kompensationszahlungen typischerweise an für die Versiegelung (Fundament, Kranstellfläche, Zuwegung), die Veränderung des Landschaftsbildes und artenschutzrechtliche Maßnahmen. Das Geld ist <strong>zweckgebunden</strong> und muss für Naturschutzprojekte in der Region eingesetzt werden.</p>
-
-                                <div class="nottuln-box">
-                                    <strong>Im Kreis Coesfeld:</strong> 3,25 Mio. Euro Ersatzgeld stehen 2026 zur Verfügung, unter anderem aus WEA-Kompensationszahlungen. Damit finanziert der Kreis Heckenprogramme, das Beweidungsprojekt Borkenberge (250.000 Euro), Grundstückserwerb für Naturschutzflächen (300.000 Euro) und weitere Artenschutzmaßnahmen. Jede genehmigte Windenergieanlage leistet also einen direkten Beitrag zum lokalen Naturschutz.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__15.html" target="_blank" rel="noopener">§15 BNatSchG</a>. Quelle Kreis Coesfeld: WN, 07.03.2026 (Ausschuss für Umwelt, Klimaschutz, öffentliche Sicherheit und Ordnung)</p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Block 4: Abstände und Immissionsschutz -->
-                    <section class="law-section" id="abstaende">
-                        <h2>Abstände und Immissionsschutz</h2>
-                        <p class="section-intro">Wie nah dürfen Windräder an Wohnhäuser? Es gibt keinen pauschalen Mindestabstand - stattdessen schützen konkrete Immissionsgrenzwerte die Nachbarschaft.</p>
-
-                        <div class="law-item" id="mindestabstand">
-                            <h3 class="law-title">Kein 1.000m-Mindestabstand in NRW</h3>
-                            <div class="law-content">
-                                <p>In NRW gibt es <strong>keinen pauschalen 1.000-Meter-Mindestabstand</strong> für Windenergieanlagen. Die entsprechende Regelung wurde am <strong>12. September 2023</strong> aufgehoben (§2 BauGB-Länderöffnungsklausel wird nicht mehr genutzt).</p>
-                                <p>Stattdessen ergeben sich die tatsächlichen Abstände aus den konkreten Schutzanforderungen: Lärmschutz (TA Lärm), Schattenwurf und die Regelung zur optischen Bedrängung (2H-Regel). Je nach Anlagentyp und Gebietscharakter können die resultierenden Abstände größer oder kleiner als 1.000m sein.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die nächstgelegene geplante WEA (Stockum WEA 7) hat einen Abstand von 797m zum nächsten Bauleitplangebiet. Das ist legal, weil die gesetzlichen Schutzanforderungen (Lärm, Schatten, optische Bedrängung) im Einzelfall geprüft und eingehalten werden. Hinweis: Der Standort WEA 5 auf dem Zippenberg (653m) wurde im Mai 2026 wegen Schallschutz-Vorgaben aufgegeben.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 BauGB</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="bedraengung">
-                            <h3 class="law-title">Optisch bedrängende Wirkung (2H-Regel)</h3>
-                            <div class="law-content">
-                                <p>Windenergieanlagen können durch ihre Höhe und die Drehbewegung der Rotoren eine <strong>optisch bedrängende Wirkung</strong> auf nahegelegene Wohngebäude haben. Der Schutz ergibt sich aus dem baurechtlichen Gebot der Rücksichtnahme (§35 Abs. 3 Satz 1 BauGB). Die Beurteilung hat sich durch eine Gesetzesänderung 2023 verändert.</p>
-
-                                <p><strong>Bis Januar 2023: Richtwerte aus der Rechtsprechung (3H)</strong></p>
-                                <p>Das OVG NRW entwickelte 2006 grobe Anhaltswerte zur Beurteilung:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Ab 3x Gesamthöhe (3H):</strong> In der Regel keine bedrängende Wirkung</li>
-                                    <li><strong>2x bis 3x Gesamthöhe:</strong> Besonders intensive Einzelfallprüfung erforderlich</li>
-                                    <li><strong>Unter 2x Gesamthöhe:</strong> Überwiegend bedrängende Wirkung anzunehmen</li>
-                                </ul>
-                                <p>Diese Richtwerte waren keine festen Grenzen - die Prüfung der konkreten Umstände im Einzelfall blieb immer erforderlich.</p>
-
-                                <p><strong>Seit 01.02.2023: Gesetzliche Schwelle (2H)</strong></p>
-                                <p>Mit §249 Abs. 10 BauGB hat der Gesetzgeber die Schwelle erstmals gesetzlich geregelt: Bei einem Abstand von mindestens dem <strong>Doppelten der Gesamthöhe (2H)</strong> steht eine optisch bedrängende Wirkung dem Vorhaben "in der Regel nicht entgegen". Diese gesetzliche Vermutung kann in atypischen Konstellationen widerlegt werden - allerdings nach einem strengen Maßstab.</p>
-                                <p>Hintergrund: §2 EEG 2023 erklärt erneuerbare Energien zum "überragenden öffentlichen Interesse". Der Gesetzgeber hat die zuvor richterrechtlich entwickelte Beurteilung aufgegriffen und die Schwelle von 3H auf 2H abgesenkt.</p>
-
-                                <p><strong>Unter 2H:</strong> Bei geringeren Abständen ist weiterhin eine Einzelfallprüfung durchzuführen. Eine optisch bedrängende Wirkung ist dann nicht automatisch anzunehmen, aber auch nicht ausgeschlossen.</p>
-
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Bei einer geplanten Gesamthöhe von 267m ergibt sich ein 2H-Abstand von 534m. Die nächstgelegene verbleibende geplante WEA (Stockum WEA 7) hat einen Abstand von 797m zum nächsten Bauleitplangebiet - das entspricht ca. 3,0H und liegt damit deutlich über der gesetzlichen 2H-Schwelle. Hinweis: Der ursprünglich nächstgelegene Standort WEA 5 auf dem Zippenberg (653m, ca. 2,4H) wurde im Mai 2026 wegen Schallschutz-Vorgaben aufgegeben.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 Abs. 10 BauGB</a>, OVG NRW 09.08.2006 - 8 A 3726/05</p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="laerm">
-                            <h3 class="law-title">Lärmschutz (TA Lärm)</h3>
-                            <div class="law-content">
-                                <p>Die <strong>Technische Anleitung zum Schutz gegen Lärm</strong> (TA Lärm) legt fest, wie viel Lärm von Windenergieanlagen an Wohngebäuden ankommen darf. Die Grenzwerte richten sich nach dem Gebietstyp:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Reines Wohngebiet:</strong> 35 dB(A) nachts</li>
-                                    <li><strong>Allgemeines Wohngebiet:</strong> 40 dB(A) nachts</li>
-                                    <li><strong>Mischgebiet:</strong> 45 dB(A) nachts</li>
-                                    <li><strong>Ländlicher Außenbereich:</strong> Meist 45 dB(A) nachts</li>
-                                </ul>
-                                <p>Diese Grenzwerte werden durch ein Schallgutachten nachgewiesen. Bei Überschreitung muss der Betreiber Maßnahmen ergreifen - zum Beispiel den schallreduzierten Nachtmodus.</p>
-                                <p>Wichtig: Die Richtwerte richten sich ausschließlich nach der <strong>Gebietskategorie</strong> (Wohn-, Misch-, Außenbereich). Eine Lage in einem Landschafts- oder Naturschutzgebiet begründet <strong>keinen erhöhten Lärmschutzanspruch</strong> - die Richtwerte bleiben dieselben (OVG Münster 8 A 1710/10, 8 B 1081/16).</p>
-                                <p class="cross-ref"><a href="/#gesundheit">Ausführlicher Lärmschutz-Faktencheck auf der Startseite</a></p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_26081998_IG19980826.htm" target="_blank" rel="noopener">TA Lärm</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="schatten">
-                            <h3 class="law-title">Schattenwurf</h3>
-                            <div class="law-content">
-                                <p>Der Schattenwurf von Windenergieanlagen wird durch die <strong>Hinweise des Länderausschusses für Immissionsschutz (LAI)</strong> geregelt. Danach gelten an Wohngebäuden folgende Grenzwerte:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>Maximal 30 Stunden pro Jahr</strong> astronomisch möglicher Schattenwurf (Worst-Case bei ständigem Sonnenschein)</li>
-                                    <li><strong>Maximal 8 Stunden pro Jahr</strong> tatsächlicher (meteorologisch wahrscheinlicher) Schattenwurf</li>
-                                    <li><strong>Maximal 30 Minuten pro Tag</strong></li>
-                                </ul>
-                                <p>Moderne Windenergieanlagen sind mit einer <strong>Abschaltautomatik</strong> ausgestattet: Sensoren messen Sonnenschein und Windrichtung, und die Anlage schaltet sich automatisch ab, wenn die Grenzwerte überschritten würden.</p>
-                                <p>Wichtig: Schattenwurf stellt nach Einschätzung des LAI <strong>keine Gesundheitsgefahr</strong> dar, sondern eine Belästigung im Sinne des BImSchG. Selbst eine Stilllegung der Anlage kommt laut LAI nur bei Gefahren für Leben oder Gesundheit in Betracht - und das sei bei optischen Immissionen von Windenergieanlagen "in der Regel nicht gegeben". Die Grenzwerte dienen der <strong>Vorsorge</strong>: Eine Laborstudie der Universität Kiel ergab, dass erst ab 60 Minuten durchgehender Beschattung Stressreaktionen auftreten können - der Tagesgrenzwert liegt deshalb bei der Hälfte.</p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.lai-immissionsschutz.de/documents/wka_schattenwurfhinweise_stand_23_1588595757.01.pdf" target="_blank" rel="noopener">LAI-Hinweise zur Ermittlung und Beurteilung der optischen Immissionen von WEA (2020)</a></p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Block 5: Finanzielle Beteiligung -->
-                    <section class="law-section" id="beteiligung-finanziell">
-                        <h2>Finanzielle Beteiligung</h2>
-                        <p class="section-intro">Zwei Gesetze regeln, wie Gemeinden und Bürger finanziell an Windenergieanlagen beteiligt werden: das EEG auf Bundesebene und das Bürgerenergiegesetz NRW.</p>
-
-                        <div class="law-item" id="eeg6">
-                            <h3 class="law-title">§6 EEG - Gemeindebeteiligung</h3>
-                            <div class="law-content">
-                                <p>Betreiber von Windenergieanlagen sollen den Gemeinden im Umkreis von <strong>2.500 Metern</strong> um die Turmmitte eine Zahlung von bis zu <strong>0,2 Cent pro Kilowattstunde</strong> anbieten. Sind mehrere Gemeinden betroffen, wird der Betrag nach <strong>Flächenanteil</strong> im 2,5-km-Radius aufgeteilt.</p>
-                                <p>Bei EEG-gefördertem Strom kann der Betreiber sich die geleisteten Zahlungen vom Netzbetreiber erstatten lassen (§6 Abs. 5 EEG). Damit ist die Gemeindebeteiligung in der Regel kostenneutral.</p>
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die Gemeinde hat mit den meisten Anlagenbetreibern §6-EEG-Verträge abgeschlossen. Bislang sind rund 10.000 Euro an die Gemeindekasse geflossen. Mit den geplanten leistungsstärkeren Anlagen steigen die Einnahmen deutlich.
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/eeg_2014/__6.html" target="_blank" rel="noopener">§6 EEG 2023</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="buergenG">
-                            <h3 class="law-title">Bürgerenergiegesetz NRW - Dreistufige Beteiligung</h3>
-                            <div class="law-content">
-                                <p>Seit dem 28. Dezember 2023 verpflichtet das <strong>Bürgerenergiegesetz NRW</strong> (BürgEnG) Betreiber neuer Windenergieanlagen, Gemeinden und Bürger finanziell zu beteiligen. Das Gesetz gilt für Anlagen, deren Genehmigungsantrag <strong>nach dem 28.12.2023</strong> eingereicht wird - nicht für bereits genehmigte Bestandsanlagen. Es sieht ein dreistufiges System vor:</p>
-
-                                <p><strong>Stufe 1: Beteiligungsvereinbarung</strong> (Regelfall)</p>
-                                <p>Betreiber und Standortgemeinde verhandeln frei eine Beteiligungsvereinbarung. Mögliche Formen: Gesellschaftsanteile, vergünstigte Stromtarife, pauschale Zahlungen oder Finanzierung von Vereinen und Stiftungen. Die Vereinbarung muss innerhalb eines Jahres nach Genehmigung stehen.</p>
-
-                                <p><strong>Stufe 2: Ersatzbeteiligung</strong> (falls keine Einigung)</p>
-                                <p>Kommt keine Vereinbarung zustande, muss der Betreiber:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li><strong>0,2 ct/kWh</strong> an die betroffenen Gemeinden zahlen (20 Jahre, nach Flächenanteil im 2,5-km-Radius)</li>
-                                    <li><strong>Nachrangdarlehen</strong> für Bürger anbieten: ab 500€, maximal 25.000€ pro Person, 10 Jahre Laufzeit</li>
-                                </ul>
-
-                                <p><strong>Stufe 3: Ausgleichsabgabe</strong> (bei Verweigerung)</p>
-                                <p>Bietet der Betreiber nicht einmal die Ersatzbeteiligung an, können die Gemeinden bei der Bezirksregierung Arnsberg eine Ausgleichsabgabe beantragen: <strong>0,8 ct/kWh</strong> - das Vierfache der Ersatzbeteiligung.</p>
-
-                                <div class="nottuln-box">
-                                    <strong>In Nottuln:</strong> Die bestehenden 24 WEA wurden vor 2023 genehmigt - für sie gilt das BürgEnG nicht, wohl aber die freiwillige §6-EEG-Beteiligung. Für die 17 geplanten neuen WEA (Genehmigungsanträge ab 2026) greift das BürgEnG. Die Gemeinde hat am 12. Februar 2026 die <strong>Nottuln.Wind GmbH</strong> als 100 %-Tochter und kommunale Plattform-Betreiberin gegründet (Ratsbeschluss 26:4; Geschäftsführer: Kämmerer Dominik Bomholt). Erstes Projekt war der <strong>Bürgerwind Roruper Berg</strong> (1× Nordex N149, 2× Nordex N175, Standortgemeinde Nottuln; Emittent: Bürgerwind Roruper Berg GmbH &amp; Co. KG mit Sitz in Billerbeck). Zeichnungsphase 9.-31. März 2026 (Emissionsvolumen 1 Mio. EUR), Nachrangdarlehen 500-25.000 EUR, 5 % p.a., Laufzeit bis 31.03.2036 – inzwischen beendet. Für das Stockum-Projekt der Stadtwerke Münster steht das Beteiligungsmodell laut Betreiber noch nicht fest (genannte Optionen: Nachrangdarlehen oder Genossenschaft).
-                                </div>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">Bürgerenergiegesetz NRW</a> · Vertiefung: <a href="/buergerbeteiligung/">Bürgerbeteiligung am Windpark – Modelle und Pro/Contra</a></p>
-                            </div>
-                        </div>
-
-                        <div class="law-item" id="zweckbindung">
-                            <h3 class="law-title">Zweckbindung der Gelder</h3>
-                            <div class="law-content">
-                                <p>Gelder aus Ersatzbeteiligung und Ausgleichsabgabe sind <strong>zweckgebunden</strong>. Das Gesetz nennt folgende Verwendungszwecke:</p>
-                                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                                    <li>Optimierung der Energiekosten für Gemeinde und Einwohner</li>
-                                    <li>Förderung von Kultur, Bildung und Freizeit (z.B. Kita, Schule)</li>
-                                    <li>Kommunale Bauleit- und Wärmeplanung im Bereich erneuerbarer Energien</li>
-                                    <li>Maßnahmen für Natur- und Artenschutz</li>
-                                    <li>Klimaschutz und Klimaanpassung</li>
-                                </ul>
-                                <p>Die Gemeinde muss im Haushalt gesondert darlegen, wofür die Einnahmen verwendet werden. Diese <strong>Darlegungspflicht</strong> sichert Transparenz gegenüber den Bürgern.</p>
-                                <p class="law-reference">Rechtsgrundlage: <a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">BürgEnG NRW</a>, <a href="https://www.energy4climate.nrw/aktuelles/newsroom/buergerenergiegesetz-nrw-einfach-erklaert" target="_blank" rel="noopener">NRW.Energy4Climate Erklärung</a></p>
-                            </div>
-                        </div>
-                    </section>
+        <div class="law-item" id="vorbescheid">
+            <h3 class="law-title">Was ist ein Vorbescheid?</h3>
+            <div class="law-content">
+                <p>Ein Vorbescheid klärt <strong>einzelne Fragen</strong> vorab, etwa ob der Standort planungsrechtlich in Frage kommt. Er erlaubt weder den Bau noch den Betrieb der Anlage.</p>
+                <p><strong>Erteilung:</strong> §9 Abs. 1 BImSchG lautet: "Auf Antrag <em>soll</em> durch Vorbescheid über einzelne Genehmigungsvoraussetzungen sowie über den Standort der Anlage entschieden werden, sofern die Auswirkungen der geplanten Anlage ausreichend beurteilt werden können und ein berechtigtes Interesse an der Erteilung eines Vorbescheides besteht." "Soll" bedeutet im Regelfall eine Pflicht zur Entscheidung, lässt aber Ausnahmen zu. Was ein Vorbescheid entscheidet, hängt vom Antrag und von den jeweils geprüften Fragen ab.</p>
+                <p><strong>Wirkung und Frist:</strong> Ein Vorbescheid entscheidet nur die Fragen verbindlich, die er endgültig beantwortet (vgl. <a href="https://www.bverwg.de/250620U4C3.19.0" target="_blank" rel="noopener">BVerwG 4 C 3.19</a>). Er ist keine Genehmigung und kein pauschaler "Bestandsschutz" für das ganze Vorhaben. Nach §9 Abs. 2 BImSchG wird er unwirksam, wenn die Genehmigung nicht innerhalb von zwei Jahren nach Eintritt der Unanfechtbarkeit beantragt wird; die Frist kann auf Antrag bis auf vier Jahre verlängert werden. Wann sie für einen bestimmten Bescheid beginnt, hängt von dessen Unanfechtbarkeit ab und lässt sich nicht aus dem Bescheiddatum allein ableiten.</p>
+                <p><strong>Seit Juli 2024</strong> gibt es mit §9 Abs. 1a BImSchG einen vereinfachten Vorbescheid speziell für Windenergieanlagen. Nach §9 Abs. 1a Satz 2 besteht ein berechtigtes Interesse an einem Vorbescheid über die bauplanungsrechtliche Zulässigkeit (§35 BauGB) <strong>nicht</strong>, wenn der Standort außerhalb ausgewiesener oder in Aufstellung befindlicher Windenergiegebiete liegt, es sei denn, es handelt sich um ein Repowering-Vorhaben nach §16b Abs. 1 und 2.</p>
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Die Stadtwerke Münster berichten für Stockum von einem <a href="/stockum/#vorbescheid">Vorbescheid</a>. Aus der Datumsangabe auf der Projektseite lässt sich kein Fristende errechnen.
                 </div>
-        </div>
-    </main>
-
-    <!-- Sidebar Navigation (Desktop, fixed) -->
-    <aside class="sidebar-nav" aria-label="Seitennavigation">
-        <div class="sidebar-nav__label">Inhalt</div>
-        <ul class="sidebar-nav__list">
-            <li class="sidebar-nav__item">
-                <a href="#genehmigung" class="sidebar-nav__link" data-section="genehmigung">
-                    <span class="sidebar-nav__number">1</span>
-                    <span class="sidebar-nav__text">Genehmigung</span>
-                </a>
-            </li>
-            <li class="sidebar-nav__item">
-                <a href="#standort" class="sidebar-nav__link" data-section="standort">
-                    <span class="sidebar-nav__number">2</span>
-                    <span class="sidebar-nav__text">Standort</span>
-                </a>
-            </li>
-            <li class="sidebar-nav__item">
-                <a href="#schutzgebiete" class="sidebar-nav__link" data-section="schutzgebiete">
-                    <span class="sidebar-nav__number">3</span>
-                    <span class="sidebar-nav__text">Schutzgebiete</span>
-                </a>
-            </li>
-            <li class="sidebar-nav__item">
-                <a href="#abstaende" class="sidebar-nav__link" data-section="abstaende">
-                    <span class="sidebar-nav__number">4</span>
-                    <span class="sidebar-nav__text">Abstände</span>
-                </a>
-            </li>
-            <li class="sidebar-nav__item">
-                <a href="#beteiligung-finanziell" class="sidebar-nav__link" data-section="beteiligung-finanziell">
-                    <span class="sidebar-nav__number">5</span>
-                    <span class="sidebar-nav__text">Beteiligung</span>
-                </a>
-            </li>
-        </ul>
-        <div class="sidebar-nav__progress">Lesefortschritt
-            <div class="sidebar-nav__progress-bar">
-                <div class="sidebar-nav__progress-fill"></div>
+                <div style="background: var(--color-bg); border-radius: 6px; padding: var(--space-sm); margin-top: var(--space-sm);">
+                    <p style="margin: 0 0 var(--space-xs) 0;"><strong>Relevante Rechtsprechung:</strong></p>
+                    <ul style="margin: 0 0 0 var(--space-md); padding: 0; font-size: 0.9375rem;">
+                        <li><strong>BVerwG</strong> (Az. 7 C 6.25, 26.11.2026; <a href="https://www.bverwg.de/pm/2026/91" target="_blank" rel="noopener">Pressemitteilung 91/2026</a>): Zwei Windparkvorhaben konkurrierten in unmittelbarer Nähe. Die Klägerin hatte für ihr Vorhaben eine Genehmigung beantragt und wandte sich gegen den Vorbescheid für vier Anlagen des anderen Vorhabens. Über Turbulenzwirkungen und Standsicherheit entschied dieser Vorbescheid nicht abschließend. Die vorläufige positive Gesamtbeurteilung nach § 9 Abs. 1 BImSchG verschafft für sich genommen keinen Vorrang gegenüber Vorhaben Dritter. Was für Stockum verbindlich entschieden wurde, lässt sich daraus nicht ablesen. Quelle ist die Pressemitteilung zum <a href="https://www.bverwg.de/7C6.25">Verfahren</a>, nicht der Urteilsvolltext.</li>
+                        <li><strong>OVG Berlin-Brandenburg</strong> (Az. 7 A 13/25, 19.09.2025): Betraf eine Klage auf Erteilung eines Vorbescheids außerhalb eines Windenergiegebiets. Das Gericht verneinte den Anspruch nach §9 Abs. 1a S. 2 BImSchG. Nicht direkt auf Nottuln übertragbar, weil es um einen Antrag auf Erteilung ging und nicht um bereits erteilte Bescheide. (<a href="https://gesetze.berlin.de/bsbe/document/NJRE001622283" target="_blank" rel="noopener">Volltext</a>)</li>
+                    </ul>
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bimschg/__9.html" target="_blank" rel="noopener">§9 BImSchG</a></p>
             </div>
         </div>
-    </aside>
 
-    <!-- Mobile Section Navigation -->
-    <nav class="mobile-section-nav" aria-label="Kapitelnavigation">
-        <a href="#genehmigung" class="mobile-section-nav__btn" data-section="genehmigung" title="Genehmigung">1</a>
-        <a href="#standort" class="mobile-section-nav__btn" data-section="standort" title="Standort">2</a>
-        <a href="#schutzgebiete" class="mobile-section-nav__btn" data-section="schutzgebiete" title="Schutzgebiete">3</a>
-        <a href="#abstaende" class="mobile-section-nav__btn" data-section="abstaende" title="Abstände">4</a>
-        <a href="#beteiligung-finanziell" class="mobile-section-nav__btn" data-section="beteiligung-finanziell" title="Beteiligung">5</a>
-        <div class="mobile-section-nav__divider"></div>
-        <span class="mobile-section-nav__label">Genehmigung</span>
-    </nav>
-
-    <!-- Explore More -->
-    <section class="explore-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Mehr erfahren</h2>
-                <p>Weitere Themen rund um Windkraft in Nottuln.</p>
+        <div class="law-item" id="bimschg">
+            <h3 class="law-title">Immissionsschutzrechtliche Genehmigung</h3>
+            <div class="law-content">
+                <p>Windenergieanlagen ab einer bestimmten Größe brauchen eine Genehmigung nach dem Bundes-Immissionsschutzgesetz (BImSchG). Diese Genehmigung ist umfassend - sie ersetzt viele Einzelgenehmigungen und prüft alle relevanten Aspekte auf einmal.</p>
+                <p><strong>Was wird geprüft?</strong></p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li><strong>Schallimmissionen</strong> - Einhaltung der Grenzwerte nach TA Lärm</li>
+                    <li><strong>Schattenwurf</strong> - Maximal zulässige Beschattung der Nachbarschaft</li>
+                    <li><strong>Artenschutz</strong> - Auswirkungen auf geschützte Tier- und Pflanzenarten</li>
+                    <li><strong>Umweltverträglichkeit (UVP)</strong> - Je nach Anlagenzahl und Standort Vorprüfung oder Pflichtprüfung (<a href="https://www.gesetze-im-internet.de/uvpg/anlage_1.html" target="_blank" rel="noopener">Anlage 1 UVPG</a>); in Windenergiegebieten gelten Sonderregeln (§6 WindBG)</li>
+                    <li><strong>Standsicherheit</strong> - Statik und technische Sicherheit</li>
+                </ul>
+                <p>Zuständig ist in NRW die <strong>untere Immissionsschutzbehörde</strong> beim Kreis.</p>
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Zuständig ist der Kreis Coesfeld. Nach Angaben der Gemeinde sind mehrere Vorhaben verschiedener Betreiber in Planung; Zahl und Stand ändern sich (<a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln" target="_blank" rel="noopener">Gemeindeseite</a>). Für Stockum planen die Stadtwerke Münster sechs Anlagen und rechnen mit der Einreichung des Antrags 2026; ob er beim Kreis eingegangen ist, ist hier nicht belegt (Stand 16.12.2026).
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bimschg/__4.html" target="_blank" rel="noopener">§4 BImSchG</a> (Genehmigungspflicht), <a href="https://www.gesetze-im-internet.de/bimschg/__10.html" target="_blank" rel="noopener">§10 BImSchG</a> (Genehmigungsverfahren)</p>
             </div>
-            <div class="explore-grid">
-                <a href="/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-primary-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                    </div>
-                    <div class="explore-card__title">Faktenchecks</div>
-                    <p class="explore-card__desc">Gesundheit, Artenschutz, Klima, Technik - die häufigsten Behauptungen im Faktencheck.</p>
-                    <span class="explore-card__arrow">Zur Startseite &rarr;</span>
-                </a>
-                <a href="/anlagen/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-accent-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-                    </div>
-                    <div class="explore-card__title">Interaktive Karte</div>
-                    <p class="explore-card__desc">Alle 17 geplanten Standorte mit Schutzgebieten, Abständen und Windenergiebereichen.</p>
-                    <span class="explore-card__arrow">Karte öffnen &rarr;</span>
-                </a>
-                <a href="/petition/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-primary-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    </div>
-                    <div class="explore-card__title">Petitions-Analyse</div>
-                    <p class="explore-card__desc">630 Kommentare der Gegenwind-Petition ausgewertet - was die Unterzeichner wirklich schreiben.</p>
-                    <span class="explore-card__arrow">Analyse lesen &rarr;</span>
-                </a>
-                <a href="/faq/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-accent-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    </div>
-                    <div class="explore-card__title">Häufige Fragen</div>
-                    <p class="explore-card__desc">Antworten auf die meistgestellten Fragen zu Windkraft in Nottuln - kompakt und mit Quellen.</p>
-                    <span class="explore-card__arrow">FAQ lesen &rarr;</span>
-                </a>
+        </div>
+
+        <div class="law-item" id="beteiligung">
+            <h3 class="law-title">Öffentlichkeitsbeteiligung</h3>
+            <div class="law-content">
+                <p><a href="/betroffenheit/#mitreden">Wo finde ich die Bekanntmachungen für Nottuln?</a> Bei einer bereits laufenden Anlage: <a href="/betroffenheit/#beschwerde">Lärm oder Schatten melden</a>.</p>
+                <p><strong>Wo finde ich die Fristen?</strong> Im förmlichen Verfahren veröffentlicht die Behörde das Vorhaben auf ihrer Internetseite. Bei einer Pflicht zur Umweltverträglichkeitsprüfung (UVP) kommt das zentrale UVP-Portal hinzu. Die Bekanntmachung muss für Auslegung und Einwendungen jeweils den ersten und letzten Tag nennen (<a href="https://www.gesetze-im-internet.de/bimschv_9/__8.html">§ 8</a> und <a href="https://www.gesetze-im-internet.de/bimschv_9/__9.html">§ 9 der 9. BImSchV</a>).</p>
+                <p><strong>Unterlagen einsehen:</strong> Die öffentliche Auslegung dauert einen Monat und erfolgt grundsätzlich im Internet. Beteiligte können einen leicht erreichbaren Zugang verlangen. Für geschützte Angaben wie Geschäftsgeheimnisse gelten besondere Regeln.</p>
+                <p><strong>Einwendungen erheben:</strong> Die betroffene Öffentlichkeit kann sich schriftlich oder elektronisch an die in der Bekanntmachung genannte Stelle wenden. Die Frist endet nach <a href="https://www.gesetze-im-internet.de/bimschg/__10.html">§ 10 Abs. 3 BImSchG</a> grundsätzlich zwei Wochen nach Ablauf der Auslegung. Für Anlagen der Industrieemissions-Richtlinie nennt die Vorschrift einen Monat. Prüfe die Bekanntmachung für das konkrete Vorhaben. Für Rechtsbehelfe gegen einen späteren Bescheid beachte dessen Rechtsbehelfsbelehrung.</p>
+                <p><strong>Gibt es einen Erörterungstermin?</strong> Anders als hier früher beschrieben, führt eine fristgerechte Einwendung nicht automatisch dazu. Die Behörde entscheidet auf Antrag des Vorhabenträgers, ob sie die Einwendungen erörtert. Das gilt auch bei UVP-Pflicht (<a href="https://www.gesetze-im-internet.de/bimschv_9/__12.html">§ 12 Abs. 1 der 9. BImSchV</a>).</p>
+                <p><strong>Vereinfachtes Verfahren:</strong> Windenergieanlagen mit mehr als 50 Metern Gesamthöhe sind in <a href="https://www.gesetze-im-internet.de/bimschv_4_2026/anhang_1.html">Anhang 1 Nr. 1.6 der 4. BImSchV</a> mit „V“ gekennzeichnet. Das steht für das vereinfachte Verfahren ohne die oben beschriebene Auslegung und Erörterung. Ist eine UVP durchzuführen, gilt das <a href="https://www.gesetze-im-internet.de/bimschv_4_2026/__2.html">förmliche Verfahren</a>. Auch der Vorhabenträger kann es beantragen (<a href="https://www.gesetze-im-internet.de/bimschg/__19.html">§ 19 Abs. 2 und 3 BImSchG</a>). Die sechs angekündigten Standorte in Stockum allein beantworten diese Frage nicht.</p>
+            </div>
+        </div>
+
+        <div class="law-item" id="rechtsschutz">
+            <h3 class="law-title">Was kann ich als Anwohner konkret tun?</h3>
+            <div class="law-content">
+                <p><strong>Bei der Auslegung:</strong> Such zuerst im Lageplan nach deinem Haus. Stimmen die Standorte mit der Schallprognose überein? Welches Fenster wurde dort betrachtet, welche Windräder laufen in der Rechnung nachts? Notiere dir Dokument, Seite und die Frage, die offenbleibt. <a href="/betroffenheit/#wohnlage">Weitere Fragen zu Schatten und Sicht</a></p>
+                <p>Welche Unterlagen erforderlich sind, hängt von den Genehmigungsvoraussetzungen ab. Dazu gehören Angaben zu Emissionen, unter den gesetzlichen Voraussetzungen auch eine Immissionsprognose und Naturschutzunterlagen. Im förmlichen Verfahren sind die für die Auswirkungen auf Nachbarn und Allgemeinheit relevanten Unterlagen auszulegen. Das ist nicht dasselbe wie Einsicht in die gesamte Behördenakte. <a href="https://www.gesetze-im-internet.de/bimschv_9/__4.html">§ 4</a>, <a href="https://www.gesetze-im-internet.de/bimschv_9/__4a.html">§ 4a Abs. 1 und 2</a> und <a href="https://www.gesetze-im-internet.de/bimschv_9/__10.html">§ 10 der 9. BImSchV</a>.</p>
+                <p><strong>Akteneinsicht:</strong> Wer am Verwaltungsverfahren beteiligt ist, kann bei der aktenführenden Behörde Einsicht beantragen. Nenne das Verfahren und erkläre, welche Unterlagen du brauchst, um deine rechtlichen Interessen geltend zu machen oder zu verteidigen. Dieser Anspruch gilt nicht automatisch für alle Anwohner. Bis zum Abschluss sind Entscheidungsentwürfe und unmittelbar vorbereitende Arbeiten ausgenommen. Grenzen gelten unter anderem zum Schutz Dritter und der Behördenarbeit. Bei einer Vertretung nach §§ 17 oder 18 steht der Anspruch den Vertretern zu. <a href="https://recht.nrw.de/lrgv/gesetz/01012025-verwaltungsverfahrensgesetz-fuer-das-land-nordrhein-westfalen/">§§ 13 und 29 VwVfG NRW</a>.</p>
+                <p><strong>Bei einer Einwendung:</strong> Nenne die konkrete Belastung und die Unterlage, auf die du dich beziehst. Der Antragsteller bekommt die Einwendungen mitgeteilt. Du kannst verlangen, dass die Behörde zuvor deinen Namen und deine Anschrift unkenntlich macht. Sie soll das tun, wenn diese Angaben für ein ordnungsgemäßes Verfahren nicht erforderlich sind. Das garantiert keine Anonymität (<a href="https://www.gesetze-im-internet.de/bimschv_9/__12.html">§ 12 Abs. 2 der 9. BImSchV</a>).</p>
+                <p><strong>Nach der Entscheidung:</strong> Eine Einwendung ersetzt keine Klage. Wer die Zulassung anfechten will, muss grundsätzlich eine mögliche Verletzung eigener Rechte geltend machen. <a href="/hauswert/#rechtsschutz">Was bedeutet das bei befürchtetem Wertverlust?</a> Bei Streitigkeiten über Errichtung, Betrieb oder Änderung von Windenergieanlagen an Land über 50 Meter Gesamthöhe ist im ersten Rechtszug das Oberverwaltungsgericht zuständig. Dort gilt grundsätzlich schon für die Einleitung des Verfahrens Vertretungspflicht. Prüfe die Rechtsbehelfsbelehrung sofort und hole rechtzeitig fachlichen Rat ein. <a href="https://www.gesetze-im-internet.de/vwgo/__42.html">§ 42 Abs. 2</a>, <a href="https://www.gesetze-im-internet.de/vwgo/__48.html">§ 48 Abs. 1 Nr. 3a</a> und <a href="https://www.gesetze-im-internet.de/vwgo/__67.html">§ 67 Abs. 4 VwGO</a>.</p>
+                <p><strong>Stoppt eine Klage den Bau?</strong> Widerspruch und Anfechtungsklage Dritter gegen die Zulassung einer solchen Anlage haben keine aufschiebende Wirkung. Für einen gerichtlichen Antrag auf Anordnung dieser Wirkung gilt eine eigene Frist: grundsätzlich innerhalb eines Monats nach Zustellung der Zulassung stellen <em>und begründen</em>. Bei später eingetretenen Tatsachen, die eine solche Anordnung rechtfertigen, gilt für einen darauf gestützten Antrag ein Monat ab Kenntnis. Zu den Hinweispflichten und Fristen siehe <a href="https://www.gesetze-im-internet.de/bimschg/__63.html">§ 63 Abs. 1 und 2 BImSchG</a>. Das ist keine Berechnung einer konkreten Klagefrist für Stockum.</p>
+            </div>
+        </div>
+
+        <div class="law-item" id="einvernehmen">
+            <h3 class="law-title">Gemeindliches Einvernehmen (§36 BauGB)</h3>
+            <div class="law-content">
+                <p>Bevor die Genehmigungsbehörde (hier der Kreis) über ein Vorhaben im Außenbereich entscheidet, holt sie das <strong>Einvernehmen der Gemeinde</strong> ein - deren baurechtliche Zustimmung. Das Einvernehmen ist <strong>keine politische Ermessensentscheidung</strong>: Ist ein Vorhaben nach den planungsrechtlichen und gesetzlichen Vorgaben zulässig, muss die Gemeinde ihr Einvernehmen erteilen. Versagen darf sie es nur aus den in §36 in Verbindung mit den §§31, 33 bis 35 BauGB genannten Gründen. Wer im Einzelfall dafür zuständig ist (Rat oder Verwaltung), richtet sich nach Gemeindeordnung und Hauptsatzung. </p>
+                <div class="nottuln-box"><strong>Stockum: Hätte der Rat abstimmen müssen?</strong> Gegenwind Nottuln hatte bei der Kommunalaufsicht eine Prüfung angestoßen. Nach dem Bericht der WN sah die Initiative gerade in der Größe des Projekts einen Grund, den Rat stärker einzubeziehen. Der Kreissprecher bezeichnete die Erteilung des Einvernehmens hier als „ein Geschäft der laufenden Verwaltung“. Nach Auffassung der Kommunalaufsicht brauchte es dafür keine Entscheidung im Rat oder Ausschuss. Das ist die Auskunft des Kreises an die Zeitung, keine gerichtliche Entscheidung über den Vorbescheid. <a href="/stockum/#aufsicht">Zum Verlauf in Stockum</a> (WN, 11. Juli 2026, S. 17, „Kreis sieht keine Verfahrensfehler“).</div>
+                <div class="nottuln-box">
+                    <strong>Beispiel Darup:</strong> Am 15. Dezember 2026 ging es um die Frage, wer in der Gemeinde über das Einvernehmen entscheidet. <a href="/vor-ort/#darup">Zum Ergebnis im Rat</a>.
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__36.html" target="_blank" rel="noopener">§36 BauGB</a></p>
             </div>
         </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact-section">
-        <div class="container">
-            <div class="contact-section__inner">
-                <h2>Fehler gefunden? Fragen?</h2>
-                <p>Diese Seite lebt von Genauigkeit. Wenn Ihnen ein Fehler auffällt, eine Quelle fehlt oder Sie eine andere Sichtweise mit Belegen haben - ich freue mich über jede Nachricht.</p>
-                <a href="mailto:kontakt@windkraft-nottuln.de" class="contact-section__email">kontakt@windkraft-nottuln.de</a>
+    <!-- Block 2: Wo dürfen WEA gebaut werden? -->
+    <section class="law-section" id="standort">
+        <h2>Wo dürfen Windräder gebaut werden?</h2>
+        <p class="section-intro">Für ein neues Windrad in Nottuln kommt es darauf an, ob der Standort in einem ausgewiesenen Windenergiegebiet liegt. Die Region Münster hat ihr Flächenziel erreicht.</p>
+
+        <div class="law-item" id="privilegierung">
+            <h3 class="law-title">Privilegierung im Außenbereich (§35 BauGB)</h3>
+            <div class="law-content">
+                <p>§ 35 Abs. 1 Nr. 5 BauGB zählt Windenergieanlagen zu den privilegierten Vorhaben. Wo diese Privilegierung greift, muss die ausreichende Erschließung gesichert sein und es dürfen keine öffentlichen Belange entgegenstehen. Dazu gehört etwa der Naturschutz. Für Windenergie gilt zusätzlich <a href="#regionalplan">§ 249 BauGB</a>.</p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__35.html" target="_blank" rel="noopener">§35 Abs. 1 Nr. 5 BauGB</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="regionalplan">
+            <h3 class="law-title">Regionalplan und Windenergiebereiche</h3>
+            <div class="law-content">
+                <p>Der Regionalrat hat am 31. März 2025 festgestellt, dass die Planungsregion Münster das für Ende 2032 vorgegebene Ziel von <strong>12.670 Hektar</strong> erfüllt. Das steht in der <a href="https://recht.nrw.de/gvnrw/2025-s385/">Bekanntmachung vom 17. April 2025 (GV. NRW. S. 385)</a>. Das Ziel gilt für die Region, nicht für jede Gemeinde einzeln. Für Nottuln weist die <a href="https://www.brms.nrw.de/system/files/media/document/file/32_rp-msl_7_tabelle_windenergiebereiche_mit_flaechengroessen.pdf#page=3">Tabelle zum Regionalplan (PDF, S. 3)</a> drei Bereiche mit zusammen 61 Hektar aus. Für die gesamte Region sind es <a href="https://www.brms.nrw.de/system/files/media/document/file/32_rp-msl_7_tabelle_windenergiebereiche_mit_flaechengroessen.pdf#page=7">13.306 Hektar (S. 7)</a>.</p>
+                <p><strong>Außerhalb von Windenergiegebieten</strong> kommt im Außenbereich nach dieser <a href="https://www.gesetze-im-internet.de/windbg/__5.html">Feststellung</a> grundsätzlich nur eine Ausnahme nach § 35 Abs. 2 BauGB in Betracht. Dabei muss ausgeschlossen sein, dass die in § 35 Abs. 3 Satz 1 Nr. 5 genannten Belange oder das Orts- und Landschaftsbild berührt sind. Dazu zählen etwa Natur-, Boden- und Denkmalschutz.</p>
+                <p><strong>Was bleibt möglich?</strong> Gemeinden können zusätzliche Flächen ausweisen. Auch geeignete Festsetzungen in Bauleitplänen können <a href="https://www.gesetze-im-internet.de/windbg/__2.html">Windenergiegebiete</a> sein. Für bestimmte Repowering-Vorhaben nach § 16b Abs. 1 und 2 BImSchG gilt die Beschränkung bis Ende 2030 nicht, außer in Natura-2000- oder Naturschutzgebieten. <a href="https://www.gesetze-im-internet.de/bbaug/__249.html">§ 249 Abs. 2 bis 4 BauGB</a></p>
+                <p>Eine bestehende Entscheidung muss man gesondert lesen: <a href="/stockum/#vorbescheid">Was sagt der Vorbescheid für Stockum?</a></p>
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Maßgeblich sind die amtliche Planzeichnung und die Festlegungen zum Standort. Die <a href="/anlagen/#map">Übersichtskarte</a> dient der Orientierung, nicht der parzellenscharfen Prüfung.
+                </div>
+                <p class="cross-ref"><a href="/anlagen/">Interaktive Karte mit Windenergiebereichen</a></p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__35.html" target="_blank" rel="noopener">§35 BauGB</a>, <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 BauGB</a>, <a href="https://www.gesetze-im-internet.de/windbg/__5.html" target="_blank" rel="noopener">§5 WindBG</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="uebergangssteuerung">
+            <h3 class="law-title">Übergangssteuerung Windenergie (§36a LPlG NRW)</h3>
+            <div class="law-content">
+                <p>§36a LPlG NRW ist am <strong>15. Februar 2025</strong> in Kraft getreten. Absatz 1 untersagt "für zwölf Monate ab dem 15. Februar 2025" allgemein Entscheidungen über Windenergievorhaben nach §35 Abs. 1 Nr. 5 BauGB und über deren Zulässigkeit, auch in Verfahren nach §9 BImSchG. Voraussetzung: Ein Raumordnungsplan zur Erreichung der Flächenziele ist in Aufstellung und der Vorhabenstandort liegt außerhalb der im Planentwurf vorgesehenen Windenergiegebiete. Die Regelung war damit von Anfang an befristet; nach ihrem Wortlaut lief die Zwölfmonatsfrist im Februar 2026 ab. Auch die Fassung vom 1. Juli 2026 nennt in § 36a Abs. 1 diesen Zeitraum. Eine fortgeltende Sperre im Dezember 2026 lässt sich aus diesem Absatz nicht ableiten. Sie ist nicht mit dem Rechtsregime nach Erreichen der Flächenziele (§249 BauGB) zu verwechseln. Für laufende Verfahren den aktuellen Stand bei Bezirksregierung oder Kreis erfragen.</p>
+                <p><strong>Ausnahmen laut Gesetz:</strong> Repowering-Vorhaben im Sinne des §16b Abs. 1 und 2 BImSchG (Abs. 2); Vorhaben, für die bis zum <strong>15. April 2024</strong> vollständige Genehmigungsunterlagen vorlagen (Abs. 3). Außerdem kann die Bezirksregierung auf Antrag befreien, wenn eine Störung der Planung ausnahmsweise ausgeschlossen ist; dabei sind auch alle Anlagen in räumlicher Nähe zu berücksichtigen (Abs. 4).</p>
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Aus dem Ablauf der Untersagung folgt keine Genehmigung. Für Stockum kommt es unter anderem darauf an, welche Fragen der Vorbescheid entschieden hat.
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://recht.nrw.de/lrgv/gesetz/01072026-landesplanungsgesetz-nordrhein-westfalen/" target="_blank" rel="noopener">§36a LPlG NRW (Gesetzestext, Fassung 01.07.2026)</a> · <a href="https://www.wirtschaft.nrw/uebergangssteuerung-windenergie-faq" target="_blank" rel="noopener">FAQ des Wirtschaftsministeriums NRW</a> · <a href="https://landesplanung.nrw.de/erlass-zur-lenkung-des-windenergieausbaus-der-uebergangszeit" target="_blank" rel="noopener">Erlass zur Lenkung des Windenergieausbaus (Landesplanung NRW)</a> · <a href="https://www.bezreg-muenster.de/im-fokus/energiewende-der-region/windenergie" target="_blank" rel="noopener">Regionalplan Münsterland (Bezirksregierung Münster, wirksam 17.04.2025)</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="windbg">
+            <h3 class="law-title">Windenergieflächenbedarfsgesetz (WindBG)</h3>
+            <div class="law-content">
+                <p>Die <a href="https://www.gesetze-im-internet.de/windbg/anlage.html">Anlage zum Windenergieflächenbedarfsgesetz</a> nennt für Nordrhein-Westfalen zwei Flächenziele: <strong>1,1 %</strong> der Landesfläche bis Ende 2027 und <strong>1,8 %</strong> bis Ende 2032. Für die Region Münster ist das <a href="#regionalplan">Teilflächenziel für 2032</a> bereits erreicht.</p>
+                <p><strong>Windenergiegebiete (§ 6):</strong> Für Anträge bis zum 30. Juni 2025 entfallen unter bestimmten Bedingungen die Umweltverträglichkeitsprüfung (UVP) und die artenschutzrechtliche Prüfung. Das Gebiet muss bei Genehmigung ausgewiesen sein. Bei der Ausweisung muss eine Umweltprüfung nach § 8 ROG oder § 2 Abs. 4 BauGB stattgefunden haben. Die Regel gilt nicht, soweit das Gebiet in einem Natura-2000-Gebiet, Naturschutzgebiet oder Nationalpark liegt. <a href="#artenschutzabgabe">Grundstückssicherung, ältere Anträge und Schutzmaßnahmen</a>.</p>
+                <p><strong>Beschleunigungsgebiete (§ 6b):</strong> Hier überprüft die Behörde die Umweltauswirkungen nach einem eigenen Verfahren. Es ersetzt bei erfassten Vorhaben die UVP, die Natura-2000-Prüfung, die artenschutzrechtliche Prüfung und die Prüfung der Bewirtschaftungsziele nach § 27 Wasserhaushaltsgesetz. Das ist keine Befreiung vom gesamten Wasserrecht.</p>
+                <p>Greifen beide Vorschriften, gilt § 6, sofern der Antragsteller nicht das Verfahren nach § 6b verlangt. In beiden Verfahren bleibt die UVP bei voraussichtlich erheblichen Umweltauswirkungen auf einen anderen Staat oder auf Beteiligungswunsch eines voraussichtlich erheblich betroffenen Staates erforderlich. Welches Verfahren für ein konkretes Projekt in Nottuln gilt, lässt sich aus dem Ortsnamen nicht ableiten.</p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/windbg/" target="_blank" rel="noopener">WindBG</a>, <a href="https://www.gesetze-im-internet.de/windbg/__6.html" target="_blank" rel="noopener">§6</a>, <a href="https://www.gesetze-im-internet.de/windbg/__6b.html" target="_blank" rel="noopener">§6b</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="eeg">
+            <h3 class="law-title">Überragendes öffentliches Interesse (§2 EEG)</h3>
+            <div class="law-content">
+                <p>Die Errichtung und der Betrieb von Anlagen für erneuerbare Energien liegen im überragenden öffentlichen Interesse und dienen der öffentlichen Gesundheit und Sicherheit. Bis die Stromerzeugung in Deutschland nahezu treibhausgasneutral ist, sollen erneuerbare Energien als vorrangiger Belang in Schutzgüterabwägungen eingehen. Dieser Abwägungsvorrang gilt nicht gegenüber Belangen der Landes- und Bündnisverteidigung.</p>
+                <p>Strikte fachrechtliche Anforderungen wie Immissionsrichtwerte, artenschutzrechtliche Verbote oder Standsicherheit bleiben davon <strong>unberührt</strong> - sie müssen weiterhin eingehalten werden.</p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/eeg_2014/__2.html" target="_blank" rel="noopener">§2 EEG</a> · Analyse: <a href="https://stiftung-umweltenergierecht.de/blog/das-ueberragende-oeffentliche-interesse-%C2%A7-2-eeg-2023-in-der-praxis/" target="_blank" rel="noopener">Stiftung Umweltenergierecht</a></p>
             </div>
         </div>
     </section>
 
+    <!-- Block 3: Schutzgebiete und Artenschutz -->
+    <section class="law-section" id="schutzgebiete">
+        <h2>Schutzgebiete und Artenschutz</h2>
+        <p class="section-intro">Windenergie und Naturschutz stehen oft in einem Spannungsfeld. Die Gesetze definieren klare Regeln, welche Gebiete geschützt sind und wie Artenschutz bei der Genehmigung berücksichtigt wird.</p>
 
+        <div class="law-item" id="ffh">
+            <h3 class="law-title">FFH-Gebiete (Natura 2000)</h3>
+            <div class="law-content">
+                <p>FFH-Gebiete (Fauna-Flora-Habitat) gehören zum europäischen Schutzgebietsnetz Natura 2000. Aus § 34 BNatSchG allein folgt kein pauschales Bauverbot für jedes Windrad innerhalb der Grenze. Umgekehrt kann auch ein Standort außerhalb des Gebiets eine Prüfung erfordern.</p>
+                <p><strong>Was zählt im regulären Verfahren nach § 34?</strong> Kann ein Windenergieprojekt allein oder zusammen mit anderen Projekten oder Plänen das Gebiet erheblich beeinträchtigen, muss seine Verträglichkeit mit den Erhaltungszielen geprüft werden. Sind erhebliche Beeinträchtigungen der dafür oder für den Schutzzweck maßgeblichen Bestandteile möglich, ist das Projekt grundsätzlich unzulässig.</p>
+                <p>Eine Ausnahme setzt unter anderem zwingende Gründe des überwiegenden öffentlichen Interesses voraus. Es darf keine zumutbare Alternative an anderer Stelle mit geringeren oder ohne Beeinträchtigungen geben. Für besonders geschützte, sogenannte prioritäre Arten und Lebensraumtypen gelten zusätzliche Bedingungen. Der Zusammenhang des Schutzgebietsnetzes muss durch geeignete Maßnahmen gesichert werden (§ 34 Abs. 3 bis 5). Weitere Schutz- und Planungsvorgaben bleiben zu prüfen. Für erfasste Vorhaben in <a href="#windbg">Beschleunigungsgebieten</a> gibt es ein eigenes Verfahren.</p>
+                <p class="cross-ref"><a href="/anlagen/">FFH-Gebiete auf der Karte anzeigen</a></p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:31992L0043" target="_blank" rel="noopener">FFH-Richtlinie 92/43/EWG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__34.html" target="_blank" rel="noopener">§34 BNatSchG</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="nsg">
+            <h3 class="law-title">Naturschutzgebiete (NSG)</h3>
+            <div class="law-content">
+                <p>Nach § 23 Abs. 2 BNatSchG sind nach Maßgabe der näheren Bestimmungen Handlungen verboten, die das Gebiet oder Teile davon zerstören, beschädigen, verändern oder nachhaltig stören können. Welche Verbote vor Ort gelten, steht in den Schutzbestimmungen für das jeweilige Gebiet.</p>
+                <p><strong>Korrektur:</strong> Ich hatte hier einen generellen Puffer um Naturschutzgebiete beschrieben. § 23 schreibt keinen einheitlichen Abstand in Metern vor. Daraus folgt nicht, dass jeder Standort außerhalb des Gebiets zulässig ist. Auch die frühere Aussage zum generellen Bauverbot in <a href="#ffh">FFH-Gebieten</a> ging über den dort zitierten Gesetzestext hinaus.</p>
+                <p class="cross-ref"><a href="/anlagen/">NSG auf der Karte anzeigen</a></p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__23.html" target="_blank" rel="noopener">§23 BNatSchG</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="lsg">
+            <h3 class="law-title">Landschaftsschutzgebiete (LSG)</h3>
+            <div class="law-content">
+                <p>Ob ein Landschaftsschutzgebiet einer Windenergieanlage entgegensteht, hängt auch von der Flächenplanung ab.</p>
+                <p>In einem ausgewiesenen Windenergiegebiet steht der Landschaftsschutz einem sonst zulässigen Windenergievorhaben nach § 26 Abs. 3 BNatSchG grundsätzlich nicht entgegen. Das gilt auch außerhalb solcher Windenergiegebiete, bis für das Land die Erreichung des Flächenbeitragswerts nach Anlage 1 Spalte 2 WindBG oder für den jeweiligen Planungsträger die Erreichung eines daraus abgeleiteten Teilflächenziels nach § 5 WindBG festgestellt ist.</p>
+                <p>Für die Planungsregion Münster ist <a href="#regionalplan">dieses Ziel festgestellt</a>. Außerhalb der Windenergiegebiete greift die Übergangsregel dort deshalb nicht mehr. Die Erleichterung gilt auch innerhalb der Windenergiegebiete nicht für Standorte in Natura-2000-Gebieten oder in den in Absatz 3 genannten Welterbestätten. Andere Anforderungen, etwa der Artenschutz, sind getrennt zu prüfen.</p>
+                <p>In Billerbeck änderte die Stadt die Flächen für Windräder in Hamern-Gantweg. Danach hielt die Naturschutzbehörde des Kreises ihren Widerspruch nicht aufrecht. <a href="/faktenchecks/hamern/">Welche Einwände blieben und warum das keine Entscheidung über Stockum ist</a>.</p>
+                <p class="cross-ref"><a href="/anlagen/">LSG auf der Karte anzeigen</a></p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__26.html" target="_blank" rel="noopener">§26 Abs. 3 BNatSchG</a>, <a href="https://www.gesetze-im-internet.de/windbg/__2.html" target="_blank" rel="noopener">§2 Nr. 1 WindBG</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="befreiung">
+            <h3 class="law-title">Befreiung von Naturschutzverboten (§67 BNatSchG)</h3>
+            <div class="law-content">
+                <p>§ 67 Abs. 1 BNatSchG sieht eine Befreiung auf Antrag etwa dann vor, wenn sie aus Gründen des überwiegenden öffentlichen Interesses notwendig ist. Eine zweite Möglichkeit ist eine im Einzelfall unzumutbare Belastung, sofern die Abweichung mit den Belangen von Naturschutz und Landschaftspflege vereinbar ist.</p>
+                <p>Der Anwendungsbereich ist begrenzt. Für bestimmte Verbote, etwa nach § 44, enthält Absatz 2 eine eigene Regelung. Eine Befreiung ist nicht mit der artenschutzrechtlichen Ausnahme gleichzusetzen.</p>
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Das Datum eines Vorbescheids allein beantwortet nicht, ob für ein bestimmtes Vorhaben eine Befreiung nötig ist.
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__67.html" target="_blank" rel="noopener">§67 BNatSchG</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="artenschutz">
+            <h3 class="law-title">Artenschutzrecht (§44 BNatSchG)</h3>
+            <div class="law-content">
+                <p>§ 44 Abs. 1 schützt wild lebende Tiere besonders geschützter Arten unter anderem vor Tötung und ihre Fortpflanzungs- und Ruhestätten vor Beschädigung. Das Störungsverbot betrifft streng geschützte Arten und europäische Vogelarten zu den dort genannten Zeiten. Erheblich ist eine Störung, wenn sie den Erhaltungszustand der lokalen Population verschlechtert.</p>
+                <p>Bei den von § 44 Abs. 5 erfassten Vorhaben und Arten ist nicht jeder einzelne Todesfall ein Verstoß. Entscheidend ist unter anderem, ob das Vorhaben das Tötungs- und Verletzungsrisiko signifikant erhöht und ob sich die Beeinträchtigung mit fachlich anerkannten, gebotenen Schutzmaßnahmen vermeiden lässt. Für bestimmte Gebiete gelten <a href="#windbg">besondere Prüfverfahren</a>.</p>
+                <p><strong>Brutplätze (§ 45b):</strong> Anlage 1 nennt 15 Brutvogelarten. Laut <a href="https://www.bverwg.de/071125B7B2.25.0">Bundesverwaltungsgericht (7 B 2.25, Rn. 8 und 9)</a> ist die Liste für die Kollisionsgefahr im Betrieb abschließend. Das gilt auch für Ansammlungen nicht gelisteter Arten. Andere Schutzfragen sind davon zu unterscheiden.</p>
+                <p>Die Entfernungen sind Prüfbereiche, keine pauschalen Bauverbote. Für den Rotmilan wird vom Mastfußmittelpunkt zum Brutplatz gemessen:</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li><strong>Nahbereich (500 m):</strong> Bei geringerem Abstand ist das Tötungs- und Verletzungsrisiko für die Tiere, die den Brutplatz nutzen, nach § 45b Abs. 2 signifikant erhöht.</li>
+                    <li><strong>Zentraler Prüfbereich (1.200 m):</strong> Zwischen Nahbereich und dieser Grenze gibt es in der Regel Anhaltspunkte für ein signifikant erhöhtes Risiko. Eine Analyse der Lebensräume oder der Raumnutzung kann die Erhöhung widerlegen. Anerkannte Schutzmaßnahmen können das Risiko hinreichend mindern.</li>
+                    <li><strong>Erweiterter Prüfbereich (3.500 m):</strong> Jenseits des zentralen Prüfbereichs bis zu dieser Grenze gilt das Risiko grundsätzlich als nicht signifikant erhöht. Eine Ausnahme setzt beides voraus: Die Tiere halten sich wegen ihrer Lebensraumnutzung oder funktionaler Beziehungen mit deutlich höherer Wahrscheinlichkeit im Rotorbereich auf und anerkannte Schutzmaßnahmen können die daraus folgende signifikante Risikoerhöhung nicht hinreichend verringern.</li>
+                </ul>
+                <p>Jenseits von 3.500 m verlangt § 45b Abs. 5 für dieses Risiko am betrachteten Rotmilan-Brutplatz keine Schutzmaßnahmen. Das sagt nichts über andere Brutplätze aus.</p>
+                <p class="cross-ref"><a href="/forschung/#technik">So funktioniert die Vogelerkennung</a></p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__44.html" target="_blank" rel="noopener">§44 BNatSchG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__45b.html" target="_blank" rel="noopener">§45b BNatSchG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/anlage_1.html" target="_blank" rel="noopener">Anlage 1 BNatSchG</a> (Artenliste und Abstände)</p>
+            </div>
+        </div>
+
+        <div class="law-item" id="artenschutzabgabe">
+            <h3 class="law-title">Artenschutzabgabe (§6 WindBG, §45d BNatSchG)</h3>
+            <div class="law-content">
+                <p>In ausgewiesenen Windenergiegebieten ordnet die Behörde nach §6 Abs. 1 WindBG geeignete und verhältnismäßige Minderungsmaßnahmen an, soweit Daten ausreichender Genauigkeit vorliegen (nicht älter als fünf Jahre). Sind geeignete Maßnahmen nicht verfügbar oder Daten nicht vorhanden, zahlt der Betreiber eine <strong>jährliche Zahlung</strong>:</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li><strong>450 EUR je MW installierter Leistung</strong>, wenn Schutzmaßnahmen für Vögel angeordnet werden, die die Abregelung betreffen, oder Schutzmaßnahmen mit Investitionskosten über 17.000 EUR je MW (Absatz 1 Nr. 1)</li>
+                    <li><strong>3.000 EUR je MW installierter Leistung</strong> in den übrigen Fällen (Nr. 2)</li>
+                </ul>
+                <p>Die Zahlung ist eine zweckgebundene Abgabe an den Bund; die Mittel sind für Maßnahmen nach §45d Abs. 1 BNatSchG zu verwenden (nationale Artenhilfsprogramme).</p>
+                <p><strong>Anwendungsbereich (§6 Abs. 2 WindBG):</strong> Für Anträge bis zum 30. Juni 2025 ist bei Antragstellung die vertragliche Sicherung des Grundstücks für Errichtung und Betrieb nachzuweisen. Bei Anträgen vor dem 29. März 2023 ohne endgültige Entscheidung greift die Regelung auf Verlangen des Antragstellers. Das Verfahren muss am Stichtag nicht abgeschlossen sein. Für spätere Anträge kommt in Beschleunigungsgebieten <a href="#windbg">§ 6b WindBG</a> in Betracht.</p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/windbg/__6.html" target="_blank" rel="noopener">§6 WindBG</a>, <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__45d.html" target="_blank" rel="noopener">§45d BNatSchG</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="eingriffsregelung">
+            <h3 class="law-title">Eingriffsregelung (§15 BNatSchG)</h3>
+            <div class="law-content">
+                <p>Wer in Natur und Landschaft eingreift, darf nicht einfach Geld statt Ausgleich anbieten. <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__15.html">§ 15 Abs. 1, 2, 5 und 6 BNatSchG</a> unterscheidet:</p>
+                <ol>
+                    <li><strong>Vermeiden:</strong> Gibt es am selben Ort eine zumutbare Alternative mit geringeren Beeinträchtigungen? Wer eine Beeinträchtigung nicht vermeiden kann, muss das begründen.</li>
+                    <li><strong>Ausgleichen oder ersetzen:</strong> Was sich nicht vermeiden lässt, muss der Verursacher ausgleichen oder ersetzen. Der Unterschied lässt sich am Naturhaushalt erklären: Beim Ausgleich muss die beeinträchtigte Funktion in gleichartiger Weise wiederhergestellt werden. Beim Ersatz geht es um eine gleichwertige Funktion im betroffenen Naturraum. Für das Landschaftsbild nennt <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__15.html">§ 15 Absatz 2 BNatSchG</a> eigene Anforderungen.</li>
+                    <li><strong>Abwägen:</strong> Ist das nicht in angemessener Frist möglich und gehen die Belange von Naturschutz und Landschaftspflege in der Abwägung vor, darf der Eingriff nicht stattfinden. Wird er trotz der verbleibenden Beeinträchtigungen zugelassen oder durchgeführt, ist Ersatzgeld zu zahlen.</li>
+                </ol>
+                <p>Das Geld ist zweckgebunden für zusätzliche Maßnahmen des Naturschutzes und der Landschaftspflege, möglichst im betroffenen Naturraum. Früher schrieb ich: „Jede genehmigte Windenergieanlage leistet also einen direkten Beitrag zum lokalen Naturschutz.“ Das war zu pauschal. Nicht jede Genehmigung führt zu einer Ersatzgeldzahlung, und der betroffene Naturraum kann über die Gemeindegrenze hinausreichen.</p>
+                <div class="nottuln-box">
+                    <strong>Im Kreis Coesfeld:</strong> Die <a href="https://kreistagsinfo.kreis-coesfeld.de/bi/getfile.asp?id=64708&amp;type=do#page=2">Vorlage SV-11-0076 (S. 2 bis 5)</a> nennt zum 10. Dezember 2025 einen Bestand von rund 3,25 Millionen Euro. Das Geld stammt unter anderem aus Vorhaben für Windräder, Mobilfunkmasten und Leitungen. Für 2026 plante der Kreis Ausgaben von 1.130.500 Euro, darunter 70.000 Euro für Hecken und 300.000 Euro für Grundstücke. Die 250.000 Euro für die Beweidung der Borkenberge waren für einen möglichen Eigenanteil reserviert. Der Ausschuss <a href="https://kreistagsinfo.kreis-coesfeld.de/bi/getfile.asp?id=65860&amp;type=do#page=9">nahm den Bericht zur Kenntnis (TOP 8, S. 9 und 10)</a>. Das belegt keine Auszahlung.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 4: Abstände und Immissionsschutz -->
+    <section class="law-section" id="abstaende">
+        <h2>Abstände und Immissionsschutz</h2>
+        <p class="section-intro">Wie nah dürfen Windräder an Wohnhäuser? Es gibt keinen pauschalen Mindestabstand - stattdessen schützen konkrete Immissionsgrenzwerte die Nachbarschaft.</p>
+
+        <div class="law-item" id="mindestabstand">
+            <h3 class="law-title">Kein 1.000m-Mindestabstand in NRW</h3>
+            <div class="law-content">
+                <p>In NRW gibt es <strong>keinen pauschalen 1.000-Meter-Mindestabstand</strong> für Windenergieanlagen. Die frühere Landesregelung (§§2 und 3 BauGB-AG NRW) wurde 2023 aufgehoben (Landtagsbeschluss nach Presseberichten am 25.08.2023; amtliche Verkündung hier nicht geprüft; <a href="https://www.fachagentur-wind-solar.de/veroeffentlichungen/laenderinformationen/nordrhein-westfalen" target="_blank" rel="noopener">Überblick der Fachagentur Wind und Solar</a>). Im aktuellen §249 BauGB steht keine Länderöffnungsklausel für Mindestabstände.</p>
+                <p>Stattdessen ergeben sich die tatsächlichen Abstände aus den konkreten Schutzanforderungen: Lärmschutz (TA Lärm), Schattenwurf und die Regelung zur optischen Bedrängung (2H-Regel). Je nach Anlagentyp und Gebietscharakter können die resultierenden Abstände größer oder kleiner als 1.000m sein.</p>
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Die Entfernung zum Rand eines Baugebiets ist nicht dasselbe wie die Entfernung zu einem bestimmten Wohnhaus. Beides ersetzt keine Schallprognose.
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 BauGB</a> (aktuelle Fassung ohne Abstandsklausel)</p>
+            </div>
+        </div>
+
+        <div class="law-item" id="repowering">
+            <h3 class="law-title">Repowering: Darf der Ersatz näher an die Häuser rücken?</h3>
+            <div class="law-content">
+                <p>Das ist eine offene Frage in der örtlichen Debatte. Ein Zeitungsbeitrag vom 07.04.2026 (bei <a href="https://windsinn-nottuln.info/2026/04/07/windraeder-koennten-durch-repowering-naeher-an-siedlungen-ruecken-07-04-2026/" target="_blank" rel="noopener">Windsinn wiedergegeben</a>) spricht von einer Möglichkeit, nicht von einem Automatismus. Der Gesetzestext: §16b Abs. 2 BImSchG verlangt bei vollständigem Austausch, dass die neue Anlage innerhalb von 48 Monaten nach dem Rückbau errichtet wird und der Abstand <em>zwischen Bestandsanlage und neuer Anlage</em> höchstens das Fünffache der Gesamthöhe der neuen Anlage beträgt. Das betrifft nicht den Abstand zur Wohnbebauung. Nach §16b Abs. 3 darf die Genehmigung nicht versagt werden, nur weil nicht alle TA-Lärm-Werte eingehalten werden, wenn der Immissionsbeitrag nach dem Repowering absolut niedriger ist als der der ersetzten Anlage und die Anlage dem Stand der Technik entspricht.</p>
+                <p>Zusätzlich: §249 Abs. 3 BauGB nimmt Repowering-Vorhaben bis Ende 2030 von der Rechtsfolge des Abs. 2 aus (außer in Natura-2000- und Naturschutzgebieten). Der Verweis lautet auf §16b BImSchG "in der Fassung der Bekanntmachung vom 17. Mai 2013 (BGBl. I S. 1274; 2021 I S. 123), das zuletzt durch Artikel 1 des Gesetzes vom 24. September 2021 (BGBl. I S. 4458) geändert worden ist". Dieser Fassungsverweis darf nicht ungeprüft durch den heutigen Text ersetzt werden. Ob ein konkretes Repowering in Nottuln näher an Wohnbebauung heranreicht, hängt vom Einzelfall ab und ist hier nicht belegt.</p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bimschg/__16b.html" target="_blank" rel="noopener">§16b BImSchG</a>, <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 Abs. 3 BauGB</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="bedraengung">
+            <h3 class="law-title">Optisch bedrängende Wirkung (2H-Regel)</h3>
+            <div class="law-content">
+                <p>Windenergieanlagen können durch ihre Höhe und die Drehbewegung der Rotoren eine <strong>optisch bedrängende Wirkung</strong> auf nahegelegene Wohngebäude haben. Der Schutz ergibt sich aus dem baurechtlichen Gebot der Rücksichtnahme (§35 Abs. 3 Satz 1 BauGB). Die Beurteilung hat sich durch eine Gesetzesänderung 2023 verändert.</p>
+
+                <p><strong>Bis Januar 2023: Richtwerte aus der Rechtsprechung (3H)</strong></p>
+                <p>Das OVG NRW entwickelte 2006 grobe Anhaltswerte zur Beurteilung:</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li><strong>Ab 3x Gesamthöhe (3H):</strong> In der Regel keine bedrängende Wirkung</li>
+                    <li><strong>2x bis 3x Gesamthöhe:</strong> Besonders intensive Einzelfallprüfung erforderlich</li>
+                    <li><strong>Unter 2x Gesamthöhe:</strong> Überwiegend bedrängende Wirkung anzunehmen</li>
+                </ul>
+                <p>Diese Richtwerte waren keine festen Grenzen - die Prüfung der konkreten Umstände im Einzelfall blieb immer erforderlich.</p>
+
+                <p><strong>Seit 01.02.2023: Gesetzliche Schwelle (2H)</strong></p>
+                <p>Mit §249 Abs. 10 BauGB hat der Gesetzgeber die Schwelle erstmals gesetzlich geregelt: Bei einem Abstand von mindestens dem <strong>Doppelten der Gesamthöhe (2H)</strong> steht eine optisch bedrängende Wirkung dem Vorhaben "in der Regel nicht entgegen". Diese gesetzliche Vermutung kann in atypischen Konstellationen widerlegt werden - allerdings nach einem strengen Maßstab.</p>
+                <p>Gemessen wird von der Mitte des Mastfußes bis zu einer zulässigen baulichen Nutzung zu Wohnzwecken. Die Höhe ist die Nabenhöhe plus Rotorradius.</p>
+
+                <p><strong>Unter 2H:</strong> Bei geringerem Abstand muss die Behörde im Einzelfall prüfen, ob das Windrad optisch bedrängend wirkt.</p>
+
+                <div class="nottuln-box">
+                    <strong>Rechenbeispiel:</strong> Bei einer angenommenen Gesamthöhe von 250 Metern beträgt die doppelte Höhe 500 Meter. Das ist weder eine Höhenangabe für Stockum noch ein allgemeiner Mindestabstand.
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 Abs. 10 BauGB</a>, OVG NRW 09.08.2006 - 8 A 3726/05</p>
+            </div>
+        </div>
+
+        <div class="law-item" id="laerm">
+            <h3 class="law-title">Lärmschutz (TA Lärm)</h3>
+            <div class="law-content">
+                <p>Die <strong>Technische Anleitung zum Schutz gegen Lärm</strong> (TA Lärm) legt fest, wie viel Lärm von Windenergieanlagen an Wohngebäuden ankommen darf. Beispiele für Immissionsrichtwerte nach Gebietstyp:</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li><strong>Reines Wohngebiet:</strong> 35 dB(A) nachts</li>
+                    <li><strong>Allgemeines Wohngebiet:</strong> 40 dB(A) nachts</li>
+                    <li><strong>Mischgebiet:</strong> 45 dB(A) nachts</li>
+                </ul>
+                <p><strong>Und bei sehr tiefen Tönen?</strong> Liegt die Schallenergie vorwiegend unter 90 Hertz, verlangt <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_26081998_IG19980826.htm">Nr. 7.3 der TA Lärm</a> eine Beurteilung im Einzelfall nach den örtlichen Verhältnissen. Schädliche Umwelteinwirkungen können insbesondere dann auftreten, wenn tieffrequente Geräusche in schutzbedürftigen Räumen bei geschlossenen Fenstern deutlich wahrnehmbar sind und der nach Anhang A.1.5 ermittelte C-bewertete Mittelungspegel den A-bewerteten um mehr als 20 Dezibel übersteigt. Das ist die Differenz zwischen zwei Bewertungen des Geräuschs, kein Grenzwert von 20 Dezibel für Infraschall.</p>
+                <p>Warum stehen dann im Datenblatt Werte über 100 dB(A)? Sie beschreiben die Schallabgabe der Anlage. Den Richtwert am Haus vergleicht man nicht damit, sondern mit dem für diesen Ort ermittelten Beurteilungspegel. Die Schallprognose prüft die zu erwartende Belastung. Eine mögliche Maßnahme ist ein schallreduzierter Nachtbetrieb. <a href="/technik/#schall">Wie sich zwei Betriebsweisen derselben Anlage unterscheiden</a>.</p>
+                <p>Wenn das Rotorgeräusch rhythmisch lauter und leiser wird, spricht man von Amplitudenmodulation. Das ist etwas anderes als Infraschall. Der <a href="https://www.umweltbundesamt.de/system/files/medien/479/publikationen/texte_69-2022_geraeuschwirkungen_bei_der_nutzung_von_windenergie_an_land.pdf#page=157">Forschungsbericht des Umweltbundesamts (PDF-S. 157)</a> beschreibt, wie dieser Wechsel entsteht.</p>
+                <p><strong>Gibt es einen Zuschlag für das wiederkehrende Rotorgeräusch?</strong> Die <a href="https://www.lai-immissionsschutz.de/media/20171201-top09_1_anlage_lai_hinweise_wka-_stand_2016_06_30_veroeffentlicht_2_1512116255.pdf#page=4">LAI-Hinweise (PDF, S. 4)</a> stufen das typische Geräusch in der Regel weder als ton- noch als impulshaltig ein. Im Fall <a href="https://nrwe.justiz.nrw.de/ovgs/ovg_nrw/j2019/8_B_858_19_Beschluss_20191219.html">8 B 858/19 (OVG NRW, Rn. 9 und 10)</a> reichte der allgemeine Hinweis auf den Rotorschlag für einen pauschalen Zuschlag nicht aus. Das sagt nicht, dass niemand das Geräusch störend findet.</p>
+                <p><strong>Baulärm:</strong> Baustellen sind von der TA Lärm ausgenommen. Für Baumaschinen nennt die <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_19081970_IGI7501331.htm">AVV Baulärm, Nr. 3.1</a> eigene Richtwerte. In einem Gebiet mit vorwiegend Wohnungen sind es tagsüber 55 und nachts 40 dB(A). Die Nachtzeit reicht hier von 20 bis 7 Uhr.</p>
+                <p class="cross-ref"><a href="/forschung/#schall">Studien zu Schall und Schlaf</a></p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_26081998_IG19980826.htm" target="_blank" rel="noopener">TA Lärm</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="schatten">
+            <h3 class="law-title">Schattenwurf</h3>
+            <div class="law-content">
+                <p>Die <a href="https://www.lai-immissionsschutz.de/media/wka_schattenwurfhinweise_stand_23_1588595757.01.pdf#page=5">LAI-Hinweise (PDF, S. 4 und 5)</a> nennen Richtwerte für den wechselnden Schatten der Rotorblätter. Am selben Beurteilungspunkt zählen alle einwirkenden Anlagen zusammen.</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li><strong>30 Stunden pro Kalenderjahr</strong> astronomisch maximal mögliche Beschattung. Diese Begrenzung gilt auch für eine Abschaltautomatik ohne Wetterdaten.</li>
+                    <li><strong>8 Stunden pro Kalenderjahr</strong> tatsächliche Beschattung bei einer Automatik, die etwa die Stärke des Sonnenlichts berücksichtigt. Das ist keine Wetterprognose.</li>
+                    <li><strong>30 Minuten pro Tag</strong> zusätzlich zum Jahreswert. Bei geplanten Anlagen zählt die maximal mögliche, bei bestehenden die tatsächliche Dauer. Bei Überschreitung an mindestens drei Tagen verlangen die Hinweise geeignete Maßnahmen zur Begrenzung.</li>
+                </ul>
+                <p>Eine gezielte Abschaltung hält den Rotor in den betreffenden Zeitfenstern an. Die konkreten Auflagen stehen in der Genehmigung. <a href="/faq/#schatten">Welche Rolle spielt die Himmelsrichtung?</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 5: Finanzielle Beteiligung -->
+    <section class="law-section" id="beteiligung-finanziell">
+        <h2>Finanzielle Beteiligung</h2>
+        <p class="section-intro">Zwei Gesetze regeln, wie Gemeinden und Bürger finanziell an Windenergieanlagen beteiligt werden: das EEG auf Bundesebene und das Bürgerenergiegesetz NRW.</p>
+
+        <p>Wer ein Grundstück für ein Windrad zur Verfügung stellt, kann dafür ein Entgelt vereinbaren. Diese oft als Pacht bezeichnete Zahlung ist keine Gemeindebeteiligung nach § 6 EEG. <a href="/dokumentation/faktencheck-prof-schulte.html#claim13">Wann ist der Preis auffällig?</a> Und <a href="/dokumentation/faktencheck-prof-schulte.html#claim27">wer trägt das Rückbaurisiko?</a></p>
+
+        <div class="law-item" id="eeg6">
+            <h3 class="law-title">§6 EEG - Gemeindebeteiligung</h3>
+            <div class="law-content">
+                <p>§6 Abs. 1 EEG: Anlagenbetreiber "sollen" betroffene Gemeinden finanziell beteiligen; sie "dürfen" ihnen Beträge durch einseitige Zuwendungen ohne Gegenleistung anbieten. Bei Windenergieanlagen an Land mit mehr als 1.000 Kilowatt installierter Leistung dürfen bis zu <strong>0,2 Cent pro Kilowattstunde</strong> für die tatsächlich eingespeiste und die gesetzlich definierte fiktive Strommenge nach Anlage 2 Nr. 7.2 angeboten werden. Betroffen sind Gemeinden, deren Gebiet zumindest teilweise im Umkreis von <strong>2.500 Metern</strong> um die Turmmitte liegt; bei mehreren Gemeinden wird nach Flächenanteil im Umkreis aufgeteilt (Abs. 2). Es gibt keine automatische feste Abgabe pro Anlage: Die Zahlung setzt eine Vereinbarung in Schrift- oder elektronischer Form voraus (Abs. 4).</p>
+                <p>Hat der Betreiber für den Strom eine Förderung nach dem EEG in Anspruch genommen, kann er die im Vorjahr gezahlten Beträge vom Netzbetreiber erstattet verlangen (§6 Abs. 5). Ohne EEG-Förderung gilt diese Erstattung nach dem Wortlaut nicht.</p>
+                <div class="nottuln-box">
+                    <p><strong>Was hat Nottuln bekommen?</strong> Bis März 2025 waren nach Angaben der Gemeinde rund <strong>10.000 Euro</strong> aus der Windenergie in die Gemeindekasse geflossen. Das berichteten die Westfälischen Nachrichten am 13. März 2025 (Baumberge, S. 14) unter Berufung auf eine Pressemitteilung der Gemeinde. Auch <a href="https://windsinn-nottuln.info/2025/03/13/10-000-euro-aus-windenergieanlagen-fuer-die-gemeinde-nottuln/">Windsinn dokumentiert die Mitteilung</a>. Die Summe ist der damalige Stand, kein Jahresbetrag.</p>
+                    <p><strong>Wofür sind die 4.000 Euro?</strong> Laut <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70071&amp;type=do#page=3">Vorlage 074/2022/3 (S. 3, PDF)</a> beauftragte der Rat die Verwaltung am 17. September 2024, mit einem Teil der Einnahmen nach § 6 EEG die Bürgerförderung fortzusetzen. Die Gemeinde nennt auf ihrer <a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/foerderprogramm-klimaschutz">Seite zum Förderprogramm</a> 4.000 Euro für Balkonkraftwerke. Das ist eine Verwendung von Einnahmen, kein weiterer Zahlungseingang.</p>
+                    <p><strong>Was ist für 2027 geplant?</strong> Im Haushaltsentwurf stehen beim Konto 452701 („Erträge nach dem EEG“) <strong>50.000 Euro</strong> für Windenergie (Änderungsliste zu Vorlage 214/2026, <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=71314&amp;type=do#page=1">Anlage 1, S. 1</a>). Der Ansatz sagt, womit die Gemeinde für 2027 rechnet. Er ist keinem bestimmten Windpark zugeordnet.</p>
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://www.gesetze-im-internet.de/eeg_2014/__6.html" target="_blank" rel="noopener">§6 EEG</a>; zur Gewerbesteuer siehe <a href="/buergerbeteiligung/#rechtsrahmen">Bürgerbeteiligung, Rechtsrahmen</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="buergenG">
+            <h3 class="law-title">Bürgerenergiegesetz NRW - Dreistufige Beteiligung</h3>
+            <div class="law-content">
+                <p>Das <strong>Bürgerenergiegesetz NRW</strong> (BürgEnG) gilt seit dem 28. Dezember 2023 und wurde durch das <a href="https://recht.nrw.de/gvnrw/2026-s305/" target="_blank" rel="noopener">Erste Änderungsgesetz</a> (GV. NRW. 2026 S. 305, verkündet 21.05.2026, in Kraft am Folgetag) geändert. Es verpflichtet Vorhabenträger neuer Windenergieanlagen, den Standortgemeinden ein Angebot zur finanziellen Beteiligung von Einwohnern und Gemeinden zu machen. Nicht erfasst sind u.a. Anlagen von Bürgerenergiegesellschaften und bestimmte Anlagen zur Eigenversorgung im Gewerbegebiet (§2). Nach §13 gilt das Gesetz nicht für bis zum 27.12.2023 genehmigte Anlagen und für Anlagen, für die vor diesem Datum vollständige Antragsunterlagen eingereicht wurden. Es sieht drei Stufen vor:</p>
+
+                <p><strong>Stufe 1: Beteiligungsvereinbarung</strong> (Regelfall, §7)</p>
+                <p>Vorhabenträger und Standortgemeinde verhandeln eine Beteiligungsvereinbarung. Mögliche Formen sind u.a. Beteiligung an der Projektgesellschaft, Kauf von Anlagen, Anlageprodukte, vergünstigte Stromtarife, pauschale Zahlungen oder Finanzierung von Stiftungen und Vereinen. Nach der Neufassung ist der Abschluss der Behörde spätestens bis zur Inbetriebnahme der ersten Anlage nachzuweisen (früher: innerhalb eines Jahres nach Genehmigung).</p>
+
+                <p><strong>Stufe 2: Ersatzbeteiligung</strong> (§8)</p>
+                <p>Fehlt dieser Nachweis, muss der Vorhabenträger spätestens sechs Monate nach Inbetriebnahme der ersten Anlage Folgendes anbieten:</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li>eine jährliche Zahlung von <strong>0,2 ct/kWh</strong> an die beteiligungsberechtigten Gemeinden über 20 Jahre ab Inbetriebnahme (Aufteilung bei mehreren Gemeinden wie bei §6 EEG)</li>
+                    <li>ein <strong>Nachrangdarlehen</strong> für beteiligungsberechtigte Personen: Beteiligungsvolumen mindestens 90.000 Euro je MW, Mindestanlagesumme höchstens 500 Euro, Zeichnung bis 25.000 Euro je Person, Laufzeit zehn Jahre, Verzinsung mindestens nach der KfW-Festlegung im Programm "Erneuerbare Energien Standard"</li>
+                </ul>
+                <p>Beteiligungsberechtigt sind natürliche Personen, die zum Zeitpunkt der Erteilung der immissionsschutzrechtlichen Genehmigung seit mindestens drei Monaten ihren Haupt- oder Nebenwohnsitz in einer beteiligungsberechtigten Gemeinde haben (§ 5); das sind die Gemeinden nach §6 Abs. 2 Satz 2 EEG (2.500-m-Umkreis).</p>
+                <p><strong>Zweimal 0,2 Cent?</strong> Nein, nicht automatisch. Die Zahlung an die Gemeinden kann der Vorhabenträger nach <a href="https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng#ss-8-ersatzbeteiligung">§ 8 Abs. 1 BürgEnG</a> auch als Angebot nach § 6 EEG ausgestalten. Dann gelten dafür die Regeln des EEG. Es ist dasselbe Angebot.</p>
+                <p><strong>Neu seit Mai 2026 (§ 8 Abs. 1a):</strong> Für Anlagen <em>außerhalb</em> von Windenergiegebieten muss der Vorhabenträger den beteiligungsberechtigten Gemeinden zusätzlich jährlich 0,1 ct/kWh für die tatsächlich eingespeiste Strommenge anbieten, für 20 Jahre ab Inbetriebnahme. Das gilt nicht für Repowering nach § 16b Abs. 2 Satz 2 BImSchG, wenn alle Bestandsanlagen außerhalb von Windenergiegebieten liegen und nicht mehr neue als alte Anlagen entstehen. Nach § 13 Abs. 2 entfällt dieses Zusatzangebot auch für Anlagen, die am 1. Januar 2026 bereits eine immissionsschutzrechtliche Genehmigung hatten.</p>
+
+                <p><strong>Stufe 3: Ausgleichsabgabe</strong> (§ 9)</p>
+                <p>Solange der Vorhabenträger die Pflichten aus § 8 Abs. 1 und 2 nicht oder nicht vollständig erfüllt, kann die zuständige Behörde auf Antrag der beteiligungsberechtigten Gemeinde eine Ausgleichsabgabe von <strong>0,8 ct/kWh</strong> für die tatsächlich eingespeiste Strommenge festsetzen, längstens 20 Jahre ab Inbetriebnahme der ersten Anlage.</p>
+
+                <div class="nottuln-box">
+                    <strong>In Nottuln:</strong> Die Regeln lassen sich nicht pauschal auf alle Anlagen übertragen. Entscheidend sind unter anderem Betreiberform, Stichtag und Lage. Eine Beteiligungsmöglichkeit ist keine Garantie für eine Rendite. <a href="/buergerbeteiligung/">Was ein Nachrangdarlehen bedeutet</a>
+                </div>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng">BürgEnG NRW (Stand 22.05.2026)</a>, <a href="https://recht.nrw.de/lrgv/gesetz/28122023-gesetz-ueber-die-beteiligung-von-buergerinnen-und-buergern-sowie-gemeinden-der/" target="_blank" rel="noopener">BürgEnG NRW (Fassung 2023)</a>, <a href="https://recht.nrw.de/gvnrw/2026-s305/" target="_blank" rel="noopener">Änderungsgesetz 2026</a> · Erläuterung: <a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">Wirtschaftsministerium</a> · Vertiefung: <a href="/buergerbeteiligung/">Bürgerbeteiligung am Windpark – Modelle und Pro/Contra</a></p>
+            </div>
+        </div>
+
+        <div class="law-item" id="zweckbindung">
+            <h3 class="law-title">Zweckbindung der Gelder</h3>
+            <div class="law-content">
+                <p>Nach §10 BürgEnG haben die Gemeinden die Mittel aus Ersatzbeteiligung und Ausgleichsabgabe "zur Steigerung der Akzeptanz für die Windenergieanlagen bei ihren Einwohnerinnen und Einwohnern" einzusetzen. Als Maßnahmen kommen "insbesondere" in Betracht (nicht abschließend):</p>
+                <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
+                    <li>Aufwertung von Ortsbild und ortsgebundener Infrastruktur, ländliche Entwicklung</li>
+                    <li>Optimierung der Energiekosten oder des Energieverbrauchs von Gemeinde und Einwohnern</li>
+                    <li>Förderung kommunaler Veranstaltungen oder Einrichtungen für Kultur, Bildung oder Freizeit oder unternehmerischer Tätigkeiten in der Gemeinde</li>
+                    <li>Kommunale Bauleit- und Wärmeplanung im Bereich erneuerbarer Energien</li>
+                    <li>Maßnahmen für Natur- und Artenschutz</li>
+                    <li>Klimaschutz und Klimaanpassung</li>
+                </ul>
+                <p>Die Gemeinde legt im Haushaltsaufstellungsverfahren dar, wofür sie die Einnahmen voraussichtlich einsetzen wird (§10 Abs. 2). Die Einnahmen aus Beteiligungsvereinbarung, Ersatzbeteiligung und Ausgleichsabgabe werden von den Finanzausgleichsvorschriften nicht erfasst (§10 Abs. 3). Das Gesetz schreibt keine feste Verwendung vor; Kritiker können einwenden, dass "Akzeptanz" ein weiter Begriff ist.</p>
+                <p class="law-reference">Rechtsgrundlage: <a href="https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng">BürgEnG NRW (Stand 22.05.2026)</a>, <a href="https://recht.nrw.de/lrgv/gesetz/28122023-gesetz-ueber-die-beteiligung-von-buergerinnen-und-buergern-sowie-gemeinden-der/" target="_blank" rel="noopener">§10 BürgEnG NRW</a>, <a href="https://www.energy4climate.nrw/aktuelles/newsroom/buergerenergiegesetz-nrw-einfach-erklaert" target="_blank" rel="noopener">NRW.Energy4Climate Erklärung</a></p>
+            </div>
+        </div>
+    </section>
+  </article>
 </Default>

@@ -1,0 +1,124 @@
+<figure class="shadow-demo" data-no-terms>
+  <figcaption>Wann stoppt der Rotor?</figcaption>
+  <p>Stell dir vor, an deinem Fenster sind die acht Stunden Schattenschlag für dieses Jahr schon erreicht. Jetzt geht die Sonne hinter dem Windrad auf.</p>
+  <svg viewBox="0 0 440 238" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="morning-sky" x2="0" y2="1">
+        <stop stop-color="#b9e2ec"/><stop offset=".8" stop-color="#fff1cd"/>
+      </linearGradient>
+    </defs>
+    <rect width="440" height="238" fill="url(#morning-sky)"/>
+    <path d="M0 180Q74 166 171 170T330 157Q390 134 440 146V238H0Z" fill="#accdbb"/>
+    <path d="M0 190Q60 170 128 185T285 179T440 165V238H0Z" fill="#80ad8c"/>
+    <path d="M0 211Q112 183 263 206T440 192V238H0Z" fill="#629575"/>
+    <path d="M0 226Q147 198 296 216T440 206V238H0Z" fill="#387567"/>
+    <g fill="#35675d">
+      <path d="M417 211v-41h5v41z"/>
+      <ellipse cx="419" cy="160" rx="15" ry="26"/>
+    </g>
+    <path d="M303 212v-42l30-29 31 29v42Z" fill="#fff8e4"/>
+    <path d="M364 170h40v42h-40z" fill="#dfb798"/>
+    <path d="M380 146v-15h9v23" fill="#934e38"/>
+    <path d="M333 138h45l32 34h-46z" fill="#b75b3e"/>
+    <path d="M297 172l36-34 34 34" stroke="#733f34" stroke-width="5" fill="none"/>
+    <path d="M341 212v-32h14v32M375 181h17v18h-17z" fill="#305467"/>
+    <path d="M140 205l3-97h4l4 97z" fill="#f7fffd" stroke="#345967" stroke-width="1.5"/>
+    <line data-light x1="81" y1="57" x2="325" y2="191" stroke="#ffdf76" stroke-width="9" stroke-opacity=".65"/>
+    <line data-light x1="81" y1="57" x2="325" y2="191" stroke="#fffdf1" stroke-width="3"/>
+    <g data-sun transform="translate(81 57)"><circle r="24" fill="#fff5ba" opacity=".8"/><circle r="16" fill="#ffbd39"/></g>
+    <g transform="translate(145 108)" fill="#143e4c">
+      <g data-rotor transform="rotate(12)">
+        {[0,120,240].map(a=><path transform={`rotate(${a})`} d="M-1 0L-4 -14Q-3 -32 0 -52Q2 -52 2 -12L1 0Z"/>)}
+      </g>
+      <circle r="5"/><circle r="2" fill="#eef9fa"/>
+    </g>
+    <rect x="315" y="180" width="20" height="22" fill="#ffda70" stroke="#264951" stroke-width="2.5"/>
+    <path d="M325 180v22m-10-11h20" stroke="#264951" stroke-width="1.5"/>
+  </svg>
+  <div class="state" role="status">Die Automatik stoppt den Rotor. So ziehen keine Blattschatten über dein Fenster.</div>
+  <button type="button" hidden>Abschaltung zeigen</button>
+</figure>
+<script>
+  for (const demo of document.querySelectorAll('.shadow-demo')) {
+    const rotor = demo.querySelector('[data-rotor]')!;
+    const sun = demo.querySelector('[data-sun]')!;
+    const light = demo.querySelectorAll('[data-light]');
+    const status = demo.querySelector<HTMLElement>('.state')!;
+    const button = demo.querySelector('button')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const messages = [
+      'Der Rotor dreht sich. Die Sonne scheint unter den Blättern hindurch.',
+      status.textContent!,
+      'Die Sonne steht jetzt höher. Der Rotor kann wieder anlaufen.'
+    ];
+    // In this example the blades stop before the light path reaches the rotor
+    // and restart after it has cleared the tips. Times are for playback only.
+    const stop = 3000, restart = 7500, end = 10500;
+    let elapsed = end, frame = 0, previous = 0, step = -1;
+    function draw(ms: number) {
+      const phase = ms < stop ? 0 : ms < restart ? 1 : 2;
+      const t = phase === 0 ? .08 * ms / stop : phase === 1 ? .08 + .77 * (ms-stop)/(restart-stop) : .85 + .15 * (ms-restart)/(end-restart);
+      const x = 34 + 155*t*t, y = 27 + 146*(1-t)**2;
+      sun.setAttribute('transform',`translate(${x} ${y})`);
+      for (const line of light) {
+        line.setAttribute('x1', String(x));
+        line.setAttribute('y1', String(y));
+      }
+      // Ease into and out of the stop without a jump in blade position.
+      const turn = Math.max(0, stop-ms, ms-restart) / stop;
+      const angle = 12 + (ms < stop ? -1 : 1) * 280 * turn ** 1.5;
+      rotor.setAttribute('transform',`rotate(${angle})`);
+      if (step !== phase) {
+        step = phase;
+        status.textContent = messages[phase];
+      }
+    }
+    function tick(now: number) {
+      if (previous) elapsed = Math.min(end, elapsed + now-previous);
+      previous = now;
+      draw(elapsed);
+      if (elapsed < end) frame = requestAnimationFrame(tick);
+      else {
+        frame = 0;
+        button.textContent = 'Noch einmal abspielen';
+      }
+    }
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      button.textContent = 'Weiter';
+    }
+    button.addEventListener('click', () => {
+      if (reduced.matches) {
+        draw([0, 5500, end][(step+1)%3]);
+        button.textContent = ['Abschaltung zeigen','Danach','Von vorn'][step];
+      } else if (frame) pause();
+      else {
+        if (elapsed === end) elapsed = 0;
+        previous = 0;
+        button.textContent = 'Pause';
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    function reset() {
+      pause();
+      elapsed = end;
+      if (reduced.matches) draw(0);
+      else draw(5500);
+      button.textContent = 'Abschaltung zeigen';
+    }
+    reduced.addEventListener('change',reset);
+    reset();
+    button.hidden = false;
+  }
+</script>
+<style>
+  figure{margin:1.4rem 0;max-width:34rem;text-align:left}
+  figcaption{font-weight:700;font-size:1.2rem;color:var(--color-primary-dark)}
+  figure p{margin:.35rem 0 .8rem}
+  svg{display:block;width:100%;margin-block:.75rem;border-radius:.65rem}
+  .state{line-height:1.45;min-height:3lh}
+  button{font:inherit;font-weight:600;min-height:44px;background:var(--color-primary-dark);color:var(--color-white);padding:.5rem 1rem;border:none;border-radius:.55rem;cursor:pointer;margin-top:.6rem}
+  button:hover{background:var(--color-primary)}
+  @media print{button{display:none}.state{min-height:0}}
+</style>

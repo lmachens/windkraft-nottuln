@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import FaktencheckLayout from '../../layouts/FaktencheckLayout.astro';
 import ClaimCard from '../../components/ClaimCard.astro';
+import CheckGraphic from '../../components/CheckGraphic.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('faktenchecks');
@@ -16,5 +17,5 @@ const { Content } = await render(entry);
 ---
 
 <FaktencheckLayout entry={entry}>
-  <Content components={{ ClaimCard }} />
+  <Content components={{ ClaimCard, CheckGraphic }} />
 </FaktencheckLayout>

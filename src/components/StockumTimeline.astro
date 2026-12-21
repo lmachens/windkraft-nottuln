@@ -1,0 +1,16 @@
+---
+import { sources } from '../data/updates';
+---
+<ol class="plans" id="grafik" aria-label="Planungsstände in Stockum">
+  <li><strong>August 2025 · 8 Anlagen</strong>Acht Windräder sind im Gespräch. Darüber berichten die Westfälischen Nachrichten (WN). <small>WN, 16.08.2025, S. 15, „Gemeinde und Stadtwerke im Dialog“</small></li>
+  <li><strong>November 2025 · 7 Anlagen</strong>Nach dem Bericht zur Windmesse entfällt ein Standort. Der Zippenberg ist noch in Prüfung. Auf der <a href={sources.municipality}>Gemeindeseite</a> steht die Sieben. <small>WN, 29.11.2025, S. 17</small></li>
+  <li><strong>Mai 2026 · 6 Anlagen</strong>Auch der Standort am Zippenberg entfällt. Die <a href={sources.project}>Stadtwerke Münster</a> nennen sechs Anlagen zwischen Nottuln, Darup und Hövel. <small>WN, 12.05.2026, S. 13</small></li>
+</ol>
+<a href="/anlagen/#kartenansicht">Frühere Planung auf der Karte: sechs ungefähre Standorte</a>
+<style>
+  ol.plans{list-style:none;padding:0 0 0 .45rem;margin:1.35rem 0 .8rem;font-size:1.04rem;line-height:1.45}
+  ol.plans li{margin:0;position:relative;padding:0 0 1rem 1.3rem;border-left:2px solid var(--color-border)}
+  ol.plans li:last-child{padding-bottom:0;border-left-color:transparent}
+  li::before{content:'';position:absolute;left:-.43rem;top:.42rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--color-primary)}
+  strong,small{display:block}strong{color:var(--color-primary-dark);font-size:1.14rem}small{color:var(--color-text-muted)}
+</style>

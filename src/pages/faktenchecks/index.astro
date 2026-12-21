@@ -1,140 +1,86 @@
 ---
 import { getCollection } from 'astro:content';
 import Default from '../../layouts/Default.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-
+import Chapters from '../../components/Chapters.astro';
+import { sources, edition, formatDate } from '../../data/updates';
+import { debatte, checkUrl } from '../../data/debatte';
+import { hasGraphic } from '../../data/grafiken';
 const entries = await getCollection('faktenchecks');
 const dateOf = (e: (typeof entries)[number]) => e.data.updatedAt ?? e.data.publishedAt;
 const sorted = entries.sort((a, b) => dateOf(b).getTime() - dateOf(a).getTime());
-
-const formatDate = (d: Date) =>
-  d.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 ---
-
-<Default
-  title="Alle Faktenchecks – Windkraft Nottuln"
-  description="Übersicht aller Faktenchecks zur Windkraft-Debatte in Nottuln: geprüfte Aussagen mit Originalquellen, peer-reviewter Forschung und Behördenstellungnahmen."
-  ogDescription="Übersicht aller Faktenchecks zur Windkraft-Debatte in Nottuln."
->
-  <Breadcrumbs trail={[{ label: 'Startseite', href: '/' }, { label: 'Faktenchecks' }]} />
-
-  <section class="checks-list">
-    <div class="checks-list__inner">
-      <header class="checks-list__header">
-        <h1>Faktenchecks</h1>
-        <p>
-          Geprüfte Aussagen aus der Windkraft-Debatte in Nottuln. Jede Behauptung mit Originalquelle,
-          peer-reviewter Forschung und ggf. Behördenstellungnahme belegt.
-        </p>
-      </header>
-
-      <ol class="checks-list__items">
-        {sorted.map((entry) => (
-          <li class="check-item">
-            <a href={`/dokumentation/${entry.id}.html`} class="check-item__link">
-              <time class="check-item__date" datetime={dateOf(entry).toISOString()}>
-                {entry.data.updatedAt
-                  ? `Aktualisiert: ${formatDate(entry.data.updatedAt)}`
-                  : formatDate(entry.data.publishedAt)}
-              </time>
-              <h2 class="check-item__title">{entry.data.title}</h2>
-              {entry.data.subtitle && (
-                <p class="check-item__subtitle">{entry.data.subtitle}</p>
-              )}
-              <p class="check-item__description">{entry.data.description}</p>
-              <span class="check-item__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+<Default showProgressBar title="Faktenchecks zur Windkraft in Nottuln" description="Aussagen von Bannern, aus Leserbriefen und Facebook-Beiträgen in Nottuln: Was wurde gesagt, was stimmt und wo fehlen Belege?">
+  <article class="reader">
+    <h1>Faktenchecks aus Nottuln</h1>
+    <p class="lead">Was wurde gesagt und was lässt sich belegen? Die Fragen sind von mir. Wörtliche Ausschnitte stehen in Anführungszeichen.</p>
+    <p>Ein Beispiel für eine falsche Aussage ist der <a href="/faktenchecks/braunkohle/">CO₂-Vergleich von Wind und Braunkohle</a>. Bei den <a href="/faktenchecks/gewerbesteuer/">90 Prozent Gewerbesteuer</a> gibt es die Zahl im Gesetz, aber sie meint etwas anderes als den Anteil an den Einnahmen. Die <a href="/faktenchecks/hinterzimmerpolitik/">Forderung nach mehr Transparenz</a> ist dagegen eine politische Position.</p>
+    <Chapters items={[
+      ...debatte.map((check): [string,string] => [check.id,check.question]),
+      ['plakate','Plakate und Leserbriefe'],['fledermaeuse-wn','Fledermäuse im WN-Artikel'],['abstand','Repowering'],['einnahmen','Einnahmen'],['dossiers','Ausführliche Prüfungen'],
+    ]} />
+    <div id="debatte">
+      {debatte.map(check => <section id={check.id} data-check tabindex="-1" data-pagefind-ignore>
+        <div class="stamp">{check.medium} · Geprüft am <time datetime={check.reviewed}>{formatDate(check.reviewed)}</time></div>
+        <h2><a href={checkUrl(check.id)}>{check.question}</a></h2>
+        <p><strong>{check.finding}.</strong> {check.answer}</p>
+        <details>
+          <summary>Fundstelle und Belege</summary>
+          <p data-no-terms>{check.origin}</p>
+          <p class="stamp">{'original' in check ? <a href={check.original}>{check.reference}</a> : check.reference}</p>
+          <ul>{check.proof.map(([url,label]) => <li><a href={url}>{label}</a></li>)}</ul>
+        </details>
+        <a class="read-check" href={checkUrl(check.id)} aria-label={'Faktencheck lesen: '+check.question}>Faktencheck lesen</a>
+        {check.id==='sieben-anlagen' && <Fragment> · <a href={checkUrl(check.id)+'#grafik'}>Zur Zeitleiste</a></Fragment>}
+        {hasGraphic(check.id) && <Fragment> · <a href={checkUrl(check.id)+'#grafik'} aria-label={'Zur Grafik: '+check.question}>Zur Grafik</a></Fragment>}
+      </section>)}
+      <p class="note">Hast du eine weitere Aussage entdeckt? <a href="mailto:kontakt@windkraft-nottuln.de?subject=Hinweis%20zum%20Faktencheck">Schick mir die Fundstelle</a>, möglichst mit Datum und dem ursprünglichen Wortlaut. Bitte lass private Kontaktdaten anderer Personen weg.</p>
+      <p class="stamp">Kurzchecks vom {edition}</p>
     </div>
-  </section>
+    <section id="plakate">
+      <h2>Was lässt sich an einem Plakat prüfen?</h2>
+      <p>„Soll so unser Nottuln aussehen? Nein, Danke!“ So zitierten die WN ein Plakat am Ortseingang (21. Januar 2026, S. 13, „Warum Machens das macht“). Die Antwort ist eine Meinung. Ob eine Abbildung den späteren Blick zeigt, lässt sich dagegen prüfen: Von wo schaut man, wie hoch sind die Anlagen und was verdeckt die Sicht? <a href="/hauswert/#sicht">Zwei Sichtlinien im Vergleich</a>.</p>
+      <p>Zu einem späteren Banner schreibt Gegenwind Nottuln auf <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0LghqBv14agZ841iBniiFUJtvcc1VXuPG45dmSkBrEycdQyLQgXP361C4Jbd61xw1l&amp;id=61580415275018">Facebook (Anzeige: 2. April, gegebenenfalls Anmeldung nötig)</a>: „Abgebildet sind 39 Anlagen. Diese stehen bzw. sind geplant im Umkreis von 8km vom Ortskern Nottuln“. Der Beitrag nennt also Bestand und Planung zusammen. Das ist keine Aussage über 39 neue Windräder in der Gemeinde. Für einen Abgleich bräuchte man die damalige Standortliste, den Mittelpunkt und den Planungsstand. Die <a href="/anlagen/#datenstand">heutige Karte</a> trennt Register und zusätzliche Projektpunkte.</p>
+      <p>Ein <a href="/petition/#schutzguertel">Schutzgürtel von zwei Kilometern</a> ist eine politische Forderung. Er sagt nicht, wie viel <a href="/forschung/#schall">Schall oder Infraschall</a> an einem Haus ankommt. Auch für die Zahl betroffener Immobilien kommt es auf die Definition an: Häuser im Umkreis, Häuser mit Sichtkontakt oder Häuser mit einem belegten Preisrückgang? <a href="/hauswert/#zensus">Was ich für Stockum zählen kann</a>.</p>
+      <p>Bei anderen Aussagen ist entscheidend, wer spricht: Im <a href="/faktenchecks/rueckbau/">geteilten Beitrag zu Rückbaukosten</a> stammt die Prozentzahl aus dem fremden Text, die Nachfrage aus Nottuln. Beim <a href="/faktenchecks/klimabilanz/">Leserbrief zum Klimaziel</a> lässt sich die Bilanz prüfen, eine politische Absicht dagegen nicht ausrechnen.</p>
+      <h3 id="fledermaeuse-wn">Fliegen heimische Fledermäuse bis zu den Rotoren?</h3>
+      <p><strong>Ja, manche schon.</strong> Der <a href={sources.batFlights}>Große Abendsegler</a> fliegt auch in Rotorhöhe und zählt in NRW zu den kollisionsgefährdeten Arten. Die <a href={sources.bechstein}>Bechsteinfledermaus</a> jagt dagegen oft dicht über dem Boden oder in Baumkronen. Ob sich Flugbahn und Rotor treffen können, hängt auch davon ab, wie weit die Blätter nach unten reichen.</p>
+      <p>Im Artikel „Warum Machens das macht“ (Westfälische Nachrichten, 21. Januar 2026, S. 13) geht es auch um eine Fledermaus als Plakatmotiv. Die WN zitieren mich so: „Ich habe mich gefragt, ob Fledermäuse tatsächlich bedroht wären, und habe dann herausgefunden, dass die gar nicht so hoch fliegen.“</p>
+      <p>Das habe ich so gesagt. Im Gespräch ging es mir um die hier heimischen Arten. Das geht aus dem Zitat nicht hervor.</p>
+      <p>Auf meiner früheren Website habe ich zwischen hoch und bodennah fliegenden Arten unterschieden. Eine Zahl habe ich dort aber zu weit verallgemeinert: Die <a href="/forschung/#flughoehe">95 Prozent unter 144 Metern</a> bezogen sich auf GPS-Ortungen von acht Großen Abendseglern, nicht auf alle Fledermausflüge.</p>
+      <p><strong>Wie tief reichen die Rotorblätter?</strong> Ein Beispiel: Bei 175 Metern Rotordurchmesser reicht die Blattspitze 87,5 Meter unter die Nabe, also unter die Mitte des Rotors. Sitzt die Nabe auf 112 Metern, bleiben unten 24,5 Meter bis zum Boden. Sitzt sie auf 162 Metern, sind es 74,5 Meter. Ein Flug in 50 Metern Höhe liegt beim ersten Windrad im Höhenbereich der Blätter, beim zweiten darunter. Beide Varianten stehen für Nottuln im <a href="/technik/#generationen">Marktstammdatenregister</a>. Den Flug in 50 Metern Höhe habe ich als Beispiel gewählt. Die Maße sind <a href="/stockum/#anlagentyp">keine Bauangaben für Stockum</a>. <a href="/technik/#hoehe">Die Nabenhöhe selbst verändern</a></p>
+      <p><strong>Und in Nottuln?</strong> Bei <a href={sources.batSurvey}>Beisenbusch zwischen Nottuln und Appelhülsen (PDF, S. 25)</a> wurden 2022 mindestens neun Fledermausarten festgestellt, darunter der Abendsegler. Ob und wie oft Tiere an den geplanten Standorten in Stockum bei laufendem Rotor in diesen Höhen fliegen, sagt diese Untersuchung nicht. Auch das Plakat beantwortet diese Frage nicht.</p>
+      <p><strong>Werden diese Arten tatsächlich getroffen?</strong> Bei der <a href={sources.batSearch}>Suche an zwei Windrädern aus dem Jahr 2001 in Groß-Rietz (Abschnitte 2.1 und 3.1)</a> fand das Team im August und September 2022 unter anderem 16 tote Große Abendsegler und drei tote Zwergfledermäuse. Das sind Funde in Brandenburg. Die Rufaufnahmen bei Beisenbusch belegen dagegen, welche Arten hier unterwegs waren.</p>
+      <p><a href="/forschung/#fledermaeuse-nottuln">Welche Arten wurden in Nottuln erfasst?</a> · <a href="/faq/#fledermaeuse">Welche Arten gelten in NRW als kollisionsgefährdet?</a> · <a href="/forschung/#fledermaeuse">Wann Abschaltungen helfen</a></p>
+    </section>
+    <section id="abstand">
+      <h2>Darf ein Ersatzwindrad näher ans Haus rücken?</h2>
+      <p><strong>Ein neuer Standort ist möglich.</strong> Bei einem vollständigen Austausch geht es in <a href="https://www.gesetze-im-internet.de/bimschg/__16b.html">§ 16b BImSchG</a> unter anderem um den Abstand vom alten zum neuen Windrad. Das Haus ist für diese Entfernung nicht der Bezugspunkt.</p>
+      <p>Ein Beispiel: Versetzt man das Windrad in Richtung des Hauses, sinkt der Abstand zum Haus. Versetzt man es um dieselbe Strecke in die Gegenrichtung, wächst er. Die Entfernung zum alten Standort ist in beiden Fällen gleich. Ob der jeweilige Standort zulässig ist, hängt auch von weiteren Anforderungen wie dem Schallschutz ab.</p>
+      <p><a href="/gesetze/#repowering">Was für den Austausch gilt</a> · <a href="/gesetze/#bedraengung">Wie die optische Wirkung beurteilt wird</a></p>
+    </section>
+    <section id="einnahmen">
+      <h2>Bringt jedes neue Windrad mehr Gewerbesteuer?</h2>
+      <p><strong>Nein, das ist nicht garantiert.</strong> Auf dieser Website habe ich das früher anders dargestellt. <a href={sources.tax}>§ 29 GewStG</a> beschreibt die Aufteilung eines Steuermessbetrags, nicht die Höhe künftiger Zahlungen. Eine Beteiligung nach <a href={sources.eeg}>§ 6 EEG</a> ist keine Gewerbesteuer.</p>
+      <p><a href="/vor-ort/#haushalt">Was die 50.000 Euro im Nottulner Haushaltsentwurf bedeuten</a></p>
+    </section>
+    <section id="dossiers"><h2>Ausführliche Faktenchecks</h2>
+      <div class="dossier"><h3><a href="/stockum/#versprechen">Was stellen die Stadtwerke für Stockum in Aussicht?</a></h3><p>Wie viel Strom steckt hinter 30.000 Haushalten? Was müsste passieren, damit die Gemeinde jedes Jahr einen sechsstelligen Betrag erhält?</p></div>
+      <div class="dossier"><h3><a href="/vor-ort/#klimaziel">Wie rechnet Nottuln auf dem Weg zur Klimaneutralität?</a></h3><p>Der Ratsbeschluss, die Annahmen zu Wind und Solarstrom und der Unterschied zwischen vermiedenen und vor Ort ausgestoßenen Treibhausgasen.</p></div>
+      {sorted.map(entry => <div class="dossier"><time class="stamp" datetime={dateOf(entry).toISOString()}>{entry.data.updatedAt ? 'Aktualisiert' : 'Veröffentlicht'}: {dateOf(entry).toLocaleDateString('de-DE',{dateStyle:'long',timeZone:'UTC'})}</time><h3><a href={`/dokumentation/${entry.id}.html`}>{entry.data.title}</a></h3><p>{entry.data.description}</p>{entry.data.claims?.length && <a href={`/dokumentation/${entry.id}.html#kurzantworten`}>Zu den {entry.data.claims.length} Kurzantworten</a>}</div>)}
+    </section>
+    <p><a href="/methode/">Wie ich prüfe</a> · <a href="/neu/?thema=Korrektur">Eigene Korrekturen</a></p>
+  </article>
 </Default>
-
-<style is:global>
-  .checks-list {
-    padding: var(--space-xl) var(--space-md);
-    max-width: 880px;
-    margin: 0 auto;
-  }
-  .checks-list__header {
-    text-align: center;
-    margin-bottom: var(--space-xl);
-  }
-  .checks-list__header h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3rem);
-    color: var(--color-primary-dark);
-    margin-bottom: var(--space-sm);
-  }
-  .checks-list__header p {
-    color: var(--color-text-muted);
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .checks-list__items {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: var(--space-md);
-  }
-
-  .check-item__link {
-    display: block;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    padding: 1.5rem 1.75rem;
-    text-decoration: none;
-    color: var(--color-text);
-    position: relative;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-  }
-  .check-item__link:hover {
-    border-color: var(--color-primary);
-    box-shadow: 0 4px 18px rgba(26, 95, 106, 0.08);
-    transform: translateY(-1px);
-  }
-
-  .check-item__date {
-    display: inline-block;
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 0.5rem;
-  }
-  .check-item__title {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    line-height: 1.25;
-    color: var(--color-primary-dark);
-    margin: 0 0 0.3rem;
-  }
-  .check-item__subtitle {
-    font-size: 0.9375rem;
-    color: var(--color-primary);
-    margin: 0 0 0.75rem;
-    font-style: italic;
-  }
-  .check-item__description {
-    color: var(--color-text);
-    margin: 0;
-    line-height: 1.55;
-    padding-right: 2rem;
-  }
-  .check-item__arrow {
-    position: absolute;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    color: var(--color-primary);
-    font-size: 1.25rem;
-    transition: transform 0.15s ease;
-  }
-  .check-item__link:hover .check-item__arrow {
-    transform: translateX(3px);
-  }
+<style>
+.dossier{margin:2rem 0}.dossier h3{margin-top:.25rem}
+.reader [data-check]+[data-check]{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--color-border)}
+[data-check] h2{margin:.5rem 0;font-size:clamp(1.55rem,2.4vw,2rem);text-wrap:pretty}
+[data-check] h2 a{color:inherit;text-decoration:none}
+[data-check] h2 a:is(:hover,:focus-visible){text-decoration:underline}
+[data-check] strong{color:var(--color-primary)}
+[data-check] p{margin:.5rem 0}
+[data-check] details{display:inline-block;margin-right:1.4rem}
+[data-check] details[open]{display:block;margin:0}
+[data-check] summary,.read-check{color:var(--color-primary);font-weight:600;font-size:1.05rem;padding:.5rem 0}
+.read-check{display:inline-block}
 </style>

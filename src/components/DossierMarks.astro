@@ -1,0 +1,59 @@
+---
+import { bid, cents, type DossierGraphicId } from '../data/dossierGrafiken';
+interface Props { id: DossierGraphicId }
+const { id } = Astro.props;
+// A range with points, not bars: the one-cent window spans 6.40 to 7.40 ct/kWh.
+const x = (n: number) => 28 + (n - 640) * 3;
+const markers = [
+  { value: bid.low, label: 'Von', tip: 'Das niedrigste erfolgreiche Gebot.' },
+  { value: bid.mean, label: 'Mittel', tip: 'Der Mittelwert berücksichtigt, wie viel Leistung hinter jedem Zuschlag steht.' },
+  { value: bid.high, label: 'Bis', tip: 'Das höchste erfolgreiche Gebot. Es lag unter der zulässigen Grenze.' },
+  { value: bid.cap, label: 'Grenze', tip: 'Bis zu diesem Wert durften Betreiber bieten. Er ist keine Zusage für die Auszahlung.' },
+];
+---
+{id === 'gruppen' && <>
+  <g data-tip="Das Poster vergleicht neue Diagnosen in Borchen und Lichtenau mit denen in Delbrück und Hövelhof.">
+    <rect x="16" y="66" width="328" height="121" rx="8" class="wash" fill="#e4f4f1"/>
+    <text x="28" y="88" font-weight="bold">Vier Gemeinden, zwei Gruppen</text>
+    <text x="28" y="109">Verglichen wurden Windkraftausbau</text>
+    <text x="28" y="127">und neu erfasste Herzdiagnosen.</text>
+    <g fill="#397e79" class="ink">
+      {[50,88,124].map((cx,i)=><g transform={`translate(${cx} ${152+5*(i%2)})`}>
+        <path d="M-1 0L-2 22H2L1 0Z"/>{[0,120,240].map(a=><path transform={`rotate(${a})`} d="M0 0L-1.6 -6L0 -17L1.6 -6Z"/>)}<circle r="2"/>
+      </g>)}
+      {[155,188,221,254,287].map(cx=><g transform={`translate(${cx} 151)`}><path d="M0 9L12 0L24 9V23H0Z"/><path fill="#fff" d="M4 11h5v5H4zM14 11h6v12h-6z"/></g>)}
+    </g>
+    <circle cx="233" cy="163" r="20" fill="none" stroke="#bc5918" stroke-width="2.5" class="guide"/>
+  </g>
+  <path d="M217 175L73 223M235 184L108 240" stroke="#bc5918" stroke-width="1.7" stroke-dasharray="4 4" fill="none" class="guide"/>
+  <g data-tip="Die Zahl der Windräder in einer Gemeinde verrät nicht, welcher Schallpegel an einer bestimmten Adresse ankam.">
+    <rect x="16" y="212" width="328" height="120" fill="transparent"/>
+    <circle cx="71" cy="272" r="49" fill="#e4f4f1" class="lens" stroke="#bc5918" stroke-width="2.5"/>
+    <path d="M40 265L71 241L102 265V298H40Z" fill="#397e79" class="ink"/>
+    <path fill="#fff" d="M49 268h13v13H49zM76 268h16v30H76z"/>
+    <text x="134" y="248" font-weight="bold">Und in diesem Haus?</text>
+    <text x="134" y="272">Wie viel Infraschall hier</text>
+    <text x="134" y="291">ankam, lässt sich daraus</text>
+    <text x="134" y="310">nicht ablesen.</text>
+  </g>
+</>}
+{id === 'gebote' && <>
+  <rect x="16" y="65" width="328" height="52" rx="6" class="wash" fill="#e4f4f1"/>
+  <text x="28" y="85" font-size="13">Schulte, Video 01 · automatische Untertitel</text>
+  <text x="28" y="105" font-weight="bold">Mindestens 7,35 Cent seien garantiert.</text>
+  <text x="16" y="143" font-weight="bold">Gebote mit Zuschlag in Cent je kWh</text>
+  <path d="M28 202H328" stroke="#84999f" stroke-width="1.5"/>
+  <line x1={x(bid.low)} x2={x(bid.high)} y1="202" y2="202" stroke="#1975bd" stroke-width="8" class="range"/>
+  {markers.map(({value,label,tip},i) => <g data-tip={`${cents(value)} ct/kWh: ${tip}`}>
+    <rect x={x(value)-22} y={i===1?196:152} width="44" height="63" fill="transparent"/>
+    <line data-bid={value} x1={x(value)} x2={x(value)} y1={i===3?190:193} y2={i===3?217:211} stroke={i===3?'#bc5918':'#1975bd'} class={i===3?'guide':'range'} stroke-width="3" stroke-dasharray={i===3?'5 3':'none'}/>
+    {i===1 && <circle cx={x(value)} cy="202" r="6" stroke="#fff" stroke-width="2" fill="#103948"/>}
+    <text x={x(value)} y={i===1?249:169} text-anchor="middle" font-size="13">{label}</text>
+    <text x={x(value)} y={i===1?233:187} text-anchor="middle" font-size="16" font-weight="bold">{cents(value)}</text>
+  </g>)}
+  <text x="16" y="278">Gestrichelt: der zulässige Höchstwert.</text>
+</>}
+<style>
+  @media(prefers-color-scheme:dark){.guide,.lens{stroke:#e76624}.range{stroke:#338ced}.wash,.lens{fill:var(--color-primary-light)}.ink{fill:#4c9990}}
+  @media(forced-colors:active){.ink{fill:CanvasText}.guide,.range,.lens{stroke:CanvasText}.wash,.lens{fill:Canvas}}
+</style>

@@ -1,0 +1,52 @@
+---
+import Default from '../../layouts/Default.astro';
+import Chapters from '../../components/Chapters.astro';
+import { sources } from '../../data/updates';
+---
+<Default showProgressBar title="Was bringt ein Windrad? Nutzen, Risiken und Alternativen | Nottuln" description="Wind, Solar oder Gas: Was eine Kilowattstunde kostet, wie viel sie fürs Klima bringt und wer vor Ort Einnahmen und Belastungen hat.">
+  <article class="reader">
+    <h1>Was bringt ein Windrad?</h1>
+    <p class="lead">Ein Windrad kann den Ausstoß von Treibhausgasen senken und gleichzeitig den Blick aus einem Wohnzimmer verändern. Der Nutzen verteilt sich anders als die Belastung. Was lässt sich für Nottuln vergleichen?</p>
+    <p class="stamp">Stand: 18. Dezember 2026 · Fledermausschutz ergänzt am 19. Dezember, Kraftwerkskosten am 21. Dezember 2026</p>
+    <Chapters items={[["strom","Strom in Nottuln"],["klima","Klimawirkung"],["kosten","Wind, Sonne oder Gas?"],["vor-ort","Wer profitiert?"],["alternativen","Ohne den Standort"]]} />
+    <section id="strom">
+      <h2>Wie viel Strom ist das für Nottuln?</h2>
+      <p>2024 kamen die neun Windenergieeinheiten in Nottuln zusammen auf rund 16 Millionen Kilowattstunden. Dem standen rund 63 Millionen Kilowattstunden Nettostromverbrauch gegenüber. Das sind rechnerisch <strong>25,4 Prozent</strong>. In der Stadt Münster waren es 10,1 Prozent, im Kreis Coesfeld insgesamt 75,1 Prozent.</p>
+      <p>Die Zahlen vergleichen die Erzeugung aus Wind mit dem Verbrauch im selben Gebiet und Jahr. Sie sagen nicht, wo der Strom verbraucht wurde. <a href={sources.atlas}>Energieatlas NRW, „Bestand Gemeinden EE“ und „Stromverbrauch“ (Excel)</a> · <a href="/energie/#muensterland">Rechenweg und Nachbarkreise</a></p>
+      <p>Für die sechs geplanten Anlagen in Stockum gibt es noch keinen solchen Jahreswert. Die <a href={sources.project}>Stadtwerke Münster</a> sprechen vom Verbrauch von rund 30.000 Haushalten. <a href="/stockum/#versprechen">Wie groß wäre diese Menge im Vergleich zu den 63 Millionen Kilowattstunden?</a></p>
+    </section>
+    <section id="klima">
+      <h2>Was spart eine Kilowattstunde ein?</h2>
+      <p>Entscheidend ist der Vergleich mit einer Welt ohne diesen Windstrom. Wenn stattdessen ein Kohlekraftwerk läuft, ist die Einsparung eine andere, als wenn zur selben Zeit genug Solarstrom da wäre. Auch Herstellung und Bau eines Windrads verursachen Emissionen.</p>
+      <p>Für Wind an Land in Deutschland rechnet das Umweltbundesamt für 2024 mit rund 87,2 Millionen Tonnen vermiedenen und 2,0 Millionen Tonnen verursachten Treibhausgasen. Netto bleiben rund 85,2 Millionen Tonnen CO₂-Äquivalente. In dieser Einheit ist auch die Klimawirkung anderer Treibhausgase enthalten.</p>
+      <p>Pro Kilowattstunde sind das laut <a href={sources.avoidance}>Tabelle 14 der Emissionsbilanz, S. 56</a> netto 754,80 Gramm. Bei angenommenen zehn Millionen Kilowattstunden wären es 7.548 Tonnen. Das ist eine Modellrechnung für den deutschen Kraftwerkspark 2024, keine Prognose für Stockum. <a href="/faq/#vermeidung">Die Rechnung im Detail</a> · <a href="/technik/#lebenszyklus">Was zur Herstellung und zum Rückbau zählt</a></p>
+      <p>Warum kann die Wirkung fürs Klima positiv sein, ohne dass dadurch die Emissionen des Verkehrs in Nottuln sinken? <a href="/vor-ort/#klimaziel">Zwei unterschiedliche Rechnungen in der Klimastrategie</a></p>
+    </section>
+    <section id="kosten">
+      <h2>Wäre ein Solarpark oder ein Gaskraftwerk günstiger?</h2>
+      <p>Für neue Anlagen in Deutschland vergleicht <a href={sources.lcoe}>Fraunhofer ISE (2024, PDF-S. 5, 20 und 21)</a> die Kosten der Stromerzeugung über die Nutzungsdauer. Für jede erzeugte Kilowattstunde ergeben sich im Modell:</p>
+      <ul>
+        <li><strong>Wind an Land:</strong> 4,3 bis 9,2 Cent.</li>
+        <li><strong>Solarpark auf freier Fläche</strong> mit mehr als einem Megawatt Spitzenleistung: 4,1 bis 5,0 Cent in Süddeutschland und 5,7 bis 6,9 Cent in Norddeutschland.</li>
+        <li><strong>Wind auf See:</strong> 5,5 bis 10,3 Cent.</li>
+        <li><strong>Gas- und Dampfturbinenkraftwerk:</strong> 10,9 bis 18,1 Cent.</li>
+        <li><strong>Neues Kernkraftwerk:</strong> 13,6 bis 49,0 Cent. <a href={sources.lcoe.replace('#page=5','#page=18')}>Rückbau und Endlagerung (PDF-S. 18)</a> sind nicht eingerechnet.</li>
+      </ul>
+      <p>Wind und Solar überschneiden sich. Ob der Solarpark günstiger ist, hängt also auch vom Standort ab. Das neue Gaskraftwerk liegt in dieser Rechnung darüber. Das ist weder ein Vergleich mit einem bereits bezahlten Kraftwerk noch der Preis auf deiner Stromrechnung. <a href="/faq/#kosten">Weitere Kraftwerke im Vergleich</a></p>
+      <p>Eine Kilowattstunde am Mittag hilft nachts, wenn sie sich speichern lässt oder wenn man den Verbrauch vorziehen kann. Bei Flaute und Dunkelheit braucht es für den übrigen Bedarf Strom aus Speichern, über Leitungen oder aus anderen Kraftwerken. Die Erzeugungskosten allein zeigen nicht, wie teuer die Versorgung zu jeder Stunde wird. <a href="/verstehen/#strom">Zwei Stunden selbst durchspielen</a> · <a href="/energie/#speicher">Wie weit reichen Speicher?</a></p>
+    </section>
+    <section id="vor-ort">
+      <h2>Wer hat etwas davon und wer trägt die Folgen?</h2>
+      <p>Ein Grundstückseigentümer kann Pacht bekommen. Wer der Betreibergesellschaft Geld leiht, kann Zinsen erhalten und Geld verlieren. In Nottuln hat die Gemeinde <a href="/gesetze/#eeg6">4.000 Euro aus der Beteiligung nach § 6 EEG für Balkonkraftwerke</a> vorgesehen. Geld für die Gemeinde ist also nicht automatisch eine Auszahlung an die Nachbarn eines Windrads. <a href="/buergerbeteiligung/#rechtsrahmen">Pacht, Gemeindezahlungen und Gewerbesteuer</a> · <a href="/buergerbeteiligung/#eigenschaften">Risiken eines Nachrangdarlehens</a></p>
+      <p>Für ein nahes Haus zählen unter anderem der Blick auf die Anlage, die Geräusche bei Nacht und der Schatten am Fenster. Eine gute Klimabilanz beantwortet keine dieser Fragen. Umgekehrt lässt sich aus einem durchschnittlichen Preisrückgang in einer Studie kein Verlust für ein einzelnes Haus berechnen. <a href="/betroffenheit/#wohnlage">Welche Unterlagen helfen?</a> · <a href="/hauswert/#vergleich">Welche Preise wurden untersucht?</a></p>
+      <p>In französischen Windparks ließen Betreiber die Rotoren in warmen Nächten bei wenig Wind langsamer laufen. Für eine Fledermausgruppe sank die geschätzte Zahl getöteter Tiere je Anlage im Beobachtungszeitraum von 5,18 auf 0,93. In den Vergleichsparks ohne Drosselung stieg sie von 2,45 auf 4,42. <a href="/forschung/#fledermaeuse">Wie die Studie den Unterschied ermittelt hat</a> · <a href="/#fledermausschutz">Wann das Windrad nach dem NRW-Leitfaden abschaltet</a></p>
+    </section>
+    <section id="alternativen">
+      <h2>Was wäre ohne diesen Standort?</h2>
+      <p>Ohne die geplanten Anlagen entfielen hier deren Geräusche, Schatten und Eingriffe in die Landschaft. Auch ihr Strom würde hier nicht erzeugt. Wie sich das auf die Emissionen auswirkt, hängt davon ab, was an ihre Stelle tritt.</p>
+      <p>Bei einem anderen Windstandort würde ich Ertrag, betroffene Wohnlagen und Artenschutz vergleichen. Bei mehr Solarstrom würde ich fragen, zu welchen Stunden er fehlt. Bei Einsparungen: Um wie viele Kilowattstunden sinkt der Bedarf und wann? Wer dafür ein Gaskraftwerk ansetzt, muss erklären, wann es tatsächlich zusätzlich laufen würde.</p>
+      <p>Die Rechnungen oben helfen beim Vergleich. Sie belegen weder, dass Stockum der beste Standort ist, noch dass bei einem Verzicht dieselbe Strommenge aus Gas oder Kohle käme.</p>
+      <nav class="jump-list" aria-label="Weiterlesen"><a href="/stockum/">Planung in Stockum</a><a href="/vor-ort/#zustaendig">Wer entscheidet?</a><a href="/betroffenheit/#mitreden">Wie kann ich mitreden?</a></nav>
+    </section>
+  </article>
+</Default>

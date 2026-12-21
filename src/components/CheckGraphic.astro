@@ -1,0 +1,253 @@
+---
+import { accounts, allocation, budget, climate, energySteps, fmt, graphics, hasGraphic, hours, maximum, planned, taxCases, total, type GraphicId } from '../data/grafiken';
+import { dossierGraphics, type DossierGraphicId } from '../data/dossierGrafiken';
+import DossierMarks from './DossierMarks.astro';
+interface Props { id: GraphicId | DossierGraphicId }
+const { id } = Astro.props;
+const g = hasGraphic(id) ? graphics[id] : dossierGraphics[id];
+const bottom = g.height - ('page' in g ? 125 : 110);
+const split = 328 * climate.prior / total;
+const anchor = 'page' in g || id==='stunden' || id==='autarkie' ? id : 'grafik';
+const start = (i:number) => 16 + allocation.slice(0,i).reduce((sum,a)=>sum+a.amount,0)*328/budget.revenue;
+const y = (mwh:number) => 244 - 17*mwh;
+---
+<figure id={anchor} data-no-terms data-pagefind-ignore data-graphic={id}>
+  {id==='gewerbesteuer' && <div class="rate" hidden>
+    <label for="rate-b">Hebesatz Gemeinde B <b>500 %</b></label>
+    <input id="rate-b" type="range" min="200" max="600" step="25" value="500" />
+    <output for="rate-b" aria-live="polite"></output>
+  </div>}
+  <figcaption class="visually-hidden">{g.title} {g.subtitle}. {g.conclusion.join(' ')}</figcaption>
+  <!-- Presentation attributes form a self-contained light version for the PNG. -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 360 ${g.height}`} width="360" height={g.height} font-family="Arial, sans-serif" font-size="14" fill="#103948" role="group" aria-label={g.title}>
+    <defs>
+      <pattern id={id==='stunden'?'hour-gap':'stripe'} patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(40)">
+        <rect width="4" height="6" fill="#bc5918" class="second" />
+      </pattern>
+    </defs>
+    <rect class="paper" width="360" height={g.height} fill="#fff" />
+    <text x="16" y="29" font-family="Georgia, serif" font-size="20" font-weight="bold">{g.title}</text>
+    <text x="16" y="51">{g.subtitle}</text>
+    {!hasGraphic(id) && <DossierMarks id={id} />}
+    {id==='gewerbesteuer' && <>
+      <g data-tip="Annahme: Die gesamte Leistung liegt in A, die gesamten Arbeitslöhne in B. Die Sonderregel gilt für den Beispielbetrieb.">
+        <rect x="16" y="67" width="328" height="110" fill="transparent"/>
+        <rect x="16" y="67" width="328" height="42" rx="6" class="wash" fill="#e4f4f1"/>
+        <text x="180" y="85" text-anchor="middle" font-weight="bold">1.000 € Steuermessbetrag</text>
+        <text x="180" y="101" text-anchor="middle" font-size="12">Sonderregel für einen reinen Windbetrieb</text>
+        <path d="M180 110V118H94V130M180 118H266V130M90 126L94 130L98 126M262 126L266 130L270 126" fill="none" stroke="#548b8a" stroke-width="2"/>
+        <g text-anchor="middle">
+          <text x="94" y="148" font-weight="bold">A: gesamte Leistung</text>
+          <text x="266" y="148" font-weight="bold">B: alle Arbeitslöhne</text>
+          <text x="94" y="168">90 % → 900 €</text><text x="266" y="168">10 % → 100 €</text>
+        </g>
+      </g>
+      <text x="16" y="197" font-weight="bold">Jetzt zählt der Hebesatz jeder Gemeinde</text>
+      {taxCases.map((c,i)=><g transform={`translate(16 ${210+i*57})`} data-tax-case={i} data-tip={`Anteil A: ${fmt(c.taxA)} € geteilt durch ${fmt(c.taxA+c.taxB)} € Gesamtsteuer ≈ ${c.shareA}.`}>
+        <rect width="328" height="52" fill={i?'#e4f4f1':'transparent'} class:list={{wash:i===1}} rx="5"/>
+        <text x="6" y="17">A: 400 % → {fmt(c.taxA)} €</text><text data-b="" x="322" y="17" text-anchor="end">B: {c.rateB} % → {c.taxB} €</text>
+        <text data-share="" x="6" y="39" font-weight="bold">Anteil A an der Zahlung: {c.shareA}</text>
+      </g>)}
+    </>}
+    {id==='autofahrt' && <>
+      <g data-tip="Für den Tag der Rückfahrt setzt Holzheu die übrige Zeit mit 0 dB an. Kein Innenraumpegel während der Fahrt.">
+        <rect x="16" y="68" width="159" height="112" rx="7" class="wash" fill="#e4f4f1"/>
+        <g transform="translate(53 81)" fill="none" stroke="#397e79" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M3 29V9L9 2H51L66 15L80 18L84 29H74M54 29H31M11 29H3M8 15H65M30 2V15M47 2V15"/>
+          <circle cx="21" cy="29" r="8"/><circle cx="64" cy="29" r="8"/><circle cx="16" cy="20" r="3" fill="#bc5918" stroke="none"/>
+        </g>
+        <text x="95" y="132" text-anchor="middle" font-size="13">Tag der Rückfahrt</text>
+        <text x="95" y="147" text-anchor="middle" font-size="12">auf 24 h gerechnet</text>
+        <text x="95" y="170" text-anchor="middle" font-size="19" font-weight="bold">96,4 dB</text>
+      </g>
+      <g data-tip="Altenreuth: geschätzter Anteil des Harsdorfer Windrads am Infraschall. Nicht der gesamte Pegel am Messpunkt.">
+        <rect x="185" y="68" width="159" height="112" rx="7" class="wash" fill="#e4f4f1"/>
+        <g transform="translate(264 94)" fill="#00695f" class="turbine">
+          <path d="M-1 0L-2 26H2L1 0Z"/>{[0,120,240].map(a=><path transform={`rotate(${a})`} d="M0 0L-2 -7L0 -22L2 -7Z"/>)}<circle r="2"/>
+        </g>
+        <text x="264" y="132" text-anchor="middle" font-size="13">Windrad in 300 m</text>
+        <text x="264" y="147" text-anchor="middle" font-size="12">geschätzter Anteil</text>
+        <text x="264" y="170" text-anchor="middle" font-size="19" font-weight="bold">56,3 dB</text>
+      </g>
+      <text x="16" y="205" font-weight="bold">Infraschall: rund 40 dB Unterschied</text>
+      <text x="16" y="225">Je 10 dB verzehnfacht sich die Energie.</text>
+      {energySteps.map((step,i)=><g transform={`translate(${16+i*84} 238)`} data-tip={`${step.db} dB Unterschied: ${step.factor}-fache Schallenergie bei gleicher Dauer.`}>
+        <rect width="76" height="52" rx="6" fill="#e4f4f1" class="wash"/>
+        <text x="38" y="19" text-anchor="middle">{step.db} dB</text>
+        <text x="38" y="40" text-anchor="middle" font-weight="bold">× {step.factor}</text>
+      </g>)}
+      <text x="16" y="313">Ein Tag mit der Fahrt entspricht im Beispiel</text>
+      <text x="16" y="332">rund 10.000 Tagen mit dem Windradanteil.</text>
+    </>}
+    {id==='autarkie' && <>
+      <rect x="16" y="68" width="18" height="10" fill="#1975bd" class="first"/><text x="40" y="78">Ökostrom</text>
+      <rect x="138" y="68" width="18" height="10" fill="url(#stripe)"/><text x="162" y="78">Verbrauch</text>
+      {accounts.map((a,i) => <g transform={`translate(16 ${108+103*i})`}>
+        <text font-weight="bold" font-size="15">{a.source}</text><text x="328" text-anchor="end" font-weight="bold" font-size="18">{a.share}</text>
+        {[a.generation,a.demand].map((v,j) => <g transform={`translate(0 ${12+j*32})`} data-tip={`${a.source} · ${j?'Verbrauch':'Ökostrom'}: ${fmt(v)} GWh. ${fmt(a.generation)} ÷ ${fmt(a.demand)} × 100 ≈ ${a.share}`}>
+          <rect y="-5" width="328" height="32" fill="transparent"/>
+          <rect y="2" width={232*v/maximum} height="13" rx="2" data-gwh={v} fill={j?'url(#stripe)':'#1975bd'} class:list={{first:!j}} />
+          <text x="328" y="14" text-anchor="end">{fmt(v)} GWh</text>
+        </g>)}
+      </g>)}
+    </>}
+    {id==='einsparungen' && <>
+      <text x="16" y="88" font-size="24" font-weight="bold">{fmt(total)} t CO₂e</text><text x="344" y="87" text-anchor="end">inkl. Planung</text>
+      {[
+        {x:16, w:split, value:climate.prior, label:'Für 2023 berechnet', tip:'Vermeidung durch Wind und Sonne, für 2023 berechnet.'},
+        {x:16+split, w:328-split, value:planned, label:'Für 2030 geplant', tip:`Planung: ${fmt(climate.wind)} t Wind + ${fmt(climate.solar)} t Solar.`},
+      ].map((r,i) => <g>
+        <g data-tip={`${r.label}: ${fmt(r.value)} t. ${r.tip}`}>
+          <rect x={r.x} y="95" width={r.w} height="45" fill="transparent" />
+          <rect x={r.x+i} y="104" width={r.w-1} height="27" fill={i?'url(#stripe)':'#1975bd'} class:list={{first:!i}} />
+        </g>
+        <rect x="16" y={149+i*29} height="12" width="18" fill={i?'url(#stripe)':'#1975bd'} class:list={{first:!i}} />
+        <text x="42" y={161+i*29}>{r.label}</text><text x="344" y={161+i*29} text-anchor="end" font-weight="bold">{fmt(r.value)} t</text>
+      </g>)}
+      <text x="42" y="212" font-size="13">Davon Wind: {fmt(climate.wind)} t · Solar: {fmt(climate.solar)} t</text>
+    </>}
+    {id==='gewinn' && <>
+      <text x="16" y="88" font-size="19" font-weight="bold">{budget.revenue} Mio. € Einnahmen</text>
+      {allocation.map((a,i) => <g transform={`translate(${start(i)} 0)`} data-tip={`${a.label}: ${a.amount} Mio. €. ${a.tip}`}>
+        <rect y="108" width={start(i+1)-start(i)} height="84" fill="transparent"/>
+        <rect x="1" y="132" width={start(i+1)-start(i)-2} height="28" rx="2" fill={i===3?'url(#stripe)':'#1975bd'} class:list={{first:i!==3}} />
+        <g text-anchor="middle" transform={`translate(${(start(i+1)-start(i))/2} 0)`}>
+          <text y="124">{a.label}</text><text y="182" font-weight="bold" font-size="17">{a.amount}</text>
+        </g>
+      </g>)}
+      <path d="M328 190V208H306" stroke="#bc5918" stroke-width="2" fill="none"/>
+      <text x="16" y="214" font-size="16" font-weight="bold">{allocation[3].amount} Mio. € blieben für den Betrieb.</text>
+      <text x="16" y="241">Das wären {fmt(allocation[3].amount * 1_000_000 / 20)} € pro Jahr.</text>
+    </>}
+    {id==='stunden' && <>
+      <path d="M16 79H39" stroke="#1975bd" stroke-width="4" class="power"/><text x="46" y="84">Windstrom</text>
+      <path d="M155 79H179" stroke="#bc5918" stroke-width="3" stroke-dasharray="6 3" class="need"/><text x="186" y="84">Bedarf: 4 MWh je Stunde</text>
+      {hours.map(({supply,demand},i)=><g transform={`translate(${20+i*80} 0)`} data-tip={`${i+1}. Stunde: ${supply} MWh erzeugt, ${demand} MWh gebraucht. ${Math.abs(supply-demand)} MWh ${supply<demand?'aus dem Netz':'ins Netz'}.`}>
+        <rect y="90" width="80" height="227" fill="transparent"/>
+        <rect x="1" y={y(Math.max(supply,demand))} width="78" height={17*Math.abs(supply-demand)} fill={supply<demand?'url(#hour-gap)':'#1975bd'} class:list={{first:supply>=demand}} opacity={supply<demand?1:.22}/>
+        <text x="40" y={y(supply)+(supply<demand?20:-7)} text-anchor="middle" font-weight="bold">{supply} MWh</text>
+        <text x="40" y="265" text-anchor="middle" font-size="13">Stunde {i+1}</text>
+        <text x="40" y="290" text-anchor="middle" font-weight="bold">{Math.abs(supply-demand)} MWh</text>
+        <text x="40" y="307" text-anchor="middle" font-size="13">{supply>=demand?'übrig':demand-supply===1?'fehlt':'fehlen'}</text>
+      </g>)}
+      <g pointer-events="none" fill="none">
+        <path d="M20 244H340" stroke="#859da3"/>
+        <path d={'M20 '+hours.map(({supply},i)=>`${i?'V':''}${y(supply)}H${100+80*i}`).join(' ')} class="power" stroke="#1975bd" stroke-width="3"/>
+        <path d={`M20 ${y(hours[0].demand)}H340`} stroke="#bc5918" stroke-width="3" class="need" stroke-dasharray="6 3"/>
+      </g>
+    </>}
+    <rect x="0" y={bottom} width="360" height="55" fill="#e4f4f1" class="wash"/>
+    {g.conclusion.map((s,i)=><text font-weight="bold" x="16" y={bottom+22+19*i}>{s}</text>)}
+    {g.credits.map((s,i)=><text x="16" y={bottom+71+15*i} font-size="12">{s}</text>)}
+    {'page' in g ? <g font-size="12" font-weight="bold">
+      <text x="16" y={bottom+102}>windkraft-nottuln.de/dokumentation/</text>
+      <text x="16" y={bottom+117}>{g.page}.html#{id}</text>
+    </g> : <text x="16" y={bottom+102} font-size="12" font-weight="bold">windkraft-nottuln.de/faktenchecks/{id==='stunden'?'autarkie':id}/</text>}
+  </svg>
+  <div class="readout" hidden></div>
+  <div class="actions">
+    <details>
+      <summary>Werte als Tabelle</summary>
+      <table>
+        <caption>{g.subtitle}</caption>
+        <thead><tr>{g.columns.map(col=><th scope="col">{col}</th>)}</tr></thead>
+        <tbody>{g.rows.map(([label,...values])=><tr><th scope="row">{label}</th>{values.map(v=><td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+    <button hidden type="button">Grafik als PNG speichern</button>
+  </div>
+</figure>
+<script>
+  import { fmt, taxAt } from '../data/grafiken';
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-graphic]')) {
+    const chart = figure.querySelector('svg')!;
+    const readout = figure.querySelector<HTMLElement>('.readout')!;
+    const save = figure.querySelector('button')!;
+    const hint = 'Für Details einen Teil der Grafik antippen oder mit Tab auswählen.';
+    readout.textContent = hint;
+    readout.hidden = false;
+    for (const mark of chart.querySelectorAll<SVGGElement>('[data-tip]')) {
+      const tip = mark.dataset.tip!;
+      mark.setAttribute('role','img');
+      mark.setAttribute('aria-label',tip);
+      mark.setAttribute('tabindex','0');
+      const show = () => { const current = mark.dataset.tip!; if (readout.textContent !== current) readout.textContent = current; };
+      const reset = () => { readout.textContent = hint; };
+      mark.addEventListener('focus',show);
+      mark.addEventListener('pointerenter',show);
+      mark.addEventListener('pointermove',show);
+      mark.addEventListener('click',show);
+      mark.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse' && document.activeElement!==mark) reset(); });
+      mark.addEventListener('blur',reset);
+      mark.addEventListener('keydown',e=>{ if(e.key==='Escape') reset(); });
+    }
+    const rate = figure.querySelector<HTMLInputElement>('#rate-b');
+    if (rate) {
+      const control = figure.querySelector<HTMLElement>('.rate')!;
+      const mark = chart.querySelector<SVGGElement>('[data-tax-case="1"]')!;
+      const cells = figure.querySelectorAll('tbody tr:last-child > *');
+      const update = () => {
+        const {rateB,taxA,taxB,shareA} = taxAt(rate.valueAsNumber);
+        const tip = `Anteil A: ${fmt(taxA)} € geteilt durch ${fmt(taxA+taxB)} € Gesamtsteuer ≈ ${shareA}.`;
+        control.querySelector('b')!.textContent = `${rateB} %`;
+        rate.setAttribute('aria-valuetext',`${rateB} Prozent`);
+        control.querySelector('output')!.value = `A bekommt weiter ${fmt(taxA)} €. Das sind ${shareA} der Gesamtzahlung.`;
+        mark.querySelector('[data-b]')!.textContent = `B: ${rateB} % → ${fmt(taxB)} €`;
+        mark.querySelector('[data-share]')!.textContent = `Anteil A an der Zahlung: ${shareA}`;
+        if (readout.textContent === mark.dataset.tip) readout.textContent = tip;
+        mark.dataset.tip = tip;
+        mark.setAttribute('aria-label',tip);
+        cells[0].textContent = `${rateB} %`;
+        cells[2].textContent = `${fmt(taxB)} €`;
+        cells[3].textContent = shareA;
+      };
+      rate.addEventListener('input',update);
+      update();
+      control.hidden = false;
+    }
+    // Use the very same geometry, credits and qualifiers as the visible figure.
+    save.hidden = false;
+    save.addEventListener('click',async()=>{
+      const blob = new Blob([new XMLSerializer().serializeToString(chart)],{type:'image/svg+xml;charset=utf-8'});
+      const src = URL.createObjectURL(blob);
+      try {
+        const image = new Image(); image.src = src; await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth*4; canvas.height = image.naturalHeight*4;
+        canvas.getContext('2d')!.drawImage(image,0,0,canvas.width,canvas.height);
+        const link = document.createElement('a');
+        link.download = `windkraft-nottuln-${figure.dataset.graphic}.png`;
+        link.href = canvas.toDataURL(); link.click();
+      } catch {
+        readout.textContent = 'Speichern nicht möglich. Die Werte stehen auch in der Tabelle.';
+      } finally { URL.revokeObjectURL(src); }
+    });
+  }
+</script>
+<style>
+  .visually-hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+  figure{margin:1.55rem auto;max-width:31rem;border:1px solid var(--color-border);border-radius:1rem;background:var(--color-white);break-inside:avoid;font-variant-numeric:tabular-nums}
+  svg{display:block;width:100%;height:auto;border-radius:1rem 1rem 0 0;fill:var(--color-text);font-family:var(--font-body)}
+  .paper{fill:var(--color-white)}.wash{fill:var(--color-primary-light)}.turbine{fill:var(--color-primary)}
+  .rate{padding:1rem 1rem .75rem;border-bottom:1px solid var(--color-border);font-size:1.04rem;line-height:1.4}
+  .rate label{display:flex;flex-wrap:wrap;justify-content:space-between;font-weight:600}.rate input{display:block;width:100%;height:44px;accent-color:var(--color-primary);cursor:pointer}
+  .rate output{display:block;color:var(--color-primary-dark)}
+  @media(prefers-color-scheme:dark){.first{fill:#338ced}.second{fill:#e76624}.power{stroke:#338ced}.need{stroke:#e76624}}
+  @media(forced-colors:active){.power,.need{stroke:CanvasText}}
+  svg :global([data-tip][tabindex]){cursor:help;outline-offset:1px}
+  svg :global([data-tip][tabindex]:is(:hover,:focus-visible)){outline:2px solid var(--color-primary)}
+  :global(.dossier) figure .actions :is(th,td){min-width:0;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;font-size:inherit;padding:.55rem .35rem}
+  :global(.dossier) figure .actions th[scope=row]{background:transparent;color:var(--color-text)}
+  :global(.dossier) figure .actions thead th{background:var(--color-primary-dark);color:var(--color-white)}
+  :global(.dossier) figure .actions tr:hover td{background:var(--color-primary-light)}
+  @media(forced-colors:active){svg :global(text){fill:CanvasText}}
+  .readout{border-block:1px solid var(--color-border);background:var(--color-bg);padding:.55rem 1rem;font-size:1rem;line-height:1.32;min-height:3.85rem}
+  .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;padding:.4rem 1rem;gap:0 .65rem;font-size:1rem}
+  details[open]{width:100%}summary,button{padding:.55rem 0;color:var(--color-primary);font-weight:600;background:none;border:0;text-decoration:underline;text-underline-offset:.2em}
+  table{width:100%;border-collapse:collapse;line-height:1.3}caption{text-align:left;padding-block:.5rem}th,td{text-align:right;border-bottom:1px solid var(--color-border);padding:.45rem .15rem}th:first-child{text-align:left}
+  @media(max-width:430px){table{font-size:1rem;overflow-wrap:normal;hyphens:auto}figure{margin-inline:-.35rem}.actions{padding-inline:.5rem}th,td{padding-inline:.1rem}}
+  @media(max-width:430px){:global(.claim-card) figure{margin-inline:-.8rem}}
+  @media(max-width:320px){table{font-size:.93rem}}
+  @media print{.readout,.actions button{display:none}svg{print-color-adjust:exact}}
+  @media(forced-colors:active){svg{forced-color-adjust:none}.first,.second,.turbine{fill:CanvasText}.wash,.paper{fill:Canvas}svg text{fill:CanvasText}}
+</style>

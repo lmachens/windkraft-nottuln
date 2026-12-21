@@ -1,0 +1,61 @@
+---
+import { sources } from '../data/updates';
+// One drawing unit is one metre. Shapes model areas, not surveyed boundaries.
+const foundation = 600;
+const road = 250 * 10, crane = 50 * 30, storage = 80 * 50;
+const model = 500 * 330;
+const phases = [
+  { name:'Betrieb', area: road + crane + foundation, detail:'Fundamentbereich, Kranstellfläche und Zuwegung. Ein Teil der Fläche ist geschottert.' },
+  { name:'Bauphase', area: road + crane + foundation + storage, detail:'Zusätzlich rund 4.000 m² für Montage und Lagerung. Diese Fläche zählt im Beispiel nicht dauerhaft dazu.' },
+];
+---
+<fieldset class="land-model" data-no-terms>
+  <legend>Wie viel Platz braucht ein Windrad beim Bau und danach?</legend>
+  <p>Im Beispiel entfallen auf <strong>ein Windrad</strong> 16,5 Hektar, wenn du die Abstände zu den Nachbaranlagen mitzählst. Die Montagefläche fällt nach dem Bau weg, die Zufahrt bleibt.</p>
+  {phases.map((phase,i)=><label><input type="radio" name="land-phase" value={i} checked={i===0}/>{phase.name}</label>)}
+  <div class="layout">
+    <svg viewBox="0 0 500 330" role="img" aria-label="Flächenvergleich: Die Zufahrt führt vom Rand des Feldes zu Kranstellfläche und Fundament. In der Ansicht Bauphase kommt die schraffierte Montage- und Lagerfläche hinzu.">
+      <defs>
+        <pattern id="field-lines" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0V13" stroke="#639771" stroke-opacity=".23" stroke-width="3"/></pattern>
+        <pattern id="assembly" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#bc5918" stroke-width="10"/></pattern>
+      </defs>
+      <rect width="500" height="330" fill="#e6f4e8"/><rect width="500" height="330" fill="url(#field-lines)"/>
+      <path d="M0 63H218V0M80 330V223H0M500 240H407V330M439 0V64H500" fill="none" stroke="#aad0b1" stroke-width="3"/>
+      <rect x="250" y="100" width="80" height="50" fill="url(#assembly)" class="build"/>
+      <rect x="0" y="160" width="250" height="10" fill="#103948"/>
+      <rect x="250" y="150" width="50" height="30" fill="#1975bd"/>
+      <circle cx="314" cy="165" r={Math.sqrt(foundation/Math.PI)} fill="#008862"/>
+      <g fill="#103948" font-size="21" font-weight="600" stroke="#e6f4e8" paint-order="stroke" stroke-width="5">
+        <text x="39" y="149">Zufahrt</text><text x="341" y="173">Fundament</text>
+        <text x="275" y="220" text-anchor="middle">Kranstellfläche</text>
+        <text x="290" y="84" text-anchor="middle" class="build">Montage und Lager</text>
+        <text x="76" y="289" text-anchor="middle">100 m</text>
+      </g>
+      <path d="M275 181V199M329 165H337M26 296V308M26 302H126M126 296V308" stroke="#103948" stroke-width="2.5"/>
+    </svg>
+    <div>
+      <dl>
+        <div><dt>Zufahrt</dt><dd>2.500 m²</dd></div>
+        <div><dt>Kranstellfläche</dt><dd>1.500 m²</dd></div>
+        <div><dt>Fundamentbereich</dt><dd>600 m²</dd></div>
+        <div class="build"><dt>Montage und Lager</dt><dd>4.000 m²</dd></div>
+      </dl>
+      <div aria-live="polite">{phases.map(phase=><div class="phase"><strong>{phase.area.toLocaleString('de-DE')} m² · rund {(phase.area/model*100).toLocaleString('de-DE',{maximumFractionDigits:1})} %</strong>{phase.detail}</div>)}</div>
+    </div>
+  </div>
+  <small>Nach dem <a href={sources.land}>Flächenbeispiel des KNE</a>. Für das Fundament ist hier das obere Ende der Spanne von 350 bis 600 m² gewählt. Flächen maßstäblich, Formen und Anordnung frei gewählt. Unversiegelt heißt nicht uneingeschränkt nutzbar.</small>
+</fieldset>
+<style>
+  .land-model{border:none;min-width:0;margin:2rem 0 1rem;font-size:1.04rem;line-height:1.4}
+  legend{font-weight:bold;font-size:1.25rem;max-width:100%}label{cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;margin:0 .4rem .5rem 0;padding:.5rem .75rem;min-height:44px;border:1px solid var(--color-border);border-radius:.5rem}
+  input{accent-color:var(--color-primary);width:1rem;height:1rem}label:has(:checked){background:var(--color-primary-light);border-color:var(--color-primary)}
+  .layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem;align-items:center;margin:.45rem 0 1rem}
+  svg{display:block;width:100%;border-radius:.7rem;forced-color-adjust:none}
+  dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem .4rem;border-bottom:1px solid var(--color-border);padding:.3rem 0}
+  dd{font-weight:600;white-space:nowrap}strong{color:var(--color-primary-dark)}.phase strong{display:block;font:400 1.55rem/1.35 var(--font-display);margin:.65rem 0 .25rem}
+  .phase:last-child,svg .build,dl .build{display:none}
+  fieldset:has([value="1"]:checked) .phase:last-child{display:block}fieldset:has([value="1"]:checked) .phase:first-child{display:none}
+  fieldset:has([value="1"]:checked) svg .build{display:inline}fieldset:has([value="1"]:checked) dl .build{display:flex}
+  @supports not selector(:has(*)){label{display:none}}
+  @media(max-width:680px){.layout{grid-template-columns:1fr;gap:.6rem}}
+</style>

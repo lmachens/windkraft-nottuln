@@ -1,0 +1,79 @@
+---
+import { zensus, punkte, radien } from '../data/zensusStockum';
+// Kartenpunkte A bis F wie auf der Anlagenseite (ungefähre Lage, keine amtlichen Standorte).
+const pts: Record<string, [number, number]> = {
+  A: [51.923481, 7.319295], B: [51.921166, 7.324182], C: [51.917956, 7.315968],
+  D: [51.916918, 7.321997], E: [51.910355, 7.327098], F: [51.911087, 7.337525],
+};
+const lat0 = 51.917, lon0 = 7.327, kmPx = 110;
+const xy = ([la, lo]: [number, number]) => [
+  450 + (lo - lon0) * 111.32 * Math.cos(lat0 * Math.PI / 180) * kmPx,
+  330 - (la - lat0) * 110.57 * kmPx,
+];
+const p = Object.entries(pts).map(([k, c]) => ({ k, ...(([x, y]) => ({ x, y }))(xy(c)) }));
+const n = (v: number) => v.toLocaleString('de-DE');
+const alle1 = zensus.alle['1000'], alle2 = zensus.alle['2000'];
+const gruppen = Object.keys(alle1.gruppen) as (keyof typeof alle1.gruppen)[];
+const kmLabel = (r: string) => r === '1000' ? '1 km' : '2 km';
+---
+<div class="zensus">
+  <p><strong>Wie viel macht ein Standort aus?</strong> Auf der früheren Seite standen 187 Gebäude im ersten Kilometer. Diese Zahl lässt sich mit sieben Punkten aus der früheren Planung nachvollziehen. Mit den sechs ungefähren Standorten, die die Karte aus der früheren Planung zeigt, ergibt dieselbe Rechnung <strong>{n(alle1.gebaeude)}</strong>. Das sind Rasterwerte, keine Liste betroffener Häuser.</p>
+  <p>Ich habe die Gebäudezahlen aus dem <a href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html">Zensus 2022 des Statistischen Bundesamts</a> neu ausgewertet, und zwar aus der Tabelle „Gebäude nach Baujahresklassen in Gitterzellen“ (Datei <code>Zensus2022_Baujahresklassen_100m-Gitter.csv</code>, Stichtag 15. Mai 2022, Lizenz <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>). Das Raster teilt das Land in Quadrate von 100 Metern Seitenlänge. Gezählt werden Gebäude mit Wohnraum. Ich habe alle Zellen addiert, deren Mittelpunkt höchstens 1 oder 2 Kilometer von einem der sechs ungefähren <a href="/anlagen/#stockum">Planpunkte in Stockum</a> liegt. Überschneidungen zähle ich einmal.</p>
+
+  <figure class="zmap">
+    <figcaption>Liegt die Mitte einer Rasterzelle in drei Kreisen, zähle ich ihre Gebäude trotzdem nur einmal. Die durchgezogenen Kreise zeigen 1 km, die gestrichelten 2 km.</figcaption>
+    <div class="zmap__ctl" role="group" aria-label="Kreise anzeigen">
+      <label><input type="radio" name="zr" id="zr-both" checked /> 1 und 2 km</label>
+      <label><input type="radio" name="zr" id="zr-1" /> nur 1 km</label>
+      <label><input type="radio" name="zr" id="zr-2" /> nur 2 km</label>
+    </div>
+    <svg viewBox="80 0 740 660" role="img" aria-labelledby="zmap-t" class="zmap__svg">
+      <title id="zmap-t">Schematische Karte: sechs ungefähre Punkte A bis F mit Kreisen von 1 und 2 Kilometern Radius</title>
+      <rect width="900" height="660" class="bg" />
+      {p.map(q => <circle class="ring r2" cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r={2 * kmPx} />)}
+      {p.map(q => <circle class="ring r1" cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r={kmPx} />)}
+      {p.map(q => <g><circle cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r="6" class="pt" /><text x={(q.x + (q.k === 'A' || q.k === 'C' || q.k === 'E' ? -37 : 10)).toFixed(1)} y={(q.y - 4).toFixed(1)} class="lbl">{q.k}</text></g>)}
+      <g class="scale"><line x1="110" y1="620" x2={110 + kmPx} y2="620" /><text x="110" y="640">1 km</text></g>
+      <g class="north"><text x="760" y="40">N</text><line x1="766" y1="48" x2="766" y2="78" /></g>
+    </svg>
+    <p class="note">A bis F sind die sechs ungefähren Standorte auf meiner Karte, keine amtlichen Anlagennummern oder exakten Koordinaten. Die Entfernungen sind Luftlinie.</p>
+  </figure>
+
+  <h3>Wie viele ältere Häuser weist der Zensus aus?</h3>
+  <p>Im ersten Kilometer ergibt die Summe der drei ältesten Klassen null. <strong>Das heißt nicht, dass dort kein altes Haus steht.</strong> Zum Schutz einzelner Haushalte verändern die statistischen Ämter Zahlen. Ein Strich in der Datei bedeutet „Genau Null oder auf Null geändert“. Auch ganze Rasterzellen können fehlen.</p>
+  <div class="zt" tabindex="0" role="region" aria-label="Baualter in beiden Umkreisen">
+    <table><caption>Alle sechs Punkte zusammen, ohne Doppelzählung</caption>
+      <thead><tr><th scope="col">Baujahr</th><th scope="col">bis 1 km</th><th scope="col">bis 2 km</th></tr></thead>
+      <tbody>{gruppen.map(g=><tr><th scope="row">{g}</th><td>{n(alle1.gruppen[g])}</td><td>{n(alle2.gruppen[g])}</td></tr>)}
+        <tr><th scope="row">Summe der Klassen</th><td>{n(alle1.klassensumme)}</td><td>{n(alle2.klassensumme)}</td></tr>
+        <tr class="sum"><th scope="row">Gesamtspalte des Zensus</th><td>{n(alle1.gebaeude)}</td><td>{n(alle2.gebaeude)}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Gesamtspalte und Klassen müssen wegen der statistischen Veränderungen nicht übereinstimmen. Aus der Differenz lässt sich weder die Zahl der Häuser mit unbekanntem Baujahr noch eine Obergrenze für Altbauten ableiten. Außerdem endet die dritte Zensusklasse 1948. Häuser von 1949 zählen beim RWI zu „vor 1950“, im Zensus aber zur nächsten Klasse.</p>
+  <h3>Wie genau muss der Standort bekannt sein?</h3>
+  <p>Am Punkt B liefert der erste Kilometer den Tabellenwert {n(zensus.punkte.B['1000'].gebaeude)}. Zähle ich auch Zellen, die den Kreis berühren, sind es {n(zensus.punkte.B['1000'].zellenBeruehrenKreis.gebaeude)}. Verschiebe ich stattdessen den Mittelpunkt, ändert sich auch, welche Teile der Siedlung der Kreis erfasst.</p>
+  <p>Die letzte Spalte zeigt den kleinsten und größten Wert aus neun Rechnungen: Ausgangspunkt und acht Testpunkte in je 200 Metern Entfernung, im Winkelabstand von 45 Grad. Das sind Beispiele, keine Standortprognose und keine Fehlergrenzen.</p>
+  <div class="zt" tabindex="0" role="region" aria-label="Gebäude nach Punkt und Radius">
+    <table><caption>Gesamtspalte nach Lage des Kreismittelpunkts</caption>
+      <thead><tr><th scope="col">Punkt</th><th scope="col">Radius</th><th scope="col">Ausgangslage</th><th scope="col">Neun Lagen</th></tr></thead>
+      <tbody>{punkte.map(k => radien.map(r => {
+        const s = zensus.punkte[k][r], v = s.verschiebung200m;
+        return <tr><th scope="row">{k}</th><td>{kmLabel(r)}</td><td>{n(s.gebaeude)}</td><td>{v.gebaeudeMin === v.gebaeudeMax ? n(v.gebaeudeMin) : `${n(v.gebaeudeMin)} bis ${n(v.gebaeudeMax)}`}</td></tr>;
+      }))}</tbody>
+    </table>
+  </div>
+  <p class="note">Eigene Auswertung vom 18. Dezember 2026 in ETRS89-LAEA (EPSG:3035). Quelle: Statistische Ämter des Bundes und der Länder, <a href="https://www.destatis.de/static/DE/zensus/gitterdaten/Gebaeude_nach_Baujahresklassen_in_Gitterzellen.zip">Originaldaten und Datensatzbeschreibung (ZIP)</a>, Blätter „Inhaltsübersicht“ und „Erläuterungen“. Die Daten enthalten keine Verkaufspreise.</p>
+</div>
+<style>
+  .zmap{margin:1.4rem 0;padding:1rem 0;border-block:2px solid var(--color-primary)}.zmap figcaption{font-size:1.05rem;color:var(--color-text-muted)}
+  .zmap__ctl{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.8rem 0}.zmap__ctl label{min-height:44px;display:flex;align-items:center;gap:.4rem;cursor:pointer}.zmap__ctl input{width:1.2rem;height:1.2rem;accent-color:var(--color-primary)}
+  .zmap__svg{width:100%;height:auto;max-width:760px;display:block;border:1px solid var(--color-border)}
+  .zmap__svg .bg{fill:var(--color-white)}.zmap__svg .ring{fill:none;stroke:var(--color-primary);stroke-width:1.35;vector-effect:non-scaling-stroke}.zmap__svg .r2{stroke-dasharray:5 4;opacity:.86}.zmap__svg .r1{fill:var(--color-primary);fill-opacity:.07}
+  .zmap__svg .pt{fill:var(--color-primary-dark);stroke:var(--color-white);stroke-width:2}.zmap__svg .lbl{font:700 32px var(--font-body);fill:var(--color-text);paint-order:stroke;stroke:var(--color-white);stroke-width:6}
+  .zmap__svg .scale line,.zmap__svg .north line{stroke:var(--color-text);stroke-width:3}.zmap__svg .scale text,.zmap__svg .north text{font:600 30px var(--font-body);fill:var(--color-text)}
+  .zmap:has(#zr-1:checked) .r2,.zmap:has(#zr-2:checked) .r1{display:none}
+  .zensus code{overflow-wrap:anywhere}.zt{overflow-x:auto}.zt td{white-space:nowrap}.zt table{width:100%;border-collapse:collapse;font-size:clamp(.85rem,3.6vw,1rem);font-variant-numeric:tabular-nums}
+  .zt caption{text-align:left;font-weight:600;padding:.4rem 0}.zt th,.zt td{border-bottom:1px solid var(--color-border);padding:.5rem .4rem;text-align:right}.zt th[scope=row],.zt thead th:first-child{text-align:left}.zt tr.sum{background:var(--color-primary-light)}
+  .zensus .note{font-size:.98rem;color:var(--color-text-muted)}
+</style>

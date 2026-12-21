@@ -1,32 +1,129 @@
 ---
 import Default from '../../layouts/Default.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { debatte, checkUrl } from '../../data/debatte';
+import { terms } from '../../data/begriffe';
+const shortcuts = [
+  ['Stockum','/stockum/','Stadtwerke Münster, Zeitplan, Vorbescheid und Klage'],
+  ['Buxtrup','/vor-ort/#buxtrup','Offenlage und Flächennutzungsplan'],
+  ['Darup','/vor-ort/#darup','Bürgeranregung und Einvernehmen'],
+  ['Für Anwohner','/betroffenheit/','Was ändert sich für mein Haus?','Nachbarn Wohnort'],
+  ['Mitreden und Beteiligung','/betroffenheit/#mitreden','Bürgerbeteiligung im Verfahren: Stellungnahme, Unterlagen und Fristen','Mitsprache Öffentlichkeitsbeteiligung beteiligen'],
+  ['Beschwerde','/betroffenheit/#beschwerde','Störende Geräusche oder Schatten melden: Kontakt zum Kreis','Lärmbeschwerde beschweren Beschwerdestelle Störung melden'],
+  ['Lärm am Haus','/betroffenheit/#schall','Wie laut wird es bei mir? Schallprognose für die Nacht lesen','laut Lautstärke Geräusch Schallgutachten Stockum'],
+  ['Wer entscheidet?','/vor-ort/#zustaendig','Aufgaben von Rat, Gemeinde, Kreis und Betreiber','Zuständigkeit Mitsprache Entscheidung'],
+  ['Ertrag in Stockum','/stockum/#versprechen','Stadtwerke: 30.000 Haushalte, Gemeindezahlungen und Gewerbesteuer','Stromertrag Geld'],
+  ['Nutzen und Risiken','/nutzen/','Was bringt ein Windrad? Kosten, Klimaschutz und Alternativen','Vorteile Nachteile Nutzen'],
+  ['Kurz erklärt','/einstieg/','Was ist in Nottuln geplant und warum wird darüber gestritten?','Überblick Einstieg'],
+  ['Kommunalaufsicht in Stockum','/gesetze/#einvernehmen','Musste der Rat über das gemeindliche Einvernehmen entscheiden?', 'Gegenwind Kreis Zuständigkeit'],
+  ['Rechtsschutz bei Wertverlust','/hauswert/#rechtsschutz','Was bei einer Klage wegen eines befürchteten Preisrückgangs zählt', 'Wertminderung Immobilie Altersvorsorge Eigentum'],
+  ['Unterlagen und Rechtsschutz','/gesetze/#rechtsschutz','Auslegung, Einwendungen, Klage und Eilantrag','Akteneinsicht Fristen Anwohner'],
+  ['Energie und Klima','/energie/','Wind im Münsterland, Speicher, Stromnetz und Emissionen','Anteil Deutschland global Klimaschutz Windverhältnisse'],
+  ['Gebäudealter in Stockum','/hauswert/#zensus','Zensus 2022 im Umkreis der sechs ungefähren Planpunkte','Baualter Zensuskarte Gebäude Wohnhäuser Radius'],
+  ['Windstrom im Münsterland','/energie/#muensterland','Ertrag und Verbrauch 2024 in Nottuln und den Nachbarkreisen','Borken Coesfeld Warendorf Steinfurt Münster Stromquote'],
+  ['Plakate und Leserbriefe','/faktenchecks/#plakate','Was das Banner mit 39 Anlagen zeigt und wo ich mich korrigieren muss','Schutzgürtel Infraschall Fledermäuse Facebook'],
+  ['Anlagenkarte','/anlagen/','Karte, Standorte und Register'],
+  ['Schattenwurf','/faq/#schatten','Wann gelten 30 Stunden, wann acht?', 'Schattenschlag Süden Himmelsrichtung Abschaltung'],
+  ['Rote Blinklichter','/faq/#nachtlicht','Warum die Warnlichter nachts noch leuchten', 'Nachtkennzeichnung Befeuerung BNK Blinken'],
+  ['Windräder in Münster','/faq/#muenster','Fünf Bereiche in vier Stadtteilen, bis zu acht Anlagen', 'Stadtwerke Handorf Nienberge Wolbeck Hiltrup Rüschhaus Flächenkonzept'],
+  ['Stromkosten','/faq/#kosten','Was die Erzeugung einer Kilowattstunde kostet', 'Stromgestehungskosten Strompreis Kernkraft Atomstrom Offshore'],
+  ['Energieimporte','/energie/#fossil','Was Deutschland für Kohle, Öl und Gas zahlt', 'Energieunabhängigkeit Importquote Erdgas Importabhängigkeit'],
+  ['CO₂ je Windrad','/faq/#vermeidung','So wird die vermiedene Menge berechnet', 'CO2 Vermeidungsfaktor'],
+  ['Flächenverbrauch','/technik/#flaeche','Wie viel Boden dauerhaft versiegelt wird', 'Versiegelung Acker Kranstellfläche'],
+  ['Regionalplan','/gesetze/#regionalplan','Was das erreichte Flächenziel für neue Windräder bedeutet', 'Teilflächenziel Vorranggebiet Windenergiegebiete'],
+  ['Baulärm','/gesetze/#laerm','Welche Regeln für Baustelle und Betrieb gelten', 'Rotorschlag'],
+  ...debatte.map(check => [check.question, checkUrl(check.id), `${check.medium}: ${check.finding}`, 'keywords' in check ? check.keywords : '']),
+  ['Infraschall','/faq/#infraschall','Gesundheit und Infraschall'],
+  ['Nocebo-Effekt','/betroffenheit/#nocebo','Wie Erwartungen das Erleben von Symptomen beeinflussen können','Infraschallversuch'],
+  ['Nocebo im Doppelblindversuch','/#nocebo','Was passiert bei Scheinbeschallung?', 'Nocebo-Effekt Infraschall Symptome Crichton'],
+  ['Beschwerden in Australien','/betroffenheit/#australien','Wann meldeten sich Anwohner der 51 Windparks?', 'Chapman Nocebo'],
+  ['Fledermausschutz in der Nacht','/#fledermausschutz','Wann die Rotoren für Fledermäuse stoppen', 'Gondelmonitoring Abschaltzeiten Wind Temperatur'],
+  ['Flughöhe und Rotoren','/#fledermaeuse','Wo Abendsegler und Bechsteinfledermäuse jagen', 'Fledermäuse Barotrauma Bechsteinfledermaus'],
+  ['Was ist neu?','/neu/','Änderungen und eigene Korrekturen gegenüber der veröffentlichten Website','Änderungsjournal Aktualisierungen'],
+  ['Petition','/petition/','Unterschriften, Kommentare, Meldungen und Argumente beider Seiten', 'Windsinn openPetition Modellflugplatz'],
+  ['Rückbau und Sicherheiten','/technik/#rueckbau','Was eine Bankbürgschaft abdecken soll'],
+  ['Schall und Schlaf','/forschung/#schall','Lärm und Schlafstörungen'],
+  ['Abstand','/gesetze/#abstaende','Abstände und Immissionsschutz'],
+  ['Repowering','/gesetze/#repowering','Abstand beim Austausch'],
+  ['Vogeltod im Vergleich','/#vogelvergleich','Wie viele Vögel sterben an Glasscheiben, durch Katzen, im Verkehr und an Windrädern?', 'Vogelschlag Vogeltode Vogelsterben Hauskatzen Glas Fenster Bahn Straße Windkraft NABU'],
+  ['Rotmilan','/faq/#rotmilan','Brutplätze und Abschaltungen'],
+  ['Fledermäuse','/forschung/#fledermaeuse','Wie gut schützen Abschaltungen und langsamer laufende Rotoren?'],
+  ['Tote Fledermäuse an Windrädern','/#fledermaeuse','Welche fünf Arten wurden in Groß-Rietz gefunden?', 'Schlagopfer Fledermaus Kollisionen Abendsegler Mückenfledermaus Groß-Rietz Ullersdorf'],
+  ['Fledermausfunde in NRW','/forschung/#fundmeldungen','Was melden die Bundesländer der Vogelschutzwarte?', 'Fundkartei Fundmeldungen Zwergfledermaus Rauhautfledermaus Fledermäuse NRW'],
+  ['Wind im Wald','/forschung/#wald','Waldfläche, Rodung, Versiegelung und Fledermäuse'],
+  ['Tourismus','/dokumentation/faktencheck-prof-schulte.html#claim25','Baumberge, Gästeankünfte und Übernachtungen'],
+  ['Insekten','/dokumentation/faktencheck-prof-schulte.html#claim22','DLR und fünf Milliarden Insekten pro Tag'],
+  ['China','/dokumentation/faktencheck-prof-schulte.html#claim19','CO₂ und sieben Stunden im Vergleich'],
+  ['WHO','/dokumentation/faktencheck-prof-schulte.html#claim23','45 dB, Lden und Hörbarkeit im Wald'],
+  ['Finanzielle Beteiligung','/buergerbeteiligung/','Bürgerbeteiligung als Geldanlage: Nachrangdarlehen und Risiken','investieren beteiligen'],
+  ['Lemgo','/dokumentation/faktencheck-prof-schulte.html#claim28','4 Prozent Zinsen auf einen Anteil oder ein Nachrangdarlehen?', 'Stadtwerke Münster Lemgo 4 Prozent'],
+  ['Genossenschaft','/dokumentation/faktencheck-prof-schulte.html#claim16','Jesenwang: Mitglied sein und Geld verleihen'],
+  ['BGH und Anlageberatung','/dokumentation/faktencheck-prof-schulte.html#claim8','Von wem stammt der Rat zur Beratung?', 'Festzins Plus BGH Nachrangdarlehen'],
+  ['7,35 Cent für Windstrom','/dokumentation/faktencheck-prof-schulte.html#claim11','Höchstgebot oder garantierter Mindestpreis?', 'Schulte Einspeisevergütung Mai 2025 6,15 6,83'],
+  ['Negative Strompreise','/dokumentation/faktencheck-prof-schulte.html#claim17','Was aus der Prognose von 810 Stunden folgt', 'Negativpreise 810 Stunden Börsenstrompreis'],
+  ['Windpacht','/dokumentation/faktencheck-prof-schulte.html#claim13','Pachtverträge, Wucher und Sittenwidrigkeit nach § 138 BGB'],
+  ['Pachtpreise','/dokumentation/faktencheck-prof-schulte.html#claim26','Waldpacht je Hektar oder je Windrad?'],
+  ['Haftung im Gemeinderat','/dokumentation/faktencheck-prof-schulte.html#claim14','Amtshaftung und Rückgriff bei Ratsbeschlüssen'],
+  ['Rückbaukosten','/dokumentation/faktencheck-prof-schulte.html#claim27','Insolvenz, Sicherheiten und Haftung bei Eisabwurf'],
+  ['Gewerbesteuer','/vor-ort/#haushalt','Einnahmen und Haushalt'],
+  ['Hauswert','/hauswert/','Immobilienpreise und Wertverlust'],
+  ['Niederstockumer Weg','/hauswert/#niederstockumer-weg','Bebauungsplan Nr. 161 und Windräder in Stockum','Baugebiet B-Plan Neubaugebiet'],
+  ['Hauspreise nach Entfernung','/hauswert/#entfernung','Wie sich die Unterschiede mit dem Abstand verändern','RWI Immobilienpreise Kilometer Entfernungstabelle'],
+  ['Laufzeit und Abschreibung','/buergerbeteiligung/#laufzeit','Warum beim Darlehen, beim Finanzamt und im EEG verschiedene Fristen zählen','AfA Nachrangdarlehen Laufzeiten'],
+  ['Schallmessung in Ottmarsbocholt','/petition/#ottmarsbocholt','Was Anwohner meldeten und was der Kreis dazu berichtete','Messbericht Schallabnahme Senden'],
+  ['Volllaststunden','/faq/#stillstand','Warum 2.000 Volllaststunden nicht 2.000 Stunden Betrieb bedeuten','Stillstand Laufzeit Rotor Ertrag'],
+  ['Rotor und Höhe','/technik/#hoehe','Nabenhöhe und Rotordurchmesser vergleichen'],
+  ['Alte und neue Windräder','/technik/#generationen','Wie unterscheiden sich die Anlagen der Fledermausstudie von 2022 von den Nottulner Planungen?', 'Anlagengeneration Baujahr Rotorunterkante Bodenfreiheit E-66 E-175 Ullersdorf Groß-Rietz Repowering'],
+  ['Anlagentyp in Stockum','/stockum/#anlagentyp','Woher kommen die 266 Meter? Welche Maße sind für die sechs Windräder belegt?', 'V172 Gesamthöhe Nabenhöhe 266,5'],
+  ['Leistungskurve','/technik/#leistung','Wie viel Strom liefert ein neues Windrad bei wenig Wind?', 'Kubikgesetz Schwachwind Ertrag Nennleistung'],
+  ['Infraschall großer Windräder','/forschung/#grosse-anlagen','Messungen in Schweden an Anlagen mit 170 Metern Rotordurchmesser', 'Mattsson Lervik moderne große Anlagen'],
+  ['Generator','/technik/#generator','Getriebe, Direktantrieb und Permanentmagnete'],
+  ['Seltene Erden','/technik/#rohstoffe','Rohstoffe für Magnete und Herkunft'],
+  ['Öl im Windrad','/technik/#oel','Getriebeöl und Auffangwannen'],
+  ['Schall am Rotorblatt','/technik/#schall','Schallleistungspegel mit und ohne gezackte Hinterkante','Serrations Nordex N163 Betriebsmodi'],
+  ['PFAS','/forschung/#pfas','Bodenproben im Windpark und Umweltbericht Buxtrup'],
+  ['PFAS und Gesundheit','/forschung/#pfas-gesundheit','Dosis, Immunsystem und Trinkwassergrenzwerte','Antikörper Impfung PFOA PFOS Nanogramm TWI 6:2 FTS'],
+  ['Bisphenol A','/forschung/#bpa','BPA und Trinkwassergrenzwert'],
+  ['Recycling','/technik/#recycling','Entsorgung von Rotorblättern und Zementwerke'],
+  ['Lebenszyklus','/technik/#lebenszyklus','Umweltbilanz, Herstellung, Aufbau, Betrieb und Rückbau'],
+  ['Schulte','/faktenchecks/#dossiers','Vortrag und Video-Faktenchecks'],
+  ['RWE','/dokumentation/faktencheck-schulte-vortrag-nottuln.html#claim8','Gewinn, Dividende und Aktienanteile','Qatar BlackRock Aktionäre Eigentümer EBITDA'],
+  ['Flugblätter','/stockum/#verlauf','Was sagt der Kreis zu den Vorwürfen?', 'Flugblatt Landrat Verfahren'],
+  ['Einwendungen','/gesetze/#beteiligung','Auslegung, Fristen und Erörterungstermin', 'Einwendung Öffentlichkeitsbeteiligung Genehmigung Anhörung'],
+  ['Ersatzgeld','/gesetze/#eingriffsregelung','Was finanziert der Kreis Coesfeld?', 'Naturschutz Borkenberge Heckenprogramm'],
+  ['Windräder an der Autobahn','/faq/#standort','Welche Abstände gelten für Mast und Rotor?', 'Autobahnabstand Straßenrecht A 43 A 31'],
+  ['Stromertrag','/anlagen/#rechenbeispiel','Leistung, Ertrag und Haushalte'],
+  ['Stromversorgung','/verstehen/#strom','Leistung und Strommenge im Vergleich'],
+  ['Schallpegel','/verstehen/#schall','Schall und Entfernung ausprobieren'],
+  ['Klimabilanz','/verstehen/#bilanz','Strommix, BISKO und Klimaneutralität'],
+  ['Windkraft-ABC','/abc/','Fachbegriffe und Abkürzungen','Glossar Lexikon'],
+  ...Object.entries(terms).map(([id,item])=>[item.names[0],'/abc/#'+id,'Im Windkraft-ABC erklärt',item.names.join(' ')]),
+];
 ---
 
 <Default
-  title="Suche – Windkraft Nottuln"
-  description="Durchsuche windkraft-nottuln.de nach Stichworten."
+  title="Suche | Windkraft Nottuln"
+  description="Alle Seiten zur Windkraft in Nottuln nach Stichworten durchsuchen."
 >
-  <Breadcrumbs trail={[{ label: 'Startseite', href: '/' }, { label: 'Suche' }]} />
-
-  <section class="search-page">
+  <section class="reader search-page">
     <h1>Seite durchsuchen</h1>
-    <p class="search-page__hint">
-      Begriff eingeben – die Suche läuft direkt im Browser, ohne externen Dienst.
-    </p>
-
+    <p class="lead">Die Suche läuft hier im Browser. Mehrere Wörter grenzen die Treffer ein.</p>
+    <noscript>Für die Volltextsuche ist JavaScript nötig. Die direkten Einstiege funktionieren auch ohne.</noscript>
     <form class="search-page__form" role="search" onsubmit="event.preventDefault()">
       <label class="search-page__label" for="search-input">Suchbegriff</label>
       <input
         id="search-input"
         type="search"
         autocomplete="off"
-        autofocus
+        minlength="2"
         placeholder="z. B. Infraschall, Schattenwurf, Petition"
         aria-describedby="search-status"
       />
     </form>
 
+    <nav id="shortcuts" aria-label="Direkte Einstiege">
+      <h2>Direkt zum Thema</h2>
+      {shortcuts.map(([title,url,hint,terms])=><a href={url} data-terms={terms || undefined}>{title}<span>{hint}</span></a>)}
+    </nav>
     <p id="search-status" class="search-page__status" aria-live="polite" role="status"></p>
     <ol id="search-results" class="search-page__results" aria-label="Suchergebnisse"></ol>
   </section>
@@ -37,6 +134,35 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
   const list = document.getElementById('search-results');
   const status = document.getElementById('search-status');
 
+  const direct = document.getElementById('shortcuts');
+  const destinations = Array.from(direct.querySelectorAll('a'));
+  const normalize=s=>s.toLocaleLowerCase('de').replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').replaceAll('ß','ss');
+  const ignore=new Set('windkraft nottuln und der die das wer wie was wo wann ist es bei mir mein meinem mit wird werden kann ich mich in zu von den dem fuer am'.split(' '));
+  const keywords=raw=>normalize(raw).split(/[^a-z0-9]+/).filter(w=>w.length>1&&!ignore.has(w));
+  const topics=destinations.map(a=>({a,title:keywords(a.firstChild.textContent),hint:keywords(a.lastElementChild.textContent+' '+(a.dataset.terms||'')),glossary:a.pathname==='/abc/'&&a.hash}));
+  function suggest(raw){
+    const words=[...new Set(keywords(raw))];
+    // Prefer a whole topic to an incidental mention. A place alone should not
+    // outrank the question in e.g. “Lärm Stockum”. Keep Pagefind independent.
+    const ranked=topics.map(({a,title,hint,glossary},index)=>{
+      a.hidden=true;
+      if(!raw.trim())return {a,score:index<6?1:0};
+      const hits=words.map(w=>title.includes(w)?4:hint.includes(w)?2:[...title,...hint].some(t=>t.includes(w))?1:0);
+      const full=hits.every(Boolean);
+      const exact=words.length && words.join(' ')===title.join(' ');
+      const score=glossary ? (full && words.length ? 1 : 0) : hits.reduce((sum,n)=>sum+n,0)+(exact?20:0)+(full&&words.length?8:0);
+      return {a,score};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score);
+    const shown=new Set();
+    for(const {a} of ranked){
+      if(shown.has(a.href))continue;
+      shown.add(a.href);
+      a.hidden=false;
+      direct.append(a);
+      if(shown.size===6)break;
+    }
+    direct.hidden=!shown.size;
+  }
   let pagefind;
   let timer;
   let queryId = 0;
@@ -53,19 +179,15 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  function longestMarkLength(excerpt) {
-    const marks = (excerpt || '').match(/<mark>([^<]+)<\/mark>/gi) || [];
-    let max = 0;
-    for (const m of marks) {
-      const t = m.replace(/<\/?mark>/gi, '');
-      if (t.length > max) max = t.length;
+  async function doSearch(rawTerm, myId = ++queryId) {
+    try {
+      await showResults(rawTerm.trim(), myId);
+    } catch {
+      if (myId === queryId) status.textContent = 'Der Suchindex konnte nicht geladen werden. Bitte lade die Seite neu.';
     }
-    return max;
   }
 
-  async function doSearch(rawTerm) {
-    const term = rawTerm.trim();
-    const myId = ++queryId;
+  async function showResults(term, myId) {
     list.innerHTML = '';
     if (term.length < 2) {
       status.textContent = '';
@@ -80,16 +202,31 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
     const data = await Promise.all(r.results.slice(0, 20).map((x) => x.data()));
     if (myId !== queryId) return;
 
-    const minLen = Math.max(3, Math.floor(term.length * 0.7));
-    const filtered = data.filter((d) => longestMarkLength(d.excerpt) >= Math.min(minLen, term.length));
-
-    if (filtered.length === 0) {
-      status.innerHTML = `Keine Treffer für <strong>${escapeHtml(term)}</strong>. Prüfe die Schreibweise oder versuche einen kürzeren Begriff.`;
+    // A multi-word match can have separate highlights, even in different paragraphs.
+    if (!data.length) {
+      status.textContent = direct.hidden ? `Keine Treffer für „${term}“. Prüfe die Schreibweise oder versuch es mit einem kürzeren Begriff.` : `Keine weiteren Volltexttreffer für „${term}“.`;
       return;
     }
 
-    status.innerHTML = `${filtered.length} Treffer für <strong>${escapeHtml(term)}</strong>`;
-    list.innerHTML = filtered
+    // An exact topic wins even if a newer check also mentions it in the hint.
+    const matches = Array.from(direct.querySelectorAll('a:not([hidden])'));
+    const key = keywords(term).join(' ');
+    const preferred = matches.find(a => key && keywords(a.firstChild.textContent).join(' ') === key)
+      ?? (matches.length === 1 ? matches[0] : null);
+    if (preferred) {
+      const target = preferred.pathname;
+      const index = data.findIndex(d => new URL(d.url, location.href).pathname === target);
+      if (index > 0) data.unshift(...data.splice(index, 1));
+      // A word can mean different things in two sections of the same article.
+      // Use the matching Pagefind excerpt and anchor together, never a guessed snippet.
+      if (index >= 0 && preferred.hash) {
+        const part = data[0].sub_results?.find(s => new URL(s.url,location.href).href === preferred.href);
+        if (part) data[0] = {...data[0], url:part.url, excerpt:part.excerpt};
+      }
+    }
+    const count = data.length < r.results.length ? `${data.length} von ${r.results.length}` : data.length;
+    status.textContent = `${count} Treffer für „${term}“`;
+    list.innerHTML = data
       .map((d) => `
         <li class="search-result">
           <a href="${escapeHtml(d.url)}">
@@ -103,36 +240,26 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
   }
 
   input.addEventListener('input', () => {
+    // Retain results on Back without putting typed queries into the URL or server logs.
+    history.replaceState({...history.state,portalSearch:input.value},'');
+    suggest(input.value);
     clearTimeout(timer);
-    timer = setTimeout(() => doSearch(input.value), 180);
+    const id = ++queryId;
+    timer = setTimeout(() => doSearch(input.value, id), 180);
   });
 
-  // ?q=Infraschall vorbelegen
-  const urlQuery = new URLSearchParams(location.search).get('q');
-  if (urlQuery) {
-    input.value = urlQuery;
-    doSearch(urlQuery);
-  }
+  const query = history.state?.portalSearch ?? new URLSearchParams(location.search).get('q') ?? '';
+  input.value=query;
+  suggest(query);
+  if(query)doSearch(query);
 </script>
 
 <style is:global>
-  .search-page {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: var(--space-xl) var(--space-md);
-  }
-  .search-page h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    color: var(--color-primary-dark);
-    margin-bottom: var(--space-xs);
-  }
-  .search-page__hint {
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-lg);
-    font-size: 0.9375rem;
-  }
-
+  #shortcuts{margin-top:1rem;margin-bottom:2rem}
+  #shortcuts h2{font-size:1.55rem}
+  #shortcuts a:not([hidden]){display:flex;align-items:baseline;gap:.12rem 1rem;flex-wrap:wrap;min-height:44px;text-decoration:none;padding:.55rem 0;border-bottom:1px solid var(--color-border);font-weight:600}
+  #shortcuts a:hover{text-decoration:underline}#shortcuts a span{color:var(--color-text-muted);font-size:1rem;font-weight:400}
+  .reader .search-page__results{padding:0}.reader .search-result__title{font-size:1.42rem;margin:.1rem 0 .45rem}.reader .search-result__excerpt{margin:.5rem 0;font-size:1.05rem}
   .search-page__form {
     margin-bottom: var(--space-md);
   }
@@ -157,7 +284,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   #search-input:focus {
-    outline: none;
+    outline: 2px solid var(--color-primary);
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(26, 95, 106, 0.15);
   }

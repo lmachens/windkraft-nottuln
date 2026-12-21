@@ -1,0 +1,47 @@
+---
+const ranges = [
+  {name:'Nahbereich',radius:500, distance:350, note:'Im Nahbereich stuft § 45b Absatz 2 das Risiko für die Tiere, die diesen Brutplatz nutzen, als signifikant erhöht ein.'},
+  {name:'Zentraler Prüfbereich',radius:1200,distance:950,note:'Hier sieht das Gesetz in der Regel Anhaltspunkte für ein erhöhtes Risiko. Es kommt unter anderem auf Untersuchungen zur Nutzung des Gebiets und geeignete Schutzmaßnahmen an.'},
+  {name:'Erweiterter Prüfbereich',radius:3500,distance:2600,note:'Hier gilt das Risiko grundsätzlich nicht als signifikant erhöht. Eine Ausnahme setzt voraus, dass die Tiere sich wegen der Lebensraumnutzung oder funktionaler Beziehungen deutlich wahrscheinlicher im Rotorbereich aufhalten und Schutzmaßnahmen das erhöhte Risiko nicht ausreichend verringern können.'},
+];
+---
+<fieldset class="kite-model" data-no-terms>
+  <legend>Wie ändert sich die Risikobewertung mit dem Abstand zum Brutplatz?</legend>
+  <div class="layout">
+    <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+      <circle cx="150" cy="150" r="140" fill="var(--color-primary-light)"/>
+      {ranges.map((r,i)=><circle cx="150" cy="150" r={r.radius/25} fill="none" stroke="var(--color-primary)" stroke-width="1.7" stroke-dasharray={['none','4 3','10 4'][i]}/>)}
+      <g transform="translate(150 150)">
+        <circle r="6" fill="var(--color-primary-dark)"/>
+        <path d="M-7 0H-140M0 0H140" stroke="var(--color-primary-dark)" stroke-width="1"/>
+        {ranges.map((r,i)=><path d={`M${-r.radius/25} 0v${-24-i*30}`} stroke="var(--color-text)" fill="none"/>)}
+        {ranges.map((r,i)=><text x={-r.radius/25} y={-30-i*30} font-size="15" text-anchor={i===2?'start':'end'} stroke="var(--color-bg)" stroke-width="5" paint-order="stroke" fill="var(--color-text)">{r.radius.toLocaleString('de-DE')} m</text>)}
+        <text y="27" text-anchor="middle" font-size="14" stroke="var(--color-primary-light)" stroke-width="5" paint-order="stroke" fill="var(--color-text)">Brutplatz</text>
+        {ranges.map(r=><g class="pin" transform={`translate(${r.distance/25} 0)`}>
+          <path d="M0 0V-38" stroke="var(--color-primary-dark)" stroke-width="3"/>
+          <circle r="4" fill="var(--color-primary-dark)"/>
+          <g transform="translate(0 -38)" fill="var(--color-primary-dark)">
+            {[0,120,240].map(a=><path transform={`rotate(${a})`} d="M0 0L-2 -6L0 -22L2 -6Z"/>)}<circle r="2.5"/>
+          </g>
+        </g>)}
+      </g>
+    </svg>
+    <div>
+      <div class="examples">{ranges.map((r,i)=><label><input type="radio" name="kite" value={i} checked={i===1}/>{r.distance.toLocaleString('de-DE')} m</label>)}</div>
+      <div aria-live="polite">{ranges.map(r=><div class="case"><strong>{r.distance.toLocaleString('de-DE')} m: {r.name}</strong>{r.note}</div>)}</div>
+    </div>
+  </div>
+  <small>Beispiele nach <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__45b.html">§ 45b Abs. 2 bis 4 BNatSchG</a>. Die Radien sind maßstäblich, das Windrad ist ein Symbol. Kein realer Brutplatz. Die Kreise sind keine pauschalen Bauverbotszonen.</small>
+</fieldset>
+<style>
+  fieldset{margin:1.6rem 0;border:none;min-width:0;font-size:1.02rem;line-height:1.45}legend{max-width:100%;font-size:1.2rem;font-weight:bold}
+  .layout{display:grid;grid-template-columns: minmax(0, .9fr) 1.1fr;align-items:center;gap:1rem;margin:.75rem 0}
+  svg{display:block;width:100%;max-width:340px;margin:auto}.examples{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
+  label{display:flex;align-items:center;gap:.3rem;cursor:pointer;border:1px solid var(--color-border);border-radius:.5rem;padding:.3rem .5rem;min-height:44px}
+  label:has(:checked){background:var(--color-primary-light);border-color:var(--color-primary)}input{accent-color:var(--color-primary)}
+  .case strong{display:block;color:var(--color-primary-dark)}small{font-size:.96rem;display:block;color:var(--color-text-muted)}
+  .pin,.case{display:none}
+  fieldset:has([value="0"]:checked) :is(.pin:nth-last-child(3),.case:first-child),fieldset:has([value="1"]:checked) :is(.pin:nth-last-child(2),.case:nth-child(2)),fieldset:has([value="2"]:checked) :is(.pin:last-child,.case:last-child){display:block}
+  @supports not selector(:has(*)){.case{display:block}.examples{display:none}}
+  @media(max-width:680px){.layout{grid-template-columns:1fr;gap:.5rem}}
+</style>

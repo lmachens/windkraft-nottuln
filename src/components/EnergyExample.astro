@@ -1,0 +1,39 @@
+<section class="example" id="rechenbeispiel" aria-labelledby="energy-title">
+  <h3 id="energy-title">Wie viele Haushalte wären das rechnerisch?</h3>
+  <p>Was ändert sich, wenn ein Haushalt im Jahr 4.000 statt 3.000 Kilowattstunden verbraucht? Rechne es für ein einzelnes Windrad durch. Die Werte sind Beispiele, keine Prognose für Stockum.</p>
+  <div hidden id="energy-controls">
+    <label>Nennleistung <input type="range" min="1" max="10" step="0.5" value="6" id="power" /><span>6 MW</span></label>
+    <label>Volllaststunden pro Jahr <input type="range" min="0" max="4500" step="50" value="2000" id="hours" /><span>2.000 h</span></label>
+    <label>Jahresverbrauch je Haushalt <input type="range" min="1000" max="7000" step="100" value="3000" id="usage" /><span>3.000 kWh</span></label>
+  </div>
+  <output for="power hours usage">6 MW × 2.000 h = 12.000.000 kWh. Geteilt durch 3.000 kWh entspricht das dem Jahresverbrauch von 4.000 Haushalten.</output>
+  <p>Volllaststunden sind eine Rechengröße: Jahresertrag geteilt durch Nennleistung. Zwei Stunden mit halber Leistung ergeben eine Volllaststunde. Wann der Strom verfügbar ist und ob er dann gebraucht wird, zeigt die Rechnung nicht. <a href="/verstehen/#strom">Warum kann trotz gleicher Bilanz Strom fehlen?</a></p>
+</section>
+<style>
+  .example{padding:clamp(1rem,3vw,2rem);background:var(--color-primary-light);color:var(--color-text);border-radius:1rem;max-width:760px;margin:2rem auto;font-size:1.1rem;text-align:left}
+  .example h3{margin:0 0 .75rem}.example p{margin:0}.example label{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:1.25rem;font-weight:600;gap:0 1rem}
+  .example input{grid-row:2;grid-column:1/-1;width:100%;accent-color:var(--color-primary);min-height:44px;cursor:pointer}
+  .example span{font-variant-numeric:tabular-nums;white-space:nowrap}.example output{display:block;margin:1rem 0;padding:1rem;background:var(--color-white);font-weight:600;border-radius:.5rem}
+</style>
+<script>
+  const controls = document.querySelector<HTMLElement>('#energy-controls')!;
+  const result = document.querySelector<HTMLOutputElement>('#rechenbeispiel output')!;
+  const inputs = Array.from(controls.querySelectorAll('input'));
+  const units = [' MW', ' h', ' kWh'];
+  const fmt = new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+  function update() {
+    const [power,hours,usage] = inputs.map((input,i) => {
+      const value = input.valueAsNumber;
+      const text = fmt.format(value)+units[i];
+      input.nextElementSibling!.textContent = text;
+      input.setAttribute('aria-valuetext',text);
+      return value;
+    });
+    const energy = power * hours * 1000;
+    const homes = energy / usage;
+    result.value = `${fmt.format(power)} MW × ${fmt.format(hours)} h = ${fmt.format(energy)} kWh. Geteilt durch ${fmt.format(usage)} kWh entspricht das dem Jahresverbrauch von ${Number.isInteger(homes)?'':'rund '}${fmt.format(Math.round(homes))} Haushalten.`;
+  }
+  controls.addEventListener('input',update);
+  controls.hidden=false;
+  update();
+</script>

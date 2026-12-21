@@ -1,0 +1,148 @@
+<div id="term-help" popover="auto" role="dialog" aria-labelledby="term-name" aria-describedby="term-meaning" data-pagefind-ignore>
+  <button type="button" aria-label="Erklärung schließen">×</button>
+  <strong id="term-name"></strong>
+  <p id="term-meaning"></p>
+  <a id="term-more"></a>
+  <a id="term-entry">Im Windkraft-ABC nachlesen</a>
+</div>
+<style>
+  :global(main button.term){display:inline;color:inherit;line-height:inherit;font:inherit;letter-spacing:inherit;background:none;padding:0;border:0;text-align:inherit;text-decoration:underline dotted var(--color-primary);text-underline-offset:.18em;text-decoration-thickness:1.5px;max-width:100%;overflow-wrap:anywhere;cursor:help}
+  :global(main button.term:is(:hover,:focus-visible,[aria-expanded=true])){background:var(--color-primary-light);color:var(--color-primary-dark);text-decoration-style:solid}
+  #term-help{position:fixed;inset:auto;margin:0;width:min(22rem,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--color-border);border-top:4px solid var(--color-primary);background:var(--color-white);color:var(--color-text);border-radius:10px;padding:1rem 1.15rem;box-shadow:0 6px 32px #071e2b38;font:1.06rem/1.45 var(--font-body);overflow-wrap:anywhere}
+  @supports not selector(:popover-open){#term-help{display:none}}
+  #term-help strong{display:block;color:var(--color-primary-dark);font-size:1.2rem;padding-right:2.1rem}
+  #term-help button{position:absolute;right:.25rem;top:.25rem;border:none;background:none;color:var(--color-primary-dark);width:44px;height:44px;font-size:1.6rem;line-height:1}
+  #term-help p{margin:.5rem 0}
+  #term-help a{display:block;padding:.36rem 0;font-weight:600}
+  #term-help a:last-child{font-weight:400;font-size:1rem}
+  @media print{#term-help{display:none!important}:global(main button.term){text-decoration:none}}
+</style>
+<script>
+  import { findTerms, terms } from '../data/begriffe';
+  const panel = document.querySelector<HTMLElement>('#term-help');
+  if (panel && 'showPopover' in panel) enhance(panel);
+
+  function enhance(box: HTMLElement) {
+    const close = box.querySelector('button')!;
+    const name = box.querySelector<HTMLElement>('#term-name')!;
+    const meaning = box.querySelector<HTMLElement>('#term-meaning')!;
+    const more = box.querySelector<HTMLAnchorElement>('#term-more')!;
+    const entry = box.querySelector<HTMLAnchorElement>('#term-entry')!;
+    let active: HTMLButtonElement | undefined;
+    let pinned = false;
+    let delay: number | undefined;
+    function position() {
+      if (!active) return;
+      const rect = active.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight || !rect.width) { box.hidePopover(); return; }
+      const left = Math.max(12, Math.min(rect.left + rect.width/2 - box.offsetWidth/2, document.documentElement.clientWidth - box.offsetWidth - 12));
+      const above = rect.top - box.offsetHeight - 8;
+      const top = rect.bottom + 8 + box.offsetHeight > innerHeight - 12 && above >= 12 ? above : rect.bottom + 8;
+      box.style.left = left+'px';
+      box.style.top = Math.max(12,Math.min(top,innerHeight - box.offsetHeight - 12))+'px';
+    }
+    function open(button: HTMLButtonElement, pin: boolean) {
+      clearTimeout(delay);
+      if (active !== button) {
+        if (active) box.hidePopover();
+        active = button;
+        const id = button.dataset.term!;
+        const item = terms[id];
+        name.textContent = item.names[0];
+        meaning.textContent = item.text;
+        [more.href,more.textContent] = item.more;
+        entry.href = '/abc/#'+id;
+        // Keep Tab order at the term, not at the panel's position before the footer.
+        box.showPopover({source:button});
+        button.setAttribute('aria-controls',box.id);
+        box.scrollTop = 0;
+        button.setAttribute('aria-expanded','true');
+        position();
+      }
+      pinned = pin;
+      if (pin) close.focus({preventScroll:true});
+    }
+    function leave() {
+      clearTimeout(delay);
+      delay = window.setTimeout(() => { if (!pinned && !box.matches(':focus-within')) box.hidePopover(); },180);
+    }
+    box.addEventListener('beforetoggle', e => {
+      if ((e as ToggleEvent).newState !== 'closed') return;
+      active?.removeAttribute('aria-controls');
+      active?.setAttribute('aria-expanded','false');
+      active = undefined;
+      pinned = false;
+    });
+    function dismiss() {
+      const button = active;
+      box.hidePopover();
+      button?.focus({preventScroll:true});
+    }
+    close.addEventListener('click',dismiss);
+    box.addEventListener('pointerenter',()=>clearTimeout(delay));
+    box.addEventListener('pointerleave',leave);
+    box.addEventListener('click',e=>{ if ((e.target as Element).closest('a')) box.hidePopover(); });
+    document.addEventListener('keydown',e=>{
+      if (e.key==='Escape' && active) {
+        e.preventDefault();
+        if (pinned || box.contains(document.activeElement)) dismiss(); else box.hidePopover();
+      }
+    });
+    document.addEventListener('focusin', e=>{
+      if (active && e.target!==active && !box.contains(e.target as Node)) box.hidePopover();
+    });
+    window.addEventListener('resize',position);
+    window.addEventListener('pagehide',()=>{ if (active) box.hidePopover(); });
+    window.addEventListener('scroll',position,{passive:true});
+
+    // Only enhance prose, never markup, links, literal quotations, navigation or controls.
+    // Deduplicate within each chapter, not across unrelated FAQ answers or claims.
+    const seen = new WeakMap<Element, Set<string>>();
+    const main = document.querySelector('main')!;
+    const walk = document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    while(walk.nextNode()) {
+      const el = walk.currentNode.parentElement!;
+      if (!el.closest('p,li,td') || el.closest('a,button,nav,summary,label,form,script,style,code,blockquote,q,header,footer,.source,.stamp,.faq-source,.law-reference,.leaflet-container,[data-no-terms]')) continue;
+      nodes.push(walk.currentNode as Text);
+    }
+    for (const node of nodes) {
+      const scope = node.parentElement!.closest('.claim-card,.law-item,details,section,article') ?? main;
+      const used = seen.get(scope) ?? new Set<string>();
+      const text = node.data;
+      let start = 0;
+      const out = document.createDocumentFragment();
+      for (const hit of findTerms(text)) {
+        if (used.has(hit.id)) continue;
+        const before = text.slice(0,hit.start);
+        if (before.lastIndexOf('„') > Math.max(before.lastIndexOf('“'),before.lastIndexOf('”'),before.lastIndexOf('"'))) continue;
+        used.add(hit.id);
+        seen.set(scope,used);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'term';
+        button.dataset.term = hit.id;
+        button.setAttribute('aria-haspopup','dialog');
+        button.setAttribute('aria-expanded','false');
+        button.textContent = text.slice(hit.start,hit.end);
+        button.setAttribute('aria-label',button.textContent+' erklären');
+        button.addEventListener('click',()=>open(button,true));
+        button.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse' && !pinned) open(button,false); });
+        button.addEventListener('pointerleave',leave);
+        // Native Buttons sind im Zeilenlayout unteilbar. Satzzeichen dürfen
+        // nicht allein in die nächste Zeile rutschen, auch nicht bei „…“, etc.
+        const punctuation = text.slice(hit.end).match(/^[.,;:!?…)\]“”»]+/u)?.[0] ?? '';
+        out.append(text.slice(start,hit.start));
+        if (punctuation) {
+          const group = document.createElement('span');
+          group.style.whiteSpace = 'nowrap';
+          button.style.whiteSpace = 'normal';
+          group.append(button, punctuation);
+          out.append(group);
+        } else out.append(button);
+        start = hit.end + punctuation.length;
+      }
+      if (start) {out.append(text.slice(start));node.replaceWith(out);}
+    }
+  }
+</script>

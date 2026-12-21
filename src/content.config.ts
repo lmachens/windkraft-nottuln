@@ -11,6 +11,8 @@ const navSection = z.object({
 const claimSection = z.object({
   id: z.string(),
   label: z.string(),
+  topic: z.string().min(1),
+  answer: z.string().min(1),
 });
 
 const weiterfuehrend = z.object({
@@ -45,7 +47,7 @@ const faktenchecks = defineCollection({
     intro: z.string().optional(),
     /** SideNav-Hauptabschnitte */
     sections: z.array(navSection),
-    /** Optional: Claim-Sub-Nav (Schulte-Pages mit Read-Counter) */
+    /** Nummerierte Prüfpunkte für Kapitelmenü und Kurzantworten nach Thema. */
     claims: z.array(claimSection).optional(),
     /** „Weiterführend"-Box am Seitenende */
     weiterfuehrend: z.array(weiterfuehrend).optional(),

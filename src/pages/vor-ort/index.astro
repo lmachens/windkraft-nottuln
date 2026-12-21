@@ -1,0 +1,80 @@
+---
+import Default from '../../layouts/Default.astro';
+import Chapters from '../../components/Chapters.astro';
+import { sources, edition } from '../../data/updates';
+---
+<Default showProgressBar title="Windkraft vor Ort: Stockum, Buxtrup und Darup | Nottuln" description="Was ist geplant, was hat der Rat beschlossen? Die Unterschiede zwischen Vorbescheid, Offenlage und Genehmigung an drei Nottulner Beispielen.">
+<article class="reader">
+  <p class="stamp">Nottuln · Stand {edition}, örtliche Verfahren, Klimaziel und Haushalt ergänzt am 17. und 18. Dezember, PFAS am 21. Dezember 2026</p>
+  <h1>Was ist vor Ort entschieden?</h1>
+  <p class="lead">In Stockum geht es um einen Vorbescheid, in Buxtrup um einen Planentwurf und in Darup um die Zuständigkeit der Gemeinde. Keiner dieser Schritte ist eine Baugenehmigung.</p>
+  <Chapters items={[["zustaendig","Wer entscheidet?"],["stockum","Stockum"],["buxtrup","Buxtrup"],["darup","Darup"],["klimaziel","Klimaziel"],["haushalt","Haushalt"]]} />
+  <a href="/anlagen/#map">Anlagenkarte</a>
+  <section id="zustaendig">
+    <h2>Wer entscheidet was?</h2>
+    <p>Kann der Rat einen Windpark verhindern? Das hängt davon ab, ob er über einen eigenen Plan entscheidet oder ob die Gemeinde zu einem konkreten Antrag gefragt wird.</p>
+    <ul>
+      <li><strong>Der Rat</strong> entscheidet über die Bauleitplanung der Gemeinde. In <a href="#buxtrup">Buxtrup</a> hat er beispielsweise beschlossen, den Entwurf für eine Fläche öffentlich auszulegen.</li>
+      <li><strong>Die Gemeinde</strong> hat beim sogenannten Einvernehmen zu einem Antrag kein freies politisches Veto. Sie darf es nur aus den in <a href="https://www.gesetze-im-internet.de/bbaug/__36.html">§ 36 Abs. 2 BauGB</a> genannten Gründen verweigern. Wer innerhalb der Gemeinde dafür zuständig ist, war der Streitpunkt in <a href="#darup">Darup</a>.</li>
+      <li><strong>Der Projektträger</strong> legt seine Planung vor. Für <a href="#stockum">Stockum</a> nennen die Stadtwerke Münster sechs Anlagen. Das ist ihre Planung, keine Entscheidung des Rates.</li>
+      <li><strong>Der Kreis Coesfeld</strong> prüft den Genehmigungsantrag. Ein Vorbescheid kann einzelne Fragen vorwegnehmen. Welche das sind, steht im jeweiligen Bescheid. <a href={sources.district}>Was der Kreis zu seiner Prüfung erläutert hat</a></li>
+    </ul>
+    <p><a href="/betroffenheit/#mitreden">Wo finde ich die Unterlagen und wann kann ich mich äußern?</a></p>
+  </section>
+  <section id="stockum">
+    <h2>Stockum: Wie viele Anlagen sind geplant?</h2>
+    <p>Die <a href={sources.project}>Stadtwerke Münster</a> schreiben: „Wir planen im Bereich Nottuln-Stockum zwischen den Siedlungsgebieten von Nottuln, Darup und Hövel sechs Windenergieanlagen.“ Im Text der <a href={sources.municipality}>Gemeinde Nottuln</a> steht dagegen noch die Zahl sieben. Für die aktuelle Planung orientiere ich mich an der Angabe des Projektträgers.</p>
+    <p><a href="/stockum/">Stockum im Zeitverlauf: von acht auf sechs Standorte, Vorbescheid und Klage</a></p>
+    <h3>Was steht fest, was ist ein Zeitplan?</h3>
+    <ol class="steps">
+      <li><strong>Vorbescheid</strong>Nach Angaben der Stadtwerke liegt seit Frühjahr 2025 ein Vorbescheid des Kreises Coesfeld vor. Er klärt einzelne Voraussetzungen. Welche Fragen das sind, bestimmt der konkrete Bescheid, nicht die Bezeichnung allein. <a href="https://www.gesetze-im-internet.de/bimschg/__9.html">§ 9 BImSchG</a></li>
+      <li><strong>Genehmigungsantrag</strong>Die Stadtwerke rechnen auf ihrer Projektseite mit der Einreichung im Jahr 2026. Das ist ein angekündigter Termin, keine Bestätigung des Eingangs beim Kreis.</li>
+      <li><strong>Bau und Betrieb</strong>Die Stadtwerke nennen frühestens 2028 und machen das ausdrücklich von einer Genehmigung abhängig. Das ist keine Terminzusage.</li>
+    </ol>
+    <p><a href="/gesetze/#vorbescheid">Was bindet die Genehmigungsbehörde?</a> · <a href="/betroffenheit/#mitreden">Wie kann ich mitreden?</a> · <a href="/stockum/#versprechen">Was sagen die Stadtwerke zur finanziellen Beteiligung?</a></p>
+  </section>
+  <section id="buxtrup">
+    <h2>Buxtrup: Die Auslegung ist vorbei</h2>
+    <p>Südwestlich der B 525 soll eine Fläche für eine Windenergieanlage ausgewiesen werden. Die Gemeinde hat das Plangebiet von 3,7 auf rund 1,2 Hektar verkleinert. Ein Teil der ursprünglichen Fläche liegt laut <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70058&type=do#page=6">Entwurfsbegründung, S. 5 bis 7 (PDF)</a> im Überschwemmungsgebiet. Die Flächengröße bezeichnet den Planbereich, nicht die <a href="/technik/#flaeche">versiegelte Fläche</a>.</p>
+    <p>Warum noch eine Fläche, wenn die Region ihr Ziel schon erreicht hat? <a href="/gesetze/#regionalplan">§ 249 Abs. 4 BauGB</a> lässt weitere Ausweisungen zu. Laut <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70058&type=do#page=10">Entwurfsbegründung, S. 10 (PDF)</a> liegt das Areal außerhalb der Windenergiebereiche des Regionalplans und im Landschaftsschutzgebiet „Nonnenbach - Staatsforst Münster“. Die Gemeinde möchte hier ein eigenes Sondergebiet ausweisen.</p>
+    <p>Am 13. Oktober 2026 beschloss der Rat die Abwägung der frühen Stellungnahmen und die öffentliche Auslegung mit 25 Ja-Stimmen, fünf Nein-Stimmen und einer Enthaltung. <a href={sources.council}>Niederschrift, TOP 6.9 (PDF)</a></p>
+    <p>Die Frist für Stellungnahmen lief vom 19. Oktober bis einschließlich 22. November 2026. Die <a href={sources.notice}>Bekanntmachung 56 auf Seite 147 des Amtsblatts (PDF)</a> nennt als Ziel, die planungsrechtlichen Voraussetzungen zu schaffen. Der Beschluss über die Auslegung erlaubt noch keinen Bau.</p>
+    <p>Der <a href={sources.buxtrupReport}>Umweltbericht zum Entwurf (PDF, S. 52)</a> spricht auch über Abrieb von Rotorblättern. <a href="/forschung/#pfas">Was sagt der Bericht zu PFAS und welche neuen Messungen gibt es aus einem Windpark in China?</a> Ob ein Grenzwert im Trinkwasser überschritten ist, lässt sich an einer Bodenprobe nicht ablesen. <a href="/forschung/#pfas-gesundheit">Wie viel ein Mensch aufnimmt und was das für die Gesundheit bedeutet</a></p>
+  </section>
+  <section id="darup">
+    <h2>Darup: Was hat der Rat abgelehnt?</h2>
+    <p>Die <a href={sources.darup}>Bürgeranregung zur Windenergieanlage in Darup</a> zielte darauf, dass der Rat selbst über das gemeindliche Einvernehmen entscheidet. Die Verwaltung empfahl, der Anregung nicht zuzustimmen. Sie begründete das mit der Bindung an die rechtlichen Voraussetzungen.</p>
+    <p>Am <a href="https://www.nottuln.de/sessionnet/sessionnetbi/si0057.php?__ksinr=3505">15. Dezember unter TOP 7.7</a> stimmten 27 Ratsmitglieder für die Ablehnung der Anregung, zwei dagegen, eines enthielt sich. <strong>Der Rat hat damit nicht die Windenergieanlage abgelehnt.</strong> Das Ergebnis stammt aus <a href={sources.darupVote}>meinem Bericht zum Livestream</a>, nicht aus einer amtlichen Niederschrift. <a href="/gesetze/#einvernehmen">Was bedeutet Einvernehmen?</a></p>
+  </section>
+  <section id="klimaziel">
+    <h2>Was hat der Rat für 2030 beschlossen?</h2>
+    <p>Der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/to0050.php?__ktonr=26798">Rat beschloss am 14. Dezember 2021 die Klimastrategie</a> und verwies die Umsetzung in die Ausschüsse. Die fünf neuen Windräder aus der damaligen Präsentation gehören zu einer Rechnung ohne Autobahnverkehr. Der Beschluss selbst nennt weder eine Anlagenzahl noch Standorte.</p>
+    <h3>Sind fünf neue Windräder das Ziel des Rates?</h3>
+    <p>Nein. Auf <a href={sources.strategy+'#page=18'}>Folie 18 der Präsentation von 2021</a> stehen fünf neue Anlagen mit je 5,1 Megawatt neben vier älteren Windrädern und Photovoltaik. In dieser Variante fehlt der Autobahnverkehr. Auf <a href={sources.strategy+'#page=16'}>Folie 16</a> ist er noch enthalten. Die fünf Anlagen aus der Modellrechnung lassen sich deshalb nicht als Vorgabe für die sechs heute in Stockum geplanten Anlagen lesen. <a href="/faktenchecks/autobahn/">Beide Varianten im Vergleich</a></p>
+    <h3>Kann ein Stromüberschuss die Abgase ausgleichen?</h3>
+    <p>Für die Rechnung auf Folie 16 setzt das Büro einen Ausgleich durch Stromexport an. Für die kommunale Bilanz beschreibt es auf <a href={sources.strategy+'#page=10'}>Folie 10</a> dagegen die Methode BISKO. Danach zählt für den Stromverbrauch der bundesweite Strommix. Auch eine ergänzende Rechnung mit dem örtlichen Strommix rechnet Überschüsse nicht gegen den Ausstoß aus Verkehr oder Heizung. <a href={sources.bisko+'#page=18'}>BISKO, S. 18</a> und <a href={sources.bisko+'#page=32'}>S. 32</a></p>
+    <p>In diesem Punkt ist die Kritik an der Strategie berechtigt. Strom aus Nottuln kann in einem anderen Kraftwerk Brennstoff einsparen. Das macht aus einem mit Benzin gefahrenen Kilometer in der Nottulner Bilanz aber keinen emissionsfreien Kilometer. <a href="/faktenchecks/klimabilanz/">Was sich an der Kritik prüfen lässt</a> · <a href="/verstehen/#bilanz">Den Strommix selbst verändern</a></p>
+    <h3>Wie viel war schon erreicht?</h3>
+    <p>Im <a href={sources.monitoring+'#page=10'}>Monitoring von 2024, Folie 10</a>, stehen 105.019 Tonnen CO₂-Äquivalente. Davon entfielen 27.019 auf die für 2023 berechnete Vermeidung. 76.000 für Wind und 2.000 für Photovoltaik waren für geplante Projekte angesetzt. Damit bezogen sich rund drei Viertel der Summe auf die Zukunft.</p>
+    <p>Die daneben gezeigten 194.653 Tonnen sind die Emissionen aller Sektoren für 2019. Zieht man die beiden Säulen voneinander ab, erhält man keine aktuelle Bilanz. Um zu beurteilen, wie weit Nottuln vom Ziel entfernt ist, müsste man den tatsächlichen Ausstoß verschiedener Jahre nach derselben Methode vergleichen. <a href="/faktenchecks/einsparungen/">Die Grafik im Einzelnen</a> · <a href="/nutzen/#klima">Was Windstrom für das Klima bewirken kann</a></p>
+  </section>
+  <section id="haushalt">
+    <h2>Was kommt bei der Gemeinde an?</h2>
+    <p>Der Rat hat den Haushalt 2027 am 15. Dezember mit 22 zu 8 Stimmen beschlossen (<a href="https://nottuln.blog/sitzungsbericht/rat-2026-12-15#top-4-11b">Bericht zum Livestream</a>). Was darin als Einnahme eingeplant wird, lässt sich von einer tatsächlichen Zahlung unterscheiden.</p>
+    <p>In der <a href={sources.budget}>Änderungsliste zum Haushaltsentwurf 2027, Seite 1 (PDF)</a> steht für „Erträge nach dem EEG“ eine Änderung von 0 auf 50.000 Euro. Die Begründung in Zeile 1 lautet „Erträge aus Windenergie“. Die Zeile ordnet das Geld keinem bestimmten Windpark zu.</p>
+    <p>Der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=71382&type=do#page=2">Zahlenteil nach den Beratungen (PDF, S. 3)</a> fasst die Erträge in größeren Gruppen zusammen. Der EEG-Betrag ist dort nicht einzeln ausgewiesen.</p>
+    <p class="note"><strong>50.000 Euro sind ein Planansatz.</strong> Das ist weder ein Zahlungseingang noch ein Betrag für die Gewerbesteuer. Die Gewerbesteuer steht in Zeile 11 der Liste.</p>
+    <h3>Wie groß sind 50.000 Euro im Haushalt?</h3>
+    <p>Zum Vergleich: Dieselbe Liste setzt für 2027 insgesamt 11,24 Millionen Euro Gewerbesteuer an. Die 50.000 Euro entsprechen rechnerisch rund 0,44 Prozent dieses Betrags. Das ist ein Größenvergleich zweier Einnahmequellen, kein Anteil der Windkraft an der Gewerbesteuer.</p>
+    <p>Für 2028, 2029 und 2030 nennt die Liste bei den EEG-Erträgen Änderungen um 100.000, 150.000 und 200.000 Euro. Was eine Kilowattstunde für die Gemeinde bedeuten kann, zeigt das <a href="/buergerbeteiligung/#kommune">Rechenbeispiel zur Gemeindebeteiligung</a>.</p>
+    <p><a href={sources.eeg}>§ 6 des Erneuerbare-Energien-Gesetzes</a> regelt Angebote an betroffene Gemeinden. <a href={sources.tax}>§ 29 Gewerbesteuergesetz</a> regelt dagegen, wie ein Steuermessbetrag aufgeteilt wird. Daraus folgt kein garantierter Zuwachs an Gewerbesteuer für jedes weitere Windrad.</p>
+    <p><a href="/buergerbeteiligung/#rechtsrahmen">Gemeindezahlungen, Gewerbesteuer und private Geldanlage im Vergleich</a></p>
+  </section>
+</article>
+</Default>
+<style>
+  .reader .steps{padding:0 0 0 1.35rem;list-style:none}
+  .reader .steps li{position:relative;padding:0 0 1.5rem 1.6rem;border-left:2px solid var(--color-border);margin:0}
+  .steps li::before{content:'';position:absolute;left:-.53rem;top:.4rem;width:.95rem;height:.95rem;border:2px solid var(--color-primary);border-radius:50%;background:var(--color-white)}
+  .steps li:first-child::before{background:var(--color-primary)}.reader .steps li:last-child{padding-bottom:0;border-left-color:transparent}.steps strong{display:block;color:var(--color-primary-dark)}
+</style>

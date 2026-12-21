@@ -1,0 +1,60 @@
+---
+import Default from '../../layouts/Default.astro';
+import { terms } from '../../data/begriffe';
+const entries = Object.entries(terms).sort(([,a],[,b])=>a.names[0].localeCompare(b.names[0],'de'));
+const letters = [...new Set(entries.map(([,e])=>e.names[0][0].toUpperCase()))];
+---
+<Default title="Windkraft-ABC | Windkraft in Nottuln" description="Was bedeuten dB(A), FNP oder Volllaststunden? Begriffe aus der Nottulner Debatte mit Beispielen, Quellen und weiterführenden Faktenchecks.">
+  <article class="reader" data-no-terms>
+    <h1>Windkraft-ABC</h1>
+    <p class="lead">Was heißt die Abkürzung im Ratsprotokoll? Was bedeutet die Einheit auf dem Datenblatt? Hier findest du die Begriffe aus der Nottulner Debatte mit Beispielen zum Nachlesen.</p>
+    <div hidden id="abc-tools" data-pagefind-ignore>
+      <label for="abc-query">Begriff oder Erklärung durchsuchen</label>
+      <input id="abc-query" type="search" placeholder="Zum Beispiel FNP, Schall oder MW" autocomplete="off" />
+      <p role="status" id="abc-count"></p>
+    </div>
+    <nav aria-label="Anfangsbuchstaben" data-pagefind-ignore>{letters.map(letter=><a href={'#buchstabe-'+letter}>{letter}</a>)}</nav>
+    {letters.map(letter=><section id={'buchstabe-'+letter}>
+      <h2>{letter}</h2>
+      {entries.filter(([,item])=>item.names[0][0].toUpperCase()===letter).map(([id,item])=>
+        <div class="definition" id={id} tabindex="-1" data-alias={item.names.join(' ')}>
+          <h3><a href={'#'+id}>{item.names[0]}{item.names[1] && /^[A-Z]{2,}$/.test(item.names[1]) ? ` (${item.names[1]})` : ''}</a></h3>
+          <p>{item.text}</p>
+          <div class="further"><a href={item.more[0]}>{item.more[1]}</a>{item.source && <a href={item.source[0]}>{item.source[1]}</a>}</div>
+        </div>)}
+    </section>)}
+  </article>
+</Default>
+<style>
+  label{display:block;font-weight:600}input{width:100%;padding:.65rem .85rem;margin:.4rem 0;border:1px solid var(--color-text-muted);color:inherit;background:var(--color-white);border-radius:.5rem}
+  #abc-count{margin:.2rem 0;color:var(--color-text-muted);font-size:1rem}
+  nav{display:flex;flex-wrap:wrap;margin-top:1rem;gap:.22rem}nav a{min-width:42px;padding:.45rem;text-align:center;background:var(--color-primary-light);font-weight:700;border-radius:.28rem;text-decoration:none}
+  .reader>section{margin-top:1.6rem;padding-top:1rem}.reader h2{color:var(--color-primary);margin:0}.reader h3{margin:0;font-size:1.4rem}.definition{padding:1rem 0 1rem 1.1rem;border-left:4px solid var(--color-border);margin-top:.7rem}.definition:target{border-color:var(--color-primary);background:var(--color-primary-light);padding-right:1rem}.definition p{margin:.45rem 0}.definition h3 a{color:var(--color-primary-dark);text-decoration:none}.definition h3 a:hover,nav a:hover{text-decoration:underline}.further{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:1.05rem}
+  @media print{nav,#abc-tools{display:none}.definition{break-inside:avoid}}
+</style>
+<script>
+  const query = document.querySelector<HTMLInputElement>('#abc-query')!;
+  const tools = document.getElementById('abc-tools')!;
+  const defs = Array.from(document.querySelectorAll<HTMLElement>('.definition'));
+  const normalize = (s:string) => s.toLowerCase().replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').replaceAll('ß','ss').replace(/[^a-z0-9]/g,'');
+  const index = defs.map(el=>normalize(el.dataset.alias+' '+el.textContent));
+  function update() {
+    const words = query.value.split(/\s+/).map(normalize).filter(Boolean);
+    defs.forEach((el,i)=>el.hidden=!words.every(word=>index[i].includes(word)));
+    for (const section of document.querySelectorAll<HTMLElement>('.reader > section')) {
+      section.hidden = !section.querySelector('.definition:not([hidden])');
+      document.querySelector<HTMLAnchorElement>(`nav a[href="#${section.id}"]`)!.hidden=section.hidden;
+    }
+    const count=defs.filter(el=>!el.hidden).length;
+    document.getElementById('abc-count')!.textContent=count ? `${count} von ${defs.length} Begriffen` : 'Kein Treffer. Versuch es mit einem kürzeren Begriff.';
+  }
+  function reveal() {
+    const target = document.querySelector<HTMLElement>(':target');
+    if (target?.closest('[hidden]')) {query.value='';update();target.scrollIntoView();}
+  }
+  query.addEventListener('input',update);
+  window.addEventListener('hashchange',reveal);
+  window.addEventListener('pageshow',()=>{update();reveal()});
+  tools.hidden=false;
+  update();
+</script>

@@ -1,191 +1,569 @@
 ---
+import Chapters from '../../components/Chapters.astro';
+import { sources } from '../../data/updates';
 import Default from '../../layouts/Default.astro';
 import '../../styles/faq.css';
+import ShadowExample from '../../components/ShadowExample.astro';
+import KiteDistances from '../../components/KiteDistances.astro';
 
+/*
+ * FAQ, redaktionell neu gefasst am 16.12.2026.
+ * Inhalte und JSON-LD kommen aus derselben Liste `groups` (keine doppelte Pflege).
+ * Regeln: Kurzantwort zuerst, dann Belege, dann Grenzen. Nur Aussagen, die die verlinkte
+ * Quelle trägt. Zahlen ohne geprüfte Primärquelle gehören nicht hierher.
+ */
+
+const STAND = '16.12.2026';
+
+type Source = [label: string, href: string];
+type Item = {
+  id: string;
+  nav: string;
+  q: string;
+  short: string;
+  body: string;
+  sources: Source[];
+};
+type Group = { id: string; title: string; items: Item[] };
+
+const groups: Group[] = [
+  {
+    id: 'gesundheit-wohnen',
+    title: 'Gesundheit, Lärm und Wohnumfeld',
+    items: [
+      {
+        id: 'infraschall',
+        nav: 'Infraschall',
+        q: 'Macht Infraschall von Windrädern krank?',
+        short:
+          'Dass Infraschall von Windrädern bei den am Wohnort üblichen Pegeln krank macht, ist bislang nicht belegt. Die hörbaren Rotorgeräusche können Menschen dagegen stören.',
+        body: `
+          <p><strong>Was wurde untersucht?</strong> Myck und Wothge vom Umweltbundesamt fassten 2021 Messungen, Laborversuche und Untersuchungen im Wohnumfeld zusammen. Sie fanden keinen Nachweis für Gesundheitsschäden durch Infraschall von Windrädern.</p>
+          <p><strong>Windradgeräusche insgesamt:</strong> Clark und andere (2026, Kurzfassung) bewerten die Belege für Belästigung als moderat, für Schlafstörungen als weniger sicher. Das gilt sowohl für Befragungen als auch für Schlafmessungen. <a href="/forschung/#schall">Wie das Team die Studien verglichen hat</a></p>
+          <p><strong>Infraschall im engeren Sinn:</strong></p>
+          <ul>
+            <li>Maijala und andere (2021, Kurzfassung) spielten im Labor Aufnahmen aus Windparks und Wohngebieten vor. Die Teilnehmenden erkannten den Infraschallanteil nicht. Das Team fand keinen Einfluss dieses Anteils auf die Belästigung oder die gemessenen Körperreaktionen.</li>
+            <li>Marshall und andere (2023) verglichen bei lärmempfindlichen, sonst gesunden Erwachsenen 72 Stunden simulierten Infraschall mit einer Scheinbeschallung. Die Wachzeit nach dem Einschlafen unterschied sich nicht statistisch signifikant.</li>
+          </ul>
+          <p><strong>Gibt es Messungen an großen Windrädern?</strong> Ja. Im schwedischen Windpark Lervik haben die Rotoren 170 Meter Durchmesser, beim Windrad im Autovergleich waren es 66 Meter. Mattsson und andere (2026) berichten für moderne große Anlagen höhere Infraschallpegel als frühere Arbeiten für kleinere. Krankheiten waren nicht Gegenstand der Untersuchung. <a href="/forschung/#grosse-anlagen">Die Messungen in Schweden und Harsdorf</a></p>
+          <p><strong>Gibt es einen Grenzwert?</strong> Die <a href="${sources.nightNoise}">TA Lärm (Nr. 7.3)</a> nennt für Infraschall keinen eigenen Grenzwert. Bei Geräuschen, deren Energie vorwiegend unter 90 Hertz liegt, kommt es auf die örtlichen Verhältnisse an. <a href="/gesetze/#laerm">Was in schutzbedürftigen Räumen geprüft wird</a></p>
+          <p><strong>Was bedeuten die 27 Jahre neben einem Windrad?</strong> Auf einer dreieinhalbstündigen Autofahrt kam bei einer Messung der Universität Bayreuth so viel Infraschallenergie zusammen wie rechnerisch in rund 27 Jahren durch ein bestimmtes Windrad in 300 Metern Abstand. Verglichen wurde die Schallenergie, nicht die Wirkung auf den Körper. <a href="/faktenchecks/autofahrt/">Die Messwerte und die Rechnung</a></p>
+          <p><strong>Und wenn jemand Beschwerden hat?</strong> In einem Doppelblindversuch berichtete die Gruppe, die vorher mit Beschwerden rechnete, über mehr und stärkere Symptome. Das geschah auch dann, wenn gar kein Infraschall lief. <a href="/betroffenheit/#nocebo">Wie der Nocebo-Versuch ablief</a></p>
+          <p><strong>Was zeigen Übersichtsarbeiten?</strong> Sharma und andere (2026, Kurzfassung) werteten 39 Arbeiten zu Infraschall und tieffrequentem Schall aus. Dazu gehörten auch Verkehrslärm und Geräusche am Arbeitsplatz. Für Aussagen über Schlafstörungen und Herz-Kreislauf-Erkrankungen bewertete das Team die Sicherheit der Ergebnisse als sehr niedrig. <a href="/forschung/#infraschall">Warum sich daraus keine eigene Aussage zum Infraschall von Windrädern ableiten lässt</a>.</p>
+          <p><strong>Mainzer Kongressposter:</strong> Im Poster werden Diagnosen aus vier Gemeinden verglichen. Es enthält keine individuellen Infraschallmessungen. <a href="/dokumentation/faktencheck-vahl-mainz-2026.html#poster">Was die Zahl 18.000 bedeutet</a>.</p>
+          <p><a href="/betroffenheit/">Was kann ich tun, wenn mich ein Windrad stört?</a></p>`,
+        sources: [
+          ['Clark et al. 2026 (Review)', 'https://doi.org/10.3390/ijerph23121496'],
+          ['Maijala et al. 2021', 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33940893&retmode=text&rettype=abstract'],
+          ['Marshall et al. 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10032045/'],
+          ['Sharma et al. 2026 (Kurzfassung)', sources.lowFrequency],
+          ['Mattsson et al. 2026', 'https://doi.org/10.1016/j.apacoust.2025.111156'],
+          ['Myck und Wothge, Infraschall von Windenergieanlagen (2021, S. 95 und 100 bis 102, PDF)', sources.windInfrasound],
+          ['Umweltbundesamt: Lärm von Windenergieanlagen', 'https://www.umweltbundesamt.de/themen/laerm/nachbarschaftslaerm-laerm-von-anlagen/laerm-von-windenergieanlagen'],
+        ],
+      },
+      {
+        id: 'abstand',
+        nav: 'Abstand',
+        q: 'Warum fordern manche einen 2-km-Abstand?',
+        short:
+          'Ein größerer Abstand ist ein nachvollziehbarer Wunsch nach Vorsorge und Ruhe. Rechtlich entscheidet in NRW aber nicht eine feste Abstandszahl, sondern was am Wohnhaus ankommt: Schall, Schatten und optische Wirkung.',
+        body: `
+          <p><strong>Schall:</strong> Die TA Lärm setzt Richtwerte je nach Gebietstyp, nachts 35 dB(A) in reinen Wohngebieten, 40 dB(A) in allgemeinen Wohngebieten und 45 dB(A) in Misch- und Dorfgebieten. Welcher Wert bei dir gilt, hängt vom Gebiet ab, in dem du wohnst. Ein Schallgutachten berechnet, welcher Pegel dort zu erwarten ist.</p>
+          <p><strong>Pauschale Abstände:</strong> Der frühere pauschale 1.000-m-Abstand in NRW gilt seit 2023 nicht mehr; Einzelheiten und Quellen stehen auf der <a href="/gesetze/#mindestabstand">Gesetze-Seite</a>. Die Gesundheitsstudien oben liefern keine Abstandszahl, aus der sich 2 km ableiten oder widerlegen ließen.</p>
+          <p><strong>Sind größere Anlagen lauter?</strong> Nicht automatisch. Beispiel aus einem Datenblatt (Nordex N163/6.X, Stand 08.07.2021, S. 3): Der Hersteller nennt Erwartungswerte für 16 Betriebsweisen. Der maximale Schallleistungspegel liegt zwischen 108,4 dB(A) im leistungsstärksten Modus (6.800 kW) und 99,5 dB(A) im leisesten (3.380 kW). Mit gezackten Hinterkanten der Rotorblätter (Serrations) sind es in jedem Modus genau 2,0 dB(A) weniger, also 106,4 bis 97,5 dB(A). Der leisere Betrieb kostet hier Leistung. Warum stehen im Datenblatt über 100 dB(A), wenn bei dir nachts zum Beispiel 40 dB(A) gelten? Der Hersteller gibt an, wie viel Schall die Anlage abgibt. Der Richtwert gilt dagegen für den Schall, der bei dir ankommt. <a href="/technik/#schall">Wie sich der Schall auf dem Weg zum Haus ausbreitet</a></p>`,
+        sources: [
+          ['TA Lärm, Nr. 6', sources.nightNoise],
+          ['Nordex N163: Schalldaten (UVP-Verbund)', 'https://www.uvp-verbund.de/documents-ige-ng/igc_ni/69946C06-3D23-4D35-953E-864F269C9072/06_2_Schallemissionen-Leistungskurven-Schubbeiwerte_N163-6x_LKVE.pdf'],
+          ['Hoen et al. 2023', 'https://doi.org/10.1016/j.apenergy.2023.120856'],
+        ],
+      },
+      {
+        id: 'schatten',
+        nav: 'Schatten',
+        q: 'Wie viel Schatten werfen Windräder?',
+        short:
+          'Für die Planung gelten als Richtwerte 30 Stunden im Jahr und 30 Minuten am Tag, gerechnet für den ungünstigsten Fall. Berücksichtigt die Abschaltautomatik das Wetter, muss sie die tatsächliche Beschattung auf acht Stunden im Jahr begrenzen.',
+        body: `
+          <p>Gemeint ist der wechselnde Schatten der drehenden Rotorblätter. Am selben Fenster zählen die Beiträge aller Anlagen zusammen. Die acht Stunden kommen nicht zu den 30 Stunden hinzu.</p>
+          <p><strong>Stoppt der Rotor schon beim ersten Schatten?</strong> Nicht unbedingt. Ist die zulässige Zeit für dein Fenster ausgeschöpft, kann die Automatik das Windrad für die Zeit anhalten, in der die Blätter Schatten auf dein Fenster werfen würden. Die genauen Vorgaben stehen in der Genehmigung. <a href="${sources.shadow}">LAI-Hinweise, Abschnitt 4.1 (PDF)</a></p>
+          <ul><li><strong>30 Stunden:</strong> Die Rechnung unterstellt durchgehend Sonnenschein, laufenden Rotor und die für den Schatten ungünstigste Ausrichtung. Auch eine Abschaltung nach Kalender ohne Wetterdaten muss diese Grenze einhalten.</li>
+          <li><strong>Acht Stunden:</strong> Erfasst die Anlage etwa die Stärke des Sonnenlichts, zählt die tatsächliche Beschattung. Die <a href="/gesetze/#schatten">Tagesgrenze</a> bleibt bestehen.</li></ul>
+          <p><strong>Passt die Schattenkarte eines älteren Windrads?</strong> Die <a href="${sources.shadow.split('#')[0]}#page=9">Beispielkarte der LAI (PDF, S. 9)</a> zeigt ein 140 Meter hohes Windrad mit zwei Metern Blatttiefe. Das ist die Breite des Blatts, nicht seine Länge. Als Grenze für die Prüfung dient die Entfernung, bei der ein Blatt noch <a href="${sources.shadow.split('#')[0]}#page=3">20 Prozent der Sonnenfläche verdeckt (S. 3)</a>. Für die <a href="/technik/#generationen">in Darup geplante, 249,5 Meter hohe Anlage</a> lässt sich der Schattenbereich deshalb nicht einfach aus der Karte ablesen.</p>
+          <p><strong>Wo liegt das Haus?</strong> Steht die Sonne im Osten, fällt der Schatten nach Westen. Steht sie im Südwesten, fällt er nach Nordosten. Bei tief stehender Sonne reicht er weiter. Für ein Fenster zählt, wann Sonne, Rotor und Fenster auf einer Linie liegen und ob etwas die Sicht verdeckt.</p>
+          <p>Mein früherer Satz, jedes Haus südlich einer Anlage sei unabhängig vom Abstand frei von Schatten, war zu pauschal. Für die Beurteilung braucht man den genauen Standort und den Sonnenverlauf. Ein Jahresdurchschnitt in Minuten pro Tag verdeckt, wie sich die Belastung auf einzelne Tage konzentrieren kann.</p>`,
+        sources: [['LAI-Hinweise, S. 3 bis 5 (PDF)', sources.shadow], ['Umweltbericht Buxtrup, S. 50 (PDF)', 'https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70058&type=do#page=50']],
+      },
+      {
+        id: 'nachtlicht', nav: 'Blinklichter',
+        q: 'Warum blinken Windräder nachts noch rot?',
+        short: 'Die Warnlichter dienen der Flugsicherheit. Bei der bedarfsgesteuerten Nachtkennzeichnung (BNK) dürfen sie unter bestimmten Bedingungen ausgehen. Auch ohne sichtbares Flugzeug kann das Licht eingeschaltet sein.',
+        body: `
+          <p><strong>Wann muss das Licht an sein?</strong> Spätestens wenn ein relevantes Luftfahrzeug in den überwachten Raum einfliegt. Der Raum hat einen Radius von mindestens vier Kilometern und reicht vom Boden bis mindestens 600 Meter über das Hindernis, nicht 600 Meter über den Boden. Ausschalten ist erst zulässig, wenn kein relevantes Luftfahrzeug mehr im Bereich ist, das System zuverlässig arbeitet und niemand die Beleuchtung von außen aktiviert hat.</p>
+          <p>Verschwindet das Signal aus unbekanntem Grund, bevor das Luftfahrzeug den Bereich verlassen hat, muss das Licht mindestens zehn Minuten eingeschaltet bleiben. Die früher auf meiner Startseite genannten vier Kilometer sind also keine feste Schaltgrenze.</p>
+          <p><strong>Für welche Anlagen?</strong> Die Pflicht gilt seit 1. Januar 2025 an Land für luftverkehrsrechtlich zur Nachtkennzeichnung verpflichtete Windräder. Für Altanlagen gilt die Übergangsregel: Inbetriebnahme nach dem 31. Dezember 2005. Bei wirtschaftlicher Unzumutbarkeit kann die Bundesnetzagentur auf Antrag im Einzelfall eine Ausnahme zulassen. Für vor Ablauf 2024 in Betrieb genommene Anlagen ohne Erfüllung oder Ausnahme verlangt das Gesetz unverzüglich einen vollständigen, prüffähigen Zulassungsantrag.</p>
+          <p>Der <a href="${sources.buxtrupReport}">Umweltbericht für Buxtrup (S. 52)</a> erwartet weniger Lichtimmissionen. Er misst keine Einschaltzeiten. Meine frühere Aussage, das Problem sei gelöst, ging darüber hinaus.</p>`,
+        sources: [['§ 9 Abs. 8 EEG', 'https://www.gesetze-im-internet.de/eeg_2014/__9.html'], ['§ 100 Abs. 6 EEG', 'https://www.gesetze-im-internet.de/eeg_2014/__100.html'], ['Kennzeichnung von Luftfahrthindernissen, Anhang 6', sources.bnk]],
+      },
+      {
+        id: 'optik',
+        nav: 'Optische Wirkung',
+        q: 'Wirken Windräder optisch bedrängend?',
+        short:
+          'Ab dem Zweifachen der Anlagenhöhe steht der Belang der optisch bedrängenden Wirkung einem Windrad nach § 249 Abs. 10 BauGB in der Regel nicht entgegen. In besonderen Einzelfällen kann er trotzdem eine Rolle spielen.',
+        body: `
+          <p>Maßgeblich ist der Abstand von der Mitte des Mastfußes bis zu einer zulässigen baulichen Nutzung zu Wohnzwecken; „Höhe“ ist dabei Nabenhöhe plus Rotorradius. Bei einer Anlage von 250 m Gesamthöhe wären das 500 m.</p>
+          <p>Der Wortlaut sagt „in der Regel“. Das heißt: Die Behörde prüft im Genehmigungsverfahren jeden Standort einzeln; Ausnahmen bleiben für atypische Lagen möglich. Dass ein Windrad sichtbar ist, begründet für sich genommen keinen Anspruch auf Ablehnung. Die Regelung gilt für Vorhaben nach § 35 Abs. 1 Nr. 5 BauGB im Außenbereich.</p>
+          <p>Wie die Rechtsprechung das auslegt, ist auf der <a href="/gesetze/#bedraengung">Gesetze-Seite</a> erklärt.</p>`,
+        sources: [
+          ['§ 249 BauGB (Abs. 10)', 'https://www.gesetze-im-internet.de/bbaug/__249.html'],
+          ['OVG Münster zu § 249 Abs. 10 (Maslaton)', 'https://www.maslaton.de/news/Windenergie--OVG-Muenster-Zusammenspiel-von--249-Abs-10-BauGB-und--2-EEG-2023--n906'],
+        ],
+      },
+      {
+        id: 'eiswurf',
+        nav: 'Eiswurf',
+        q: 'Ist Eiswurf von Windrädern gefährlich?',
+        short:
+          'Eis kann sich an Rotorblättern bilden und herabfallen oder abgeworfen werden. Dagegen gibt es Eiserkennung mit Abschaltung; Abstände zu Wegen und Gebäuden werden im Genehmigungsverfahren geprüft.',
+        body: `
+          <p>Fachleute unterscheiden <strong>Eisfall</strong> (Eis löst sich bei Stillstand oder beim Auftauen) und <strong>Eiswurf</strong> (Eis wird vom drehenden Rotor weggeschleudert). Die Anlage soll bei Eisansatz stehen bleiben; ob das Risiko an einem Standort hinnehmbar ist, wird im Verfahren fachlich beurteilt.</p>
+          <p><strong>Was steht im Erlass?</strong> Der Windenergie-Erlass NRW von 2018 (Nr. 5.2.3.5) nennt wegen des Eisabwurfs entweder Abstände zu Verkehrswegen, Erholungseinrichtungen und Gebäuden oder funktionssichere technische Einrichtungen, zum Beispiel eine automatische Außerbetriebnahme bei Eisansatz oder eine Rotorblattheizung. Unter Anlagen mit Eisabschaltung sollen Hinweisschilder auf die verbleibende Gefahr durch Eisabfall bei Stillstand oder Trudelbetrieb stehen. Eine feste Abstandsformel nennt der Erlass an dieser Stelle nicht; er verweist auf die technischen Baubestimmungen.</p>
+          <p>Ein gesperrter Feldweg und eine viel befahrene Straße im selben Abstand bedeuten nicht das gleiche Risiko. Die Empfehlungen berücksichtigen, wie oft und wie lange sich Menschen bei entsprechender Witterung dort aufhalten (S. 7). Eine Abstandsformel allein beantwortet das nicht. Auch bei stehendem Rotor kann Eis herabfallen.</p>
+          <p>Der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70058&type=do#page=57">Umweltbericht für Buxtrup (S. 57)</a> nennt die automatische Abschaltung bei Vereisung als Schutzmaßnahme. Das ist eine Planungsunterlage, kein Nachweis über den Betrieb einer bestimmten Anlage.</p>`,
+        sources: [['FA Wind: Zusammenfassung Eiswurf (2019)', 'https://www.fachagentur-wind-solar.de/fileadmin/Veroeffentlichungen/Wind/Allgemein/FA_Wind_Zusammenfassung_Eiswurf_11-2019.pdf'], ['Windenergie-Erlass NRW 2018, Nr. 5.2.3.5 (MBl. NRW 2018 S. 258)', 'https://recht.nrw.de/mblnrw/2018-s258/']],
+      },
+      {
+        id: 'hauswert',
+        nav: 'Hauswert',
+        q: 'Sinkt mein Hauswert durch Windräder in der Nähe?',
+        short:
+          'Mehrere Studien finden in der Nähe von Windrädern im Durchschnitt niedrigere Preise. Einen festen Abschlag für ein bestimmtes Haus in Stockum kann man daraus nicht ableiten.',
+        body: `
+          <p>Heuer und Sommer (2026) schätzen laut Kurzfassung für deutsche Angebote in ein bis zwei Kilometern Entfernung rund 2 Prozent niedrigere Preise. Ein älteres RWI-Arbeitspapier kommt für Häuser innerhalb eines Kilometers im Mittel auf rund 7,1 Prozent niedrigere Preise. Beide Studien untersuchen Inserate, nicht die beim Verkauf gezahlten Beträge.</p>
+          <p><strong>Wie weit reicht der Unterschied?</strong> Im älteren RWI-Modell lagen die Angebote in sieben bis acht Kilometern Entfernung noch rund 1,4 Prozent niedriger als jenseits von neun Kilometern. Bei acht bis neun Kilometern war der Unterschied statistisch nicht mehr eindeutig. <a href="/hauswert/#entfernung">Die Entfernungen im Vergleich</a></p>
+          <p>Die oft genannten 23 Prozent stehen im älteren Arbeitspapier bei den Häusern mit Baujahr vor 1950 innerhalb eines Kilometers. Die Lage auf dem Land untersuchte das Team getrennt davon. <a href="/hauswert/#rwi-2019">Was steht in der Originaltabelle?</a></p>
+          <p>In einer US-Studie zu tatsächlichen Verkäufen ging es um die Sichtbarkeit. Der Preisunterschied nahm im Lauf der Zeit und mit der Entfernung ab. <a href="/hauswert/">Die Studien und ihre Grenzen vergleichen</a>.</p>`,
+        sources: [
+          ['Heuer und Sommer 2026 (Kurzfassung)', sources.heuer],
+          ['Frondel et al., Arbeitspapier Nr. 791 (PDF)', sources.rwiPaper],
+          ['Guo et al. 2024 (PNAS)', sources.prices],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'natur-artenschutz',
+    title: 'Natur und Artenschutz',
+    items: [
+      {
+        id: 'voegel',
+        nav: 'Vögel',
+        q: 'Töten Windräder viele Vögel?',
+        short:
+          'Der NABU schätzt für Deutschland rund 100.000 tote Vögel pro Jahr an Windrädern. Für Glasscheiben, Katzen und Verkehr nennt er jeweils Millionen. Für einzelne Arten wie den Rotmilan können Windräder trotzdem eine erhebliche Gefahr sein.',
+        body: `
+          <p><strong>Woher kommen die Zahlen?</strong> Die <a href="${sources.birdGlass}">Vogelschutzwarten (S. 29, PDF)</a> übertrugen US-Daten auf deutsche Gebäude. Sie schätzen 100 bis 115 Millionen Vögel pro Jahr, die an Glas verunglücken. Bei Katzen hält der <a href="${sources.birdEstimates}">NABU</a> 20 bis 100 Millionen getötete Vögel für realistisch. Für Straße und Bahn zusammen nennt er rund 70 Millionen. Das sind Schätzungen aus unterschiedlichen Quellen, keine gemeinsame Zählung. <a href="/#vogelvergleich">Die vier Größenordnungen nebeneinander</a></p>
+          <p>Auf der Startseite hatte ich die 70 Millionen dem Straßenverkehr allein zugerechnet. Das war falsch. Auch die Angabe, Windräder verursachten weniger als 0,1 Prozent aller Vogeltode, ziehe ich zurück. Aus den vier Schätzungen geht nicht hervor, wie viele Vögel in Deutschland insgesamt sterben.</p>
+          <p><strong>Ein Vergleich innerhalb derselben Untersuchung:</strong> Bei 624 toten, bereits voll flugfähigen Rotmilanen ordnete das Team 24 Todesfälle Windrädern zu, 68 dem Straßenverkehr und 34 dem Bahnverkehr. Der <a href="${sources.kiteMortality}">Preprint von Panter et al. (2026, S. 11)</a> enthält auch unsichere Zuordnungen. Die 3,8 Prozent für Windräder sind ein Anteil an diesen Todesfällen, kein jährliches Sterberisiko. <a href="/forschung/#rotmilan-todesursachen">Welche Tiere wurden berücksichtigt?</a></p>
+          <p>Für die Standortwahl hilft ein anderer Vergleich: Liegt ein Brutplatz nahe am geplanten Windrad? Kann man die Anlage anders platzieren oder den Betrieb etwa während der Mahd unterbrechen? <a href="#rotmilan">Schutzmaßnahmen für den Rotmilan</a>.</p>
+          <p>Die Vogelschutzwarte Brandenburg führt eine Kartei gemeldeter Kollisionsfunde. Sie zählt gefundene Tiere, sie ist keine Hochrechnung. Die Tabelle mit Stand 5. Februar 2026 nennt für Deutschland zum Beispiel 831 Rotmilane (davon 98 in Nordrhein-Westfalen), 845 Mäusebussarde und 34 Kraniche. Das Landesamt weist selbst darauf hin, dass die Fundmeldungen nur Erfassungsintensität und Meldebereitschaft spiegeln. Die 831 Rotmilane sind also weder eine Jahreszahl noch eine Schätzung für alle getöteten Rotmilane. Aus den Fundzahlen allein lässt sich auch nicht ablesen, welche Art am stärksten gefährdet ist. Für einige Brutvogelarten legt das Bundesnaturschutzgesetz Prüfbereiche um den Brutplatz fest (siehe <a href="#rotmilan">Rotmilan</a>).</p>
+          <p>Für Anträge bis zum 30. Juni 2025 kann in Windenergiegebieten unter den Voraussetzungen des § 6 WindBG die gesonderte Artenschutzprüfung entfallen. Die Behörde ordnet dann Schutzmaßnahmen nach vorhandenen Daten an. Fehlen Daten oder geeignete und verhältnismäßige Maßnahmen, sieht das Gesetz eine Zahlung für den Artenschutz vor.</p>
+          <p>In Beschleunigungsgebieten sieht § 6b WindBG eine besondere Überprüfung der Umweltauswirkungen vor. <a href="/gesetze/#windbg">Wann gilt welches Verfahren?</a></p>`,
+        sources: [
+          ['LfU Brandenburg: Dokumentation Vögel und Windkraft (PDF)', 'https://lfu.brandenburg.de/sixcms/media.php/9/Dokumentation-Voegel-Windkraft.pdf'],
+          ['LfU Brandenburg: Vogelarten-Tabelle, Stand 05.02.2026 (XLSX)', sources.birdFinds],
+          ['BNatSchG, Anlage 1 zu § 45b', 'https://www.gesetze-im-internet.de/bnatschg_2009/anlage_1.html'],
+          ['§ 6 WindBG', 'https://www.gesetze-im-internet.de/windbg/__6.html'],
+          ['§ 6b WindBG', 'https://www.gesetze-im-internet.de/windbg/__6b.html'],
+        ],
+      },
+      {
+        id: 'rotmilan',
+        nav: 'Rotmilan',
+        q: 'Was ist mit dem Rotmilan?',
+        short:
+          'Der Rotmilan gilt als kollisionsgefährdet und ist deshalb im Bundesnaturschutzgesetz ausdrücklich geregelt. Maßgeblich sind Abstandsbereiche um Horste und Schutzmaßnahmen wie Abschaltungen.',
+        body: `
+          <p><strong>Abstände:</strong> Anlage 1 zu § 45b BNatSchG nennt für den Rotmilan einen Nahbereich von 500 m, einen zentralen Prüfbereich von 1.200 m und einen erweiterten Prüfbereich von 3.500 m, gemessen vom Mastfußmittelpunkt zum Brutplatz. Bei einem Abstand unter 500 m ist das Tötungs- und Verletzungsrisiko nach § 45b Abs. 2 für die Tiere, die den Brutplatz nutzen, signifikant erhöht. <a href="/gesetze/#artenschutz">Was in den weiteren Prüfbereichen gilt</a> und <a href="/gesetze/#windbg">wann besondere Verfahren greifen</a>.</p>
+          <p><strong>Schutzmaßnahmen:</strong> Ein Antikollisionssystem soll die Zielart erkennen und die Drehzahl bei Annäherung rechtzeitig bis zum Trudelbetrieb senken. Die gesetzliche Anlage benennt für den Rotmilan ein wirksames kamerabasiertes System. Das ist keine Garantie für jede Vogelart. <a href="/forschung/#technik">So unterscheidet sich die Technik von einer Abschaltung nach Wetterdaten.</a></p>
+          <p><strong>Weitere Schutzmaßnahmen:</strong> Abschnitt 2 der Anlage nennt unter anderem die Abschaltung bei landwirtschaftlichen Bewirtschaftungsereignissen wie Mahd (wirksam insbesondere für Rotmilan, Schwarzmilan, Rohrweihe, Schreiadler und Weißstorch), attraktive Ausweichnahrungsflächen, weniger attraktive Flächen am Mastfuß und die Wahl des Standorts. Das Antikollisionssystem kommt dort „derzeit nur für den Rotmilan“ in Frage.</p>
+          <p><strong>Was ist in Buxtrup vorgesehen?</strong> Der <a href="${sources.buxtrupWildlife}">Umweltbericht zum Planentwurf (S. 57 und 58, PDF)</a> nennt für den Rotmilan unter anderem Abschaltungen bei Feldarbeiten, als Alternativen eine Abschaltung vom 15. Juni bis 31. Juli oder ein Antikollisionssystem. Das sind Vorschläge, keine bereits verfügten Auflagen.</p>
+          <p><strong>Todesursachen:</strong> Von 624 untersuchten Todesfällen bei voll flugfähigen Rotmilanen ordnete ein Forschungsteam 24 Windrädern zu. <a href="/forschung/#rotmilan-todesursachen">Der Vergleich schließt auch unsichere Zuordnungen ein.</a> Das Projekt LIFE EUROKITE wertet Sender von Rotmilanen aus. Das Projekt nennt unter anderem 195 Vergiftungen und 54 illegale Abschüsse (September 2024). Es nennt auch 506 Senderausfälle. Ein ausgefallener Sender ist keine Todesursache. Für Kollisionen mit Windrädern finde ich in dieser Übersicht keinen eigenen Anteil. Die Fälle lassen sich nicht auf alle Rotmilane in Deutschland hochrechnen.</p>
+          <p><strong>Bauhöhe:</strong> Die Vogelwarte berichtet zu Skrabal et al. (2025) über ein niedrigeres Kollisionsrisiko bei größerem Abstand der Rotorunterkante zum Boden, aber ein höheres bei größerem Rotordurchmesser. Die Gesamthöhe allein reicht also nicht zur Beurteilung. <a href="/forschung/#technik">Was die Senderdaten zeigen</a>.</p>
+          <p><strong>Grenze:</strong> Die Entfernungen beziehen sich auf Brutplätze, nicht auf den Abstand zu einer Siedlung.</p>`,
+        sources: [
+          ['BNatSchG, Anlage 1 zu § 45b', 'https://www.gesetze-im-internet.de/bnatschg_2009/anlage_1.html'],
+          ['Skrabal et al. 2025 (Vogelwarte-Meldung)', 'https://www.presseportal.ch/de/pm/100002863/100936241'],
+          ['LIFE EUROKITE', 'https://www.life-eurokite.eu/en/our-birds/numbers-facts.html'],
+        ],
+      },
+      {
+        id: 'zugvoegel',
+        nav: 'Zugvögel',
+        q: 'Stören Windräder Zugvögel wie Kraniche und Gänse?',
+        short:
+          'Kollisionen ziehender Kraniche gelten bei Fachbehörden als selten; bei Nebel und in der Dämmerung bestehen aber Risiken. Für Rastvögel wie Gänse ist die Meidung von Flächen der wichtigere Effekt.',
+        body: `
+          <p><strong>Kraniche:</strong> Die Dokumentation des Landesamts für Umwelt Brandenburg stuft die Kollisionsgefährdung von Kranichen bei den bisherigen Ausschlusskriterien als „sehr gering“ ein und nennt ziehende Kraniche „aufgrund ihrer Flughöhe kaum gefährdet“. Dieselbe Quelle beschreibt aber bei Durchflügen durch Windparks erkennbare Risiken, vor allem bei Nebel und in der Dämmerung. Die dort genannte Zahl dokumentierter Schlagopfer ist ein älterer Stand; die Tabelle mit Stand 5. Februar 2026 nennt 34 Kraniche (1 in Nordrhein-Westfalen), 5 Blässgänse, 7 Saatgänse und 20 Graugänse. Das sind Fundmeldungen, keine Gesamtzahlen.</p>
+          <p><strong>Wann wird es kritisch?</strong> Nach dem KNE (Frage 189) waren von 21 erfassten Kranich-Kollisionsopfern (2002 bis Januar 2019) 18 dem Zug zuzuordnen. Ein erhebliches Risiko sieht das KNE nur bei Schmalfrontzug mit Anlagen im Hauptkorridor, bei Massenzug und bei schlechtem Wetter, das niedrige Flüge erzwingt. Das KNE beschreibt dafür eine Meldekette: Beobachter melden einen Massenzug. Ist am Windpark eine Schlechtwetterfront angekündigt, werden die Anlagen für die Dauer des Durchzugs abgeschaltet. Der Betreiber muss der Behörde die Abschaltung unter anderem mit Auszügen aus dem Logbuch nachweisen.</p>
+          <p><strong>Wie hoch fliegen sie?</strong> <a href="https://kraniche.de/de/news-leser/wie-hoch-fliegen-kraniche-eigentlich.html">Kranichschutz Deutschland</a> nennt im Mittel 300 Meter für sieben mit GPS-Sendern ausgestattete Kraniche auf dem Zug. Das ist weder eine Mindesthöhe noch eine Messung über Nottuln. Der Verein beschreibt niedrigere Flüge zwischen Schlaf- und Nahrungsplätzen und weist auf Wetter und Sicht hin.</p>
+          <p><strong>Rastvögel:</strong> Hier liegt das Problem weniger bei Kollisionen als beim Verlust nutzbarer Rast- und Nahrungsflächen, weil Gänse Abstand zu Windrädern halten. Deshalb gehört die Lage zu bedeutenden Rastgebieten in die Standortprüfung. Der NRW-Leitfaden Artenschutz (Fassung 12.04.2024, Modul A) nennt die Kollisionsgefährdung von Rastvögeln „nicht bekannt“ und hat den zentralen Prüfbereich für nordische Gänse von 1.000 m auf 200 m gesenkt, gestützt auf eine siebenjährige Untersuchung am Unteren Niederrhein (Fritz et al. 2021), die keine Meidung über 200 m hinaus fand. Die Literatur nennt Meidedistanzen von 100 bis 600 m.</p>
+          <p>Ob es an einem bestimmten Standort in Nottuln eine solche Rastfläche gibt, lässt sich aus den Brandenburger Daten nicht ableiten. <a href="/gesetze/#windbg">Wie der Artenschutz im Verfahren berücksichtigt wird</a>, hängt unter anderem vom Gebiet ab.</p>`,
+        sources: [
+          ['LfU Brandenburg: Dokumentation Vögel und Windkraft (PDF)', 'https://lfu.brandenburg.de/sixcms/media.php/9/Dokumentation-Voegel-Windkraft.pdf'],
+          ['KNE: Kranich und Windenergieanlagen', 'https://www.naturschutz-energiewende.de/fragenundantworten/189-stoerungsempfindlichkeit-kollisionsgefaehrdung-kranich-windenergieanlagen/'],
+          ['LfU Brandenburg: Vogelarten-Tabelle, Stand 05.02.2026 (XLSX)', sources.birdFinds],
+          ['NRW-Leitfaden Artenschutz, Modul A (2024, PDF, S. 61 bis 62)', 'https://artenschutz.naturschutzinformationen.nrw.de/artenschutz/web/babel/media/24_04_12_nrw-leitfaden%20windenergie%20arten-%20und%20habitatschutz_modul%20a_inkl.%20runderlass%20(versendet).pdf'],
+        ],
+      },
+      {
+        id: 'fledermaeuse',
+        nav: 'Fledermäuse',
+        q: 'Sind Fledermäuse durch Windräder gefährdet?',
+        short:
+          'Ja. An zwei älteren Windrädern ohne Schutzabschaltung in Groß-Rietz wurden in zwei Monaten 37 tote Fledermäuse gefunden. In warmen Nächten mit wenig Wind hilft es, die Rotoren zu drosseln oder anzuhalten.',
+        body: `
+          <p><strong>Welche Tiere wurden gefunden?</strong> Unter den 37 Funden waren 16 Große Abendsegler und zehn Mückenfledermäuse. An zwei neueren Anlagen mit Schutzsteuerung in Ullersdorf fand das Team im selben Zeitraum keine tote Fledermaus. Die Anlagen unterschieden sich auch in Bauart und Standort. <a href="${sources.batSearch}">Scholz und andere (2023), Abschnitte 2.1 bis 2.2 und 3.1</a></p>
+          <p>Bundesweit verzeichnet die Vogelschutzwarte 4.196 Fundmeldungen (Stand 5. Februar 2026), am häufigsten Großer Abendsegler (1.307), Rauhautfledermaus (1.169) und Zwergfledermaus (836). Die Meldungen stammen aus vielen Jahren. <a href="/forschung/#fundmeldungen">Welche Funde stammen aus NRW?</a></p>
+          <p><strong>Welche Arten gibt es in Nottuln?</strong> Bei <a href="${sources.batSurvey}">Beisenbusch (2022, PDF, S. 25)</a> wurden mindestens neun Arten festgestellt, darunter Abendsegler, Zwerg-, Breitflügel- und Mückenfledermaus. Alle vier gelten in NRW als kollisionsgefährdet. Das ist kein Nachweis für Flüge in Rotorhöhe in Stockum. <a href="/forschung/#fledermaeuse-nottuln">Welche weiteren Arten wurden erfasst?</a></p>
+          <p><strong>Reichen neue Rotoren weiter nach unten?</strong> In Groß-Rietz kamen die Blätter der 2001 errichteten Windräder bis auf 53 Meter an den Boden heran. Bei zwei geplanten Anlagen in Nottuln mit jeweils 175 Metern Rotordurchmesser bleiben einmal 24,5 Meter und einmal 74,5 Meter. <a href="/technik/#generationen">Warum die Turmhöhe so viel ausmacht</a> · <a href="/technik/#hoehe">Die Höhen vergleichen</a> · <a href="/forschung/#flughoehe">Warum meine frühere Angabe zu 95 Prozent aller Fledermausflüge zu allgemein war</a>.</p>
+          <ul>
+            <li><strong>Gefährdung:</strong> Eine Übersichtsarbeit (Voigt et al. 2024, <em>BioScience</em>) nennt Betriebsbeschränkungen bei hoher Fledermausaktivität die derzeit wirksamste Schutzmaßnahme; für Lebensraumverlust und Schlagopfer fehlten meist sinnvolle Ausgleichsmaßnahmen.</li>
+            <li><strong>Was bringt die Drosselung?</strong> In französischen Windparks sank die geschätzte Zahl getöteter Fledermäuse in einer Gruppe von 5,18 auf 0,93 je Anlage, in einer zweiten von 0,83 auf 0,13. Das sind 82 und 84 Prozent weniger als vor der Drosselung. In beiden Gruppen war die Entwicklung günstiger als in den Vergleichsparks. Für nachts ziehende Vögel ließ sich ein zusätzlicher Schutz nicht nachweisen. <a href="/forschung/#fledermaeuse">Die Zahlen gelten für den Beobachtungszeitraum, nicht für ein ganzes Jahr oder für NRW.</a></li>
+            <li><strong>Lebensraum:</strong> In hessischen Wäldern erfassten Mikrofone bei bestimmten Arten nahe den Anlagen weniger Aktivität als weiter entfernt. <a href="/forschung/#rufaktivitaet">Was sagen die Rufe über die Zahl der Tiere aus?</a></li>
+          </ul>
+          <p><strong>Welche Arten gelten in NRW als kollisionsgefährdet?</strong> Der NRW-Leitfaden (Fassung 12.04.2024, PDF-Seiten 21 und 22) nennt Großen und Kleinen Abendsegler, Breitflügel-, Mücken-, Rauhaut-, Zwerg-, Nord- und Zweifarbfledermaus. Nord- und Zweifarbfledermaus kommen laut Leitfaden in NRW sehr selten vor. Die Liste gilt für das Land, nicht als Artennachweis für Nottuln.</p>
+          <p>Die <a href="${sources.bechstein}">Bechsteinfledermaus</a> jagt unter anderem in Bodennähe und in Baumkronen. Die Einschätzung, dass Kollisionen für sie unwahrscheinlich sind, bezieht sich in der <a href="${sources.batHeight}">KNE-Tabelle zu Anlagen im Wald</a> auf mindestens 50 Meter Abstand zwischen Rotorunterkante und Waldoberkante. Gemeint ist nicht der Abstand zum Boden.</p>
+          <p><strong>Abschaltzeiten in NRW:</strong> Das umfassende Abschaltszenario im NRW-Leitfaden sieht vom 1. April bis 31. Oktober zwischen Sonnenuntergang und Sonnenaufgang bei mehr als 10 °C und weniger als 6 m/s Wind in Gondelhöhe (10-Minuten-Mittel) Stillstand vor, wenn alle Bedingungen zugleich zutreffen. Bei detaillierten Voruntersuchungen beschreibt der Leitfaden auch ein artspezifisches Szenario (PDF-Seite 47). Die Zahl getöteter Fledermäuse kann nach Voigt et al. 2024 durch pauschale Abschaltung um mehr als 80 Prozent sinken, bei etwa 1 bis 4 Prozent Ertragsverlust in der gemäßigten Zone.</p>
+          <p><strong>Barotrauma:</strong> Baerwald et al. (2008) beschrieben Druckschäden der Lunge als bedeutende Todesursache. Rollins et al. (2012, <em>Veterinary Pathology</em>) fanden bei 73 Prozent von 262 untersuchten Tieren aus Windparks Verletzungen, die zu einem Aufprall passen, und halten Lungengewebe toter Tiere für die Diagnose ungeeignet; geplatzte Trommelfelle zeigten 6 Prozent der Tiere, wenn man gleichzeitige Verletzungen ausschließt. Barotrauma war danach höchstens ein kleiner Teil. Welcher Anteil stimmt, ist daher nicht abschließend geklärt; die Schutzmaßnahme (Stillstand bei hoher Aktivität) ist in beiden Fällen dieselbe.</p>
+          <p><strong>Und vor Ort?</strong> Das FFH-Gebiet „Baumberge“ (DE-4010-302, Kreis Coesfeld, 396 ha) liegt laut Natura-2000-Meldedokument zwischen Nottuln und Havixbeck und ist „ein bedeutender Fledermauslebensraum“ unter anderem für Bechsteinfledermaus und Großes Mausohr. Das FFH-Gebiet „Roruper Holz mit Kestenbusch“ (DE-4009-301, 255 ha) nennt die Bechsteinfledermaus als Erhaltungsziel-Art. Wie sich ein konkretes Vorhaben dazu verhält, zeigt erst die artenschutzrechtliche Prüfung mit Standortdaten; die Gebietsangaben allein sagen nichts über Entfernungen oder Betroffenheit.</p>
+          <p><strong>Wie findet man die richtigen Zeiten?</strong> Beim Gondelmonitoring zeichnen Geräte an der Anlage Fledermausrufe auf. Die <a href="https://www.naturstiftung-david.de/probat">Projektseite von ProBat</a> erklärt, wie eine Software aus gemessener Flugaktivität Abschaltzeiten für einen Standort berechnet. Das ist ein Beispiel für die Methode, keine Angabe zur Ausstattung in Stockum. Mehr in <a href="/forschung/#fledermaeuse">Forschung zu Fledermäusen</a>.</p>`,
+        sources: [
+          ['Voigt et al. 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11075649/'],
+          ['Ravache et al. 2026: Ergebnisse und Quellen', '/forschung/#fledermaeuse'],
+          ['NRW-Leitfaden Artenschutz, Modul A (2024, PDF-Seiten 21 und 47)', 'https://artenschutz.naturschutzinformationen.nrw.de/artenschutz/web/babel/media/24_04_12_nrw-leitfaden%20windenergie%20arten-%20und%20habitatschutz_modul%20a_inkl.%20runderlass%20(versendet).pdf'],
+          ['KNE: Kollisionsrisiko bodennah fliegender Fledermausarten', sources.batHeight],
+          ['Roeleke et al. (2016): GPS-Ortungen Großer Abendsegler', sources.batFlights],
+          ['LfU Brandenburg: Fledermaus-Tabelle, Stand 05.02.2026 (XLSX)', sources.batFinds],
+          ['Rollins et al. 2012 (Kurzfassung)', 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22291071&retmode=text&rettype=abstract'],
+          ['Baerwald et al. 2008 (Titel und bibliografische Angaben)', 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18727900&retmode=text&rettype=abstract'],
+          ['Natura 2000: Baumberge (DE-4010-302)', 'https://natura2000-meldedok.naturschutzinformationen.nrw.de/natura2000-meldedok/de/fachinfo/listen/meldedok/DE-4010-302'],
+          ['Natura 2000: Roruper Holz mit Kestenbusch (DE-4009-301)', 'https://natura2000-meldedok.naturschutzinformationen.nrw.de/natura2000-meldedok/de/fachinfo/listen/meldedok/DE-4009-301'],
+        ],
+      },
+      {
+        id: 'umweltvertraeglichkeit',
+        nav: 'Öl und Abrieb',
+        q: 'Gelangen Öl und Rotorblattabrieb in die Umwelt?',
+        short:
+          'Auch Windräder mit Direktantrieb können Öl enthalten. Wie viel bei einer Leckage in die Umwelt gelangt, lässt sich an der Füllmenge nicht ablesen. Angaben zum Abrieb beruhen hier auf Modellrechnungen.',
+        body: `
+          <p><strong>Öl:</strong> Bei der E-175 EP5 E2 enthalten die drei Getriebe zur Blattverstellung zusammen 36 Liter Öl. Das ist ein Teil der Betriebsstoffe, keine jährliche Verlustmenge. <a href="/technik/#oel">Was steckt außerdem im Windrad und was fängt die Wanne auf?</a></p>
+          <p><strong>Wassergefährdung:</strong> Getriebe-, Hydraulik- und Kühlmittel in Windrädern sind wassergefährdende Stoffe im Sinn der Anlagenverordnung (AwSV). Das Länder-Merkblatt (BLAK UmwS, Stand 16.05.2023, S. 2 und 16 bis 18) ordnet die Anlagen meist der Gefährdungsstufe A zu; für Getriebeöle nennt es Wassergefährdungsklasse 1 oder 2, für Kühlflüssigkeit meist Glykol-Wasser (Klasse 1, bis 900 l), für Hydrauliköle meist Klasse 1 (bis 700 l). Austretende Stoffe müssen grundsätzlich im gesamten Volumen zurückgehalten werden; Ausnahmen beantragt man bei der Wasserbehörde. Wie viel in einer konkreten Anlage steckt, steht in deren Datenblatt.</p>
+          <p><strong>Wie viel Abrieb ist das?</strong> Im <a href="${sources.buxtrupReport}">Umweltbericht für Buxtrup (S. 52 und 53)</a> stehen für ganz Deutschland pro Jahr 1.395 Tonnen Rotorabrieb neben 9.047 Tonnen Schuhsohlenabrieb und 102.090 Tonnen Reifenabrieb. Für die Rotoren ist das eine grobe obere Abschätzung für den Bestand von 2019, keine Messung. <a href="/forschung/#abrieb-vergleich">Was wurde dafür angenommen?</a> Aus den Massen lässt sich kein Verhältnis der Gesundheitsrisiken ableiten.</p>
+          <p><strong>Wie groß ist die Unsicherheit je Anlage?</strong> Die folgenden Modelle rechnen mit anderen Annahmen als der deutsche Vergleich:</p>
+          <ul>
+            <li>Mishnaevsky et al. 2024 (DTU, Modell plus beobachtete Reparaturhäufigkeit): 8 bis 50 g pro Blatt und Jahr an Land, 80 bis 1.000 g auf See. Für alle dänischen Windparks zusammen etwa 1,6 Tonnen Kunststoff im Jahr, eine Größenordnung weniger als durch Schuhsohlen und Straßenmarkierungen und drei weniger als durch Reifen.</li>
+            <li>Tempelis und Mishnaevsky 2026 (Modell unter ungünstigen Wetter- und Betriebsbedingungen): im schlechtesten Fall in der Größenordnung von 340 g pro Blatt und Jahr, bei drei Blättern rechnerisch rund 1 kg je Anlage.</li>
+            <li>Die Arbeit von 2024 nennt weitere Schätzungen: 2,1 kg je Anlage und Jahr (Deutsche Windtechnik) und 3,38 kg je Anlage und Jahr im ungünstigsten Fall (Key Wind Energy). Wie ein Betreiber nachbessert, verändert die Menge: Seltenere Reparaturen könnten die freigesetzte Menge nach den Autoren um mindestens das Dreifache senken.</li>
+          </ul>
+          <p><strong>Grenzen:</strong> Die Werte aus den <a href="/forschung/#abrieb">beiden Modellen</a> sind keine Messungen an Nottulner Anlagen und keine feste Obergrenze. Die Masse der abgetragenen Beschichtung verrät nicht, wie viel von einem einzelnen Stoff in der Umgebung ankommt.</p>
+          <p><strong>PFAS im Boden:</strong> Ein Forschungsteam hat in einem Windpark in Nordwestchina erhöhte Werte gegenüber dem örtlichen Hintergrund gemessen. Die Ergebnisse deuten auf die Anlagen als mögliche Quelle hin. Das sagt nicht, wie viel Menschen aufnehmen. Bei Kindern mit höheren Blutwerten bestimmter PFAS wurde nach Impfungen eine geringere Antikörperbildung beobachtet. <a href="/forschung/#pfas-gesundheit">Was das bedeutet und warum der Trinkwassergrenzwert nicht für Bodenproben gilt</a></p>
+          <p>Die dänische Umweltbehörde hat eine andere Frage untersucht: Welche Stoffe lösen sich aus ausgedienten Rotorblättern im Wasser? <a href="/forschung/#pfas-andere-messungen">Was die Labore fanden und was in vier Tests unter der Bestimmungsgrenze blieb</a> · <a href="/forschung/#pfas">Die Bodenproben und der Umweltbericht für Buxtrup</a> · <a href="/forschung/#bpa">Was beim Trinkwasser für Bisphenol A gilt</a>.</p>`,
+        sources: [
+          ['Mishnaevsky et al. 2024', 'https://doi.org/10.3390/en17246260'],
+          ['Tempelis und Mishnaevsky 2026', 'https://doi.org/10.3390/ma19050963'],
+          ['ENERCON: Wassergefährdende Stoffe (PDF, S. 6 und 7)', sources.fluids],
+          ['BLAK UmwS: Merkblatt Windenergieanlagen (2023, PDF)', 'https://www.umwelt.niedersachsen.de/download/198345'],
+          ['Zhang et al., online 2026 (Kurzfassung)', sources.pfas],
+        ],
+      },
+      {
+        id: 'recycling', nav: 'Recycling',
+        q: 'Werden alte Rotorblätter recycelt oder verbrannt?',
+        short: 'Beides kann im selben Zementwerk passieren. Das Harz liefert beim Verbrennen Wärme. Mineralische Bestandteile der Glasfasern können Rohstoffe für die Zementherstellung ersetzen.',
+        body: `<p>Die Nutzung als Brennstoff ist kein Recycling. Und wie viel Material der ganzen Anlage sich theoretisch recyceln lässt, verrät nicht, was tatsächlich mit den Blättern geschieht.</p><p><a href="/technik/#recycling">Wie das Verfahren im Zementwerk funktioniert und was ein neues Forschungsprojekt anders machen will</a>.</p>`,
+        sources: [
+          ['Büro für Technikfolgen-Abschätzung (2026, PDF, S. 5)', sources.tab],
+          ['§ 3 Abs. 25 Kreislaufwirtschaftsgesetz', sources.recycling],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'strom-netz-kosten',
+    title: 'Strom, Netze und Kosten',
+    items: [
+      {
+        id: 'bedarf',
+        nav: 'Bedarf',
+        q: 'Brauchen wir wirklich mehr Windkraft?',
+        short:
+          'Das Gesetz gibt das Ziel vor: Der Anteil erneuerbarer Energien am Bruttostromverbrauch soll bis 2030 auf mindestens 80 % steigen (§ 1 Abs. 2 EEG). Wie das erreicht wird, ist eine politische Abwägung.',
+        body: `
+          <p><strong>Wie weit ist es bis zum Ziel?</strong> Für 2025 nennt das <a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">Umweltbundesamt 55,1 Prozent des Bruttostromverbrauchs</a>. Bis 80 Prozent fehlen damit 24,9 Prozentpunkte. Wie viele Kilowattstunden 2030 dafür nötig sind, hängt auch vom künftigen Verbrauch ab. Die vorläufigen 58,6 Prozent von Destatis beziehen sich auf den im Inland erzeugten und ins Netz eingespeisten Strom. <a href="/energie/#anteil">Warum die Bezugsgröße zählt</a>.</p>
+          <p><strong>Was wäre die Alternative?</strong> Ein anderer Windstandort, mehr Solarstrom oder weniger Verbrauch können die Jahresbilanz verändern. Für die Versorgung in einer windstillen Nacht ist entscheidend, ob dann andere Kraftwerke einspringen, Speicher geladen sind, Strom über Leitungen ankommt oder sich Verbrauch verschieben lässt. <a href="/verstehen/#strom">Zwei Stunden mit derselben Jahresbilanz im Kleinen durchspielen</a>.</p>
+          <p><strong>Und wenn wir schon über 100 Prozent erzeugen?</strong> Dann ist die erzeugte Menge über den betrachteten Zeitraum größer als der angesetzte Verbrauch. Bei Flaute kann trotzdem Strom von außerhalb nötig sein. <a href="/faktenchecks/autarkie/">Woher die 125 Prozent für den Kreis Coesfeld kommen</a> und <a href="/verstehen/#strom">wie ein Speicher den Überschuss verschieben könnte</a>.</p>
+          <p>Wind ist dabei eine von mehreren Technologien. Der Strommix, Speicher und Netze müssen zusammen betrachtet werden. Aussagen wie „Erneuerbare decken nur einen kleinen Teil des Energiebedarfs“ meinen oft den gesamten Endenergieverbrauch einschließlich Wärme und Verkehr, nicht den Strom, den Windräder liefern.</p>`,
+        sources: [
+          ['§ 1 EEG', 'https://www.gesetze-im-internet.de/eeg_2014/__1.html'],
+          ['Destatis: Netzeinspeisung 2025', 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_073_43312.html'],
+        ],
+      },
+      {
+        id: 'kosten', nav: 'Stromkosten',
+        q: 'Was kostet eine Kilowattstunde Windstrom?',
+        short: 'Für 2024 neu gebaute Windräder an Land errechnete Fraunhofer ISE 4,3 bis 9,2 Cent je Kilowattstunde. Das sind Kosten der Erzeugung über die Nutzungsdauer, kein Haushaltsstrompreis.',
+        body: `
+          <p>Bei gleichem Ertrag erhöhen höhere Baukosten den Preis pro Kilowattstunde. Bei gleichen Baukosten verteilen sich die Kosten an einem windärmeren Standort auf weniger Strom. Die Studie setzt für Wind an Land 1.300 bis 1.900 Euro Investition je Kilowatt an. Sie vergleicht neue Kraftwerke in Deutschland mit Preisen des Jahres 2024.</p>
+          <p><strong>Statt Wind ein Solarpark?</strong> Große Freiflächenanlagen mit mehr als einem Megawatt Spitzenleistung kommen im selben Modell auf 4,1 bis 5,0 Cent je Kilowattstunde in Süddeutschland und 5,7 bis 6,9 Cent in Norddeutschland. Die Spannen überschneiden sich mit der für Wind an Land. Welche Anlage günstiger erzeugt, hängt unter anderem vom Standort ab.</p>
+          <p><strong>Wind auf See?</strong> Fraunhofer ISE rechnet mit 5,5 bis 10,3 Cent je Kilowattstunde. Auf See kosten die Anlagen samt Netzanschluss mehr als an Land. An windreichen Standorten gleicht der höhere Ertrag einen Teil davon aus. Die Spannen überschneiden sich.</p>
+          <p><strong>Und Atomstrom?</strong> Für ein neues Kernkraftwerk mit 1.200 Megawatt nennt die Studie 13,6 bis 49,0 Cent. Sie setzt Baukosten von 6.000 bis 16.000 Euro je Kilowatt und 4.300 bis 6.300 Volllaststunden im Jahr an. Je teurer der Bau und je geringer die Auslastung, desto mehr kostet die einzelne Kilowattstunde. Rückbau und Endlagerung sind nicht eingerechnet.</p>
+          <p><strong>Gas oder Kohle?</strong> Bei kombinierten Gas- und Dampfturbinen liegt die gesamte Spanne mit 10,9 bis 18,1 Cent über der für Wind an Land. Für Braunkohle nennt die Studie 15,1 bis 25,7 Cent, für große Steinkohlekraftwerke 17,3 bis 29,3 Cent.</p>
+          <p>Eine Kilowattstunde Solarstrom am Mittag ersetzt nicht von sich aus eine Kilowattstunde aus einem Gaskraftwerk am Abend. <a href="/energie/#speicher">Wie lange könnte ein Speicher die Lücke überbrücken?</a> Die Kosten je Kilowattstunde allein beantworten nicht, welche Kombination aus Erzeugung, Netzen und Speichern einen Ort jederzeit am günstigsten versorgt.</p>
+          <p>Die Rechnung vergleicht Neubauten, nicht den Weiterbetrieb eines schon bezahlten Kraftwerks. Ein <a href="/faq/#eeg-verguetung">Zuschlagswert in der Ausschreibung</a> ist wiederum keine Abrechnung der Bau- und Betriebskosten.</p>`,
+        sources: [['Fraunhofer ISE: Stromgestehungskosten 2024, PDF-S. 5, 14, 17 bis 21, 26 und 30', sources.lcoe]],
+      },
+      {
+        id: 'vermeidung', nav: 'CO₂ je Windrad',
+        q: 'Wie viel CO₂ vermeidet ein Windrad pro Jahr?',
+        short: 'Eine feste Tonnenzahl pro Windrad gibt es nicht. Es kommt darauf an, wie viel Strom es liefert und welche Kraftwerke dadurch weniger laufen.',
+        body: `
+          <p>Für Wind an Land in Deutschland rechnet das Umweltbundesamt für 2024 in Tabelle 14 mit 87,2 Millionen Tonnen vermiedenen und rund 2 Millionen Tonnen verursachten Treibhausgasen. Netto bleiben 85,2 Millionen Tonnen CO₂-Äquivalente. Das schließt neben CO₂ weitere Treibhausgase ein.</p>
+          <p><strong>Rechenbeispiel:</strong> Angenommen, ein Windrad liefert im Jahr 10 Millionen Kilowattstunden. Mit dem Tabellenwert von 754,80 Gramm CO₂-Äquivalenten pro Kilowattstunde wären das 7.548 Tonnen netto. Das ist keine Ertragsprognose für Stockum.</p>
+          <p>Im Fließtext auf S. 55 stehen rund 758 Gramm, in Tabelle 14 auf S. 56 stehen 754,80 Gramm. Ich verwende die Tabelle. Der Faktor beruht auf einem Modell der verdrängten Stromerzeugung, nicht auf einer Messung am Windrad. Er ist auch <a href="/verstehen/#bilanz">keine Gutschrift auf die Verkehrsemissionen der Gemeinde</a>.</p>`,
+        sources: [['Umweltbundesamt, Emissionsbilanz 2024, S. 54 bis 56 (PDF)', 'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-01/11_2026_CC.pdf#page=56']],
+      },
+      {
+        id: 'importe', nav: 'Energieimporte',
+        q: 'Macht mehr Windstrom unabhängig von Energieimporten?',
+        short: 'Windstrom kann Strom aus importierten Brennstoffen ersetzen. Er ersetzt aber nicht automatisch das Öl im Tank oder das Gas in einer Heizung.',
+        body: `
+          <p>2025 hing die deutsche Energieversorgung zu <strong>65,6 Prozent</strong> von Einfuhren ab. Für Kohle, Öl und Gas lagen die Ausgaben für Importe nach der <a href="${sources.energyImports}">AG Energiebilanzen (PDF, Tabelle 3)</a> um 66,8 Milliarden Euro über den Einnahmen aus Exporten. Das ist der Saldo für alle Verwendungszwecke. Auch ohne Änderung der Menge verändert ein höherer Brennstoffpreis diese Rechnung. <a href="/energie/#fossil">Die Beträge für Öl, Gas und Kohle und der Unterschied zur früheren KfW-Zahl</a></p>
+          <p>Das Umweltbundesamt vergleicht den Strommarkt im Modell mit einer Situation ohne deutsche erneuerbare Stromerzeugung. Wind an Land verdrängt darin vor allem Strom aus Steinkohle, Erdgas und Braunkohle. Die 66,8 Milliarden Euro sind also kein Betrag, der sich mit Windrädern einsparen ließe.</p>
+          <p>Beim Bau können andere Abhängigkeiten entstehen. <a href="/technik/#rohstoffe">Welche Rolle spielt China bei den Rohstoffen für Generatoren?</a></p>`,
+        sources: [['KfW Research: Nettoimporte, April 2025 (PDF)', sources.imports], ['Umweltbundesamt: Emissionsbilanz 2024, S. 54 (PDF)', 'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-01/11_2026_CC.pdf#page=54']],
+      },
+      {
+        id: 'stillstand',
+        nav: 'Stillstand',
+        q: 'Warum stehen Windräder manchmal still?',
+        short:
+          'Windräder laufen nur bei passendem Wind, werden aber auch aus anderen Gründen abgeschaltet: Wartung, Schattenwurf, Fledermaus- und Vogelschutz, Eis oder Netzengpässe.',
+        body: `
+          <p><strong>Wind:</strong> Die Anlagen erzeugen nicht ständig ihre Nennleistung. Als Kennzahl dient die Zahl der Volllaststunden: die Stunden, in denen eine Anlage bei voller Leistung dieselbe Jahresmenge erzeugt hätte. Sie ist je nach Standort und Anlagentyp verschieden.</p>
+          <p><strong>Wie lange hat sich der Rotor gedreht?</strong> Ein Windrad mit sechs Megawatt Nennleistung liefert in 2.000 Stunden bei voller Leistung zwölf Millionen Kilowattstunden. Läuft es 4.000 Stunden mit halber Leistung, kommt dieselbe Menge zusammen. In beiden Fällen sind es 2.000 Volllaststunden. Wie lange es stillstand, verrät die Zahl also nicht. <a href="/anlagen/#rechenbeispiel">Mit anderen Werten rechnen</a></p>
+          <p><strong>Netzengpässe:</strong> Wenn Leitungen überlastet wären, können Netzbetreiber Anlagen abregeln lassen. Dafür kann es einen <a href="#eeg-verguetung">finanziellen Ausgleich</a> geben. <a href="#redispatch-kosten">Was das 2025 gekostet hat</a></p>
+          <p><strong>Netzausbau:</strong> Amprion meldet für Ultranet (Gleichstromverbindung NRW nach Baden-Württemberg) den ersten Energiefluss Anfang Dezember 2026, damit beginne die Inbetriebnahme. Bei SuedLink sollen zwei Erdkabel zusammen vier Gigawatt von Norden nach Süden übertragen. Das ist die geplante Leistung, keine Angabe zur tatsächlich transportierten Strommenge.</p>`,
+        sources: [
+          ['Amprion: Ultranet', 'https://www.amprion.net/Netzausbau/Unsere-Projekte/Ultranet/'],
+          ['TransnetBW: SuedLink', 'https://www.transnetbw.de/de/netzentwicklung/projekte/suedlink'],
+          ['Einspeisemanagement erklärt (Next Kraftwerke)', 'https://www.next-kraftwerke.de/wissen/einspeisemanagement'],
+        ],
+      },
+      {
+        id: 'eeg-verguetung',
+        nav: 'Förderung',
+        q: 'Bekommen Windräder Förderung, auch wenn sie nicht laufen?',
+        short:
+          'Für eine Flaute gibt es keinen Ausgleich wegen eines Netzengpasses. Verlangt der Netzbetreiber dagegen eine Abregelung, kann ein finanzieller Ausgleich anfallen. Das ist keine Förderung nach dem EEG.',
+        body: `
+          <ul>
+            <li><strong>Abregelung:</strong> Bei einer angeforderten Anpassung nach § 13a EnWG soll der angemessene finanzielle Ausgleich den Betreiber unter Anrechnung des bilanziellen Ausgleichs wirtschaftlich weder besser noch schlechter stellen als ohne die Maßnahme. Für Verteilernetze gelten die Maßgaben des § 14 EnWG, auch zur zeitlich begrenzten Sonderregel für den bilanziellen Ausgleich. Daraus folgt keine pauschale Quote von 95 Prozent.</li>
+            <li><strong>Negative Preise:</strong> In Zeiten, in denen der Spotmarktpreis negativ ist, verringert sich der anzulegende Wert auf null (§ 51 EEG, mit Ausnahmen).</li>
+            <li><strong>Zuschlag:</strong> Bei neuen Windrädern an Land erlischt der Zuschlag grundsätzlich 36 Monate nach öffentlicher Bekanntgabe, soweit die Anlagen dann nicht in Betrieb sind. Für eine Verlängerung muss der Bieter vor Fristablauf einen Antrag stellen. § 36e EEG nennt zwei Gründe: einen Rechtsbehelf Dritter gegen die Genehmigung nach Gebotsabgabe oder die Eröffnung des Insolvenzverfahrens über das Vermögen des Herstellers eines wesentlichen Bauteils wie des Generators.</li>
+          </ul>
+          <p>Wer in einer Ausschreibung keinen Zuschlag bekommt, darf Strom auch ohne Förderung direkt vermarkten. <a href="/faktenchecks/einspeisung/">Was unterscheidet den Zuschlag vom Netzanschluss?</a></p>
+          <p>Für Mai 2025 hatte ich hier einen Durchschnitt von 6,15 Cent pro Kilowattstunde genannt. Richtig sind 6,83 Cent. <a href="/faktenchecks/ausschreibung/">Wie sich die Zuschlagswerte seither entwickelt haben</a>.</p>`,
+        sources: [
+          ['§ 13a Abs. 2 EnWG', 'https://www.gesetze-im-internet.de/enwg_2005/__13a.html'],
+          ['§ 14 EnWG', 'https://www.gesetze-im-internet.de/enwg_2005/__14.html'],
+          ['§ 51 EEG', 'https://www.gesetze-im-internet.de/eeg_2014/__51.html'],
+          ['§ 100 Abs. 45 und 46 EEG: Übergang bei negativen Preisen', 'https://www.gesetze-im-internet.de/eeg_2014/__100.html'],
+          ['§ 36e EEG', 'https://www.gesetze-im-internet.de/eeg_2014/__36e.html'],
+          ['§ 21a EEG: Sonstige Direktvermarktung', 'https://www.gesetze-im-internet.de/eeg_2014/__21a.html'],
+          ['BNetzA: Ergebnisse 2025 und 2026', sources.auctions],
+          ['BNetzA: Ausschreibungen Windenergie an Land', 'https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/start.html'],
+        ],
+      },
+      {
+        id: 'redispatch-kosten',
+        nav: 'Netzkosten',
+        q: 'Was kosten Netzengpässe, und stimmt „3 Milliarden für Erneuerbare“?',
+        short:
+          'Für 2025 nennt SMARD vorläufig 3,071 Milliarden Euro für alle Maßnahmen gegen Netzengpässe. Rund 433 Millionen Euro davon gingen als Ausgleich an Betreiber abgeregelter erneuerbarer Anlagen. Das sind rund 14 Prozent.',
+        body: `
+          <p><strong>Wofür fiel der Rest an?</strong> Im Jahr 2025 entfielen rund 1.176 Millionen Euro auf Änderungen der Erzeugung konventioneller Anlagen. Für Reservekraftwerke nennt SMARD rund 1.359 Millionen Euro, für gegenläufige Stromgeschäfte zur Entlastung des Netzes rund 102 Millionen. Die gerundeten Einzelbeträge ergeben zusammen mit den 433 Millionen eine Million weniger als die ausgewiesene Gesamtsumme. Der Anteil der Zahlungen sagt nicht, welche Anlagen einen Engpass verursacht haben.</p>
+          <p><strong>Wie viel Strom wurde abgeregelt?</strong> SMARD beziffert die Abregelung 2025 auf 3,5 Prozent der gesamten erneuerbaren Stromerzeugung. Das ist eine bundesweite Mengenangabe, kein Kostenanteil und keine Aussage über ein einzelnes Windrad in Nottuln.</p>
+          <p><strong>Warum steht hier für 2024 eine andere Zahl als früher?</strong> Der neuere Jahresbericht nennt 2.954 statt der zuvor hier verwendeten 2.776 Millionen Euro. Der Ausgleich von 554 Millionen Euro entspricht damit rund 18,8 statt 20 Prozent. Für das zweite Quartal 2026 nennt <a href="https://www.smard.de/page/home/topic-article/444/221652/volumen-gesunken-kosten-leicht-gestiegen">SMARD</a> 673 Millionen Euro Gesamtkosten, gegenüber 659 Millionen im zweiten Quartal 2025. Quartal und Gesamtjahr sind nicht direkt vergleichbar.</p>
+          <p><strong>Versorgungsqualität:</strong> Die Bundesnetzagentur nennt für 2024 eine durchschnittliche Nichtverfügbarkeit von Strom von 11,7 Minuten je Letztverbraucher (2023: 12,8 Minuten) und bewertet die Stromversorgungsqualität als „weiterhin sehr zuverlässig“.</p>
+          <p>Ob die Engpasskosten künftig sinken, hängt von Netzausbau, Speichern und Lastverschiebung ab; dazu nenne ich hier keine Prognose.</p>`,
+        sources: [
+          ['SMARD: Gesamtjahr 2025 mit Vergleichswerten für 2024', sources.congestion],
+          ['BNetzA: Versorgungsunterbrechungen 2024 (SAIDI)', 'https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251009_Saidi_Strom.html'],
+        ],
+      },
+      {
+        id: 'sonderweg',
+        nav: 'Sonderweg',
+        q: 'Ist Deutschland mit der Energiewende auf einem Sonderweg?',
+        short:
+          'Nein, jedenfalls nicht beim Ziel: Der Ausbau erneuerbarer Energien ist auch in der EU rechtlich verbindlich vorgegeben.',
+        body: `
+          <p>Die Richtlinie (EU) 2023/2413 (RED III) legt für die EU ein verbindliches Ziel von mindestens 42,5 % erneuerbarer Energien am Bruttoendenergieverbrauch bis 2030 fest, mit dem Bestreben, 45 % zu erreichen.</p>
+          <p>Für einen Vergleich muss die Bezugsgröße dieselbe sein. Beim <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?lang=en&unit=PC&nrg_bal=REN_ELC&geo=DE&geo=DK&geo=FR&geo=EU27_2020&sinceTimePeriod=2024">Strom nach Eurostats SHARES-Methode (2025, Datenabruf als JSON)</a> lag der Anteil erneuerbarer Energien in Dänemark bei 77,8 %, in Deutschland bei 58,4 % und in Frankreich bei 33,1 %. Für die EU insgesamt waren es 50,8 %.</p>
+          <p>Das ist der Stromanteil nach einer gemeinsamen Berechnungsmethode, nicht der Anteil an der gesamten Energie für Strom, Wärme und Verkehr. Auch die deutsche Statistik zur <a href="#bedarf">Netzeinspeisung</a> misst etwas anderes. Aus den Anteilen allein lässt sich nicht ablesen, welches Land den günstigsten Weg gewählt hat.</p>`,
+        sources: [
+          ['Richtlinie (EU) 2023/2413', 'https://eur-lex.europa.eu/eli/dir/2023/2413/oj'],
+          ['Eurostat: Erneuerbare Energien', 'https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'verfahren-planung',
+    title: 'Verfahren, Planung und Nottuln',
+    items: [
+      {
+        id: 'verfahren',
+        nav: 'Verfahren',
+        q: 'Wie läuft das Genehmigungsverfahren, und wo steht Stockum?',
+        short:
+          'Die Stadtwerke Münster nennen für Stockum einen Vorbescheid und sechs geplante Anlagen. Ein Vorbescheid ist keine Genehmigung für Bau und Betrieb.',
+        body: `
+          <p><strong>Vorbescheide:</strong> Der Kreis Coesfeld hat erklärt, dass die Vorbescheide nach § 9 Abs. 1a BImSchG nur prüfen, ob die grundsätzliche planungsrechtliche Zulässigkeit am Standort gegeben ist und Ziele der Raumordnung nicht offensichtlich entgegenstehen. Sie wurden „auf Grundlage der zum Zeitpunkt der Entscheidung geltenden Rechtslage“ erteilt; der Kreis sah sich nach Abschluss der Prüfung zur positiven Bescheidung verpflichtet. Eine Aussage zur Rechtmäßigkeit im Einzelfall ist das nicht: Die gerichtliche Kontrolle liegt bei den Gerichten.</p>
+          <p><strong>Genehmigung:</strong> Nach der Stellungnahme des Kreises lag zu dem Zeitpunkt kein Vollantrag vor. Die Stadtwerke Münster schreiben auf ihrer Projektseite, sie planten bei Nottuln-Stockum sechs Anlagen, stellten die Antragsunterlagen zusammen und rechneten 2026 mit der Einreichung; Bau und Betrieb seien frühestens 2028 möglich, falls eine Genehmigung erteilt wird. Ob der Antrag inzwischen eingereicht wurde, lässt sich aus diesen Quellen nicht belegen.</p>
+          <p><strong>Im Verfahren:</strong> Zu prüfen sind unter anderem Schall, Schatten und Artenschutz. Die förmliche Öffentlichkeitsbeteiligung nach § 10 BImSchG ist vom <a href="https://www.gesetze-im-internet.de/bimschg/__19.html">vereinfachten Verfahren nach § 19</a> zu unterscheiden. Sind alle Genehmigungsvoraussetzungen erfüllt, ist die Genehmigung zu erteilen (§ 6 Abs. 1 BImSchG).</p>
+          <p>Grundlagen zu Vorbescheid und Genehmigung: <a href="/gesetze/#vorbescheid">Gesetze-Seite</a>. Der Stand der Standorte: <a href="/anlagen/">Karte</a>.</p>`,
+        sources: [
+          ['Kreis Coesfeld: Stellungnahme zu Flugblättern', 'https://www.kreis-coesfeld.de/aktuelles/pressemeldungen/details/news-stellungnahme-des-kreises-coesfeld-zu-in-der-gemeinde-nottuln-in-umlauf-befindlichen-flugblaettern'],
+          ['Stadtwerke Münster: Projekt Nottuln', 'https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln'],
+          ['§ 6 BImSchG', 'https://www.gesetze-im-internet.de/bimschg/__6.html'],
+          ['§ 9 BImSchG', 'https://www.gesetze-im-internet.de/bimschg/__9.html'],
+        ],
+      },
+      {
+        id: 'fnp',
+        nav: 'FNP',
+        q: 'Warum hat Nottuln die Konzentrationszonen für Windenergie aufgehoben?',
+        short:
+          'Der Rat hat nicht den ganzen Flächennutzungsplan aufgehoben, sondern die bisherige Steuerung der Windenergie. Er wollte der Windenergie mehr Raum geben.',
+        body: `
+          <p>Die 45. Änderung des Flächennutzungsplans (2004) wies zwei Konzentrationszonen aus und begrenzte die Gesamthöhe auf 100 Meter. In der Vorlage zur 86. Änderung nennt die Gemeinde Hastehausen und Horst.</p>
+          <p><strong>Korrektur:</strong> Ich hatte die rechtliche Einschätzung der Gemeinde dem Bundesverwaltungsgericht zugeschrieben. Das <a href="https://www.bverwg.de/291020U4CN2.19.0">Urteil vom 29. Oktober 2020 (4 CN 2.19, Rn. 2 und 3)</a> betraf eine andere Stadt. Das Gericht erklärte, wie deutlich die Bekanntmachung den räumlichen Geltungsbereich zeigen musste. Bei der damaligen Ausschlusswirkung ging es um den gesamten Außenbereich, nicht allein um die Flächen für Windräder.</p>
+          <p>Die Gemeinde kam zu dem Schluss, dass ihre eigene Bekanntmachung diesen Anforderungen nicht genügte. Sie bezeichnete die Aufhebung in Bezug auf die Ausschlusswirkung deshalb als klarstellend. So steht es in der <a href="https://www.nottuln.de/fileadmin/media/PDF/Fachbereich_3/Flaechennutzungsplan_AEnderungen/86.AEnderung_FNP__zusammenfassende_Erklaerung_.pdf#page=3">Erklärung zur 86. Änderung (S. 3)</a>.</p>
+          <ul>
+            <li>Aufstellungsbeschluss: 21.06.2022 (18:5:3)</li>
+            <li>Ausschuss Planen und Bauen: 20.06.2023 (12:0:0)</li>
+            <li>Feststellungsbeschluss: 19.09.2023 (22:5:1)</li>
+            <li>Rechtskraft: 09.11.2023</li>
+          </ul>
+          <p><strong>Worüber wurde früher gesprochen?</strong> Die <a href="https://www.nottuln.de/sessionnet/sessionnetbi/vo0050.php?__kvonr=2006031053">Vorlage 144/2014</a> vergleicht den damaligen Regionalplanentwurf mit den Zonen Buxtrup und Hastehausen. Das ist weder der heutige Plan noch ein Abstimmungsergebnis.</p>
+          <p>In einem anderen Verfahren erklärte das <a href="https://nrwe.justiz.nrw.de/ovgs/ovg_nrw/j2015/10_D_82_13_NE_Urteil_20150922.html">OVG NRW 2015 (10 D 82/13.NE, Rn. 49)</a> einen Teilflächennutzungsplan wegen Abwägungsmängeln für unwirksam. Das <a href="https://www.bverwg.de/120516B4BN49.15.0">Bundesverwaltungsgericht</a> wies 2016 die Beschwerde gegen die Nichtzulassung der Revision zurück. Diese Entscheidungen betrafen nicht den Nottulner Plan.</p>
+          <p><strong>Einordnung:</strong> Das NRW-Moratorium in § 36a LPlG NRW galt erst später. Es gilt „für zwölf Monate ab dem 15. Februar 2025“ und betrifft Verfahren außerhalb der im Planentwurf vorgesehenen Windenergiegebiete, mit Ausnahmen. Es war also bei der Aufhebung 2023 noch nicht in Kraft und ist heute historisch. Die Kreisstellungnahme nennt als Folge der Aufhebung, dass für die Flächen kein Flächennutzungsplan bestand.</p>`,
+        sources: [
+          ['Vorlage 126/2023 (SessionNet)', 'https://www.nottuln.de/sessionnet/sessionnetbi/vo0050.php?__kvonr=2006032995'],
+          ['Zusammenfassende Erklärung 86. FNP-Änderung (PDF)', 'https://www.nottuln.de/fileadmin/media/PDF/Fachbereich_3/Flaechennutzungsplan_AEnderungen/86.AEnderung_FNP__zusammenfassende_Erklaerung_.pdf'],
+          ['§ 36a LPlG NRW', 'https://recht.nrw.de/lrgv/gesetz/01072026-landesplanungsgesetz-nordrhein-westfalen/'],
+          ['Kreis Coesfeld: Stellungnahme', 'https://www.kreis-coesfeld.de/aktuelles/pressemeldungen/details/news-stellungnahme-des-kreises-coesfeld-zu-in-der-gemeinde-nottuln-in-umlauf-befindlichen-flugblaettern'],
+        ],
+      },
+      {
+        id: 'standort',
+        nav: 'Standort',
+        q: 'Warum nicht an der Autobahn bauen?',
+        short:
+          'Rechtlich ausgeschlossen ist es nicht. Ob ein Standort taugt, hängt zusätzlich von Wohnabständen, Naturschutz, Windverhältnissen, Netzanschluss und verfügbaren Flächen ab.',
+        body: `
+          <p><strong>Wie nah an die Autobahn?</strong> Gemessen vom äußeren Rand der befestigten Fahrbahn gilt für Hochbauten grundsätzlich ein Bauverbot bis 40 Meter. Bis 100 Meter ist für die Genehmigung in der Regel die Zustimmung der zuständigen Straßenbehörde nötig. Ragt allein der Rotor in diese Beschränkungszone, muss die Genehmigungsbehörde stattdessen eine Stellungnahme einholen. Die Verkehrssicherheit bleibt zu beachten. Weitere Ausnahmen regelt <a href="https://www.gesetze-im-internet.de/fstrg/__9.html">§ 9 FStrG, Abs. 1, 2, 2b, 3, 7 und 8</a>.</p>
+          <p><strong>Korrektur:</strong> Ich hatte geschrieben, das OVG Berlin-Brandenburg habe eine Anlage zugelassen. Das Urteil vom 16. Juli 2024 (7 A 7/24) verpflichtete die Behörde, erneut über den Antrag zu entscheiden. Das ist keine Genehmigung. Das <a href="https://www.bverwg.de/210225B7B30.24.0">Bundesverwaltungsgericht (7 B 30.24, Rn. 1)</a> beschreibt den Ausgang und wies die Beschwerde gegen die Nichtzulassung der Revision zurück.</p>
+          <p>Die <a href="/gesetze/#regionalplan">drei Windenergiebereiche im Regionalplan</a> sind nicht die einzigen denkbaren Flächen. In <a href="/vor-ort/#buxtrup">Buxtrup</a> plant die Gemeinde eine zusätzliche Ausweisung. Ob sie gelingt, ist eine andere Frage als die Verkehrssicherheit an einer Autobahn.</p>`,
+        sources: [
+          ['§ 9 FStrG', 'https://www.gesetze-im-internet.de/fstrg/__9.html'],
+          ['BVerwG: Beschluss vom 21. Februar 2025', 'https://www.bverwg.de/210225B7B30.24.0'],
+          ['Regionalplan Münsterland: Windenergie', 'https://www.bezreg-muenster.de/themen/regionalplanung-und-regionalrat/regionalplan-muensterland/windenergie-flaechenbeitragswert'],
+        ],
+      },
+      {
+        id: 'muenster',
+        nav: 'Münster',
+        q: 'Warum bauen die Stadtwerke Münster nicht in Münster?',
+        short:
+          'In Münster stehen Windräder. Wie viele davon den Stadtwerken gehören, ist eine andere Frage. In Nottuln sind die Stadtwerke einer von mehreren Vorhabenträgern.',
+        body: `
+          <p>Die Stadt Münster nennt im Zusammenhang mit Zahlen von 2022 insgesamt 34 Anlagen im Stadtgebiet. Das ist keine aktuelle Bestandszahl und keine Liste der Anlagen der Stadtwerke. <a href="/petition/#muenster">Was der Vergleich mit Köln aussagt</a></p>
+          <p>In ihrer <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie">Projektübersicht</a> führen die Stadtwerke jeweils zwei Anlagen in Roxel und Amelsbüren auf. Als Inhaberin nennen sie in beiden Fällen die Genossenschaft Unsere Münster-Energie. Im Umland stellen sie unter anderem Projekte in Dülmen, Warendorf-Milte und Sendenhorst vor.</p>
+          <p><strong>Wo könnte Münster noch bauen?</strong> Die Verwaltung schlägt in der <a href="${sources.muensterPlan}">Vorlage V/0558/2026 vom 17. Dezember 2026 (PDF, Beschlusspunkt 2)</a> vor, fünf Bereiche in vier Stadtteilen weiterzuverfolgen. In Handorf wären am Alten Mühlenweg drei Windräder möglich, in Nienberge an den beiden Standorten Rüschhaus je eines, in Wolbeck an der Alverskirchener Straße zwei und in Hiltrup auf der Kanalinsel eines. Das ergibt höchstens acht. Die Vorlage nennt die Stadtwerke für keinen dieser Bereiche als Vorhabenträger.</p>
+          <p>Der <a href="${sources.muensterDates}">Rat soll am 24. Februar 2027 beraten</a>. Auch wenn er dem <a href="${sources.muensterConcept}">Windenergiekonzept (PDF, Übersicht S. 20)</a> zustimmt, entsteht damit noch kein Baurecht. Für die Standorte müssten die Stadtplaner den Flächennutzungsplan ändern und Bebauungspläne aufstellen. Die Verwaltung rechnet damit, dass in den nächsten Jahren ein Teil der acht Standorte verwirklicht wird (Vorlage, S. 8).</p>
+          <p>Für die Standortwahl spielen Wind, Netzanschluss, Naturschutz, Wohnabstände, Planungsrecht und die Verfügbarkeit von Flächen eine Rolle. Neben den Stadtwerken nennt die <a href="${sources.municipality}">Gemeinde Nottuln</a> unter anderem Bürgerwind Nottuln-Gladbeck und Reckmann Energy. Die <a href="/anlagen/#datenstand">Karte</a> unterscheidet Registereinträge und die sechs geplanten Standorte in Stockum.</p>`,
+        sources: [
+          ['Stadtwerke Münster: Windenergie', 'https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie'],
+          ['Stadt Münster: Windenergie', 'https://www.stadt-muenster.de/klima/erneuerbare-energien/windenergie'],
+          ['Gemeinde Nottuln: Windenergie', 'https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln'],
+        ],
+      },
+      {
+        id: 'einnahmen',
+        nav: 'Einnahmen',
+        q: 'Was haben Gemeinde und Bürger von Windrädern vor Ort?',
+        short:
+          'Möglich sind eine Beteiligung der Gemeinde nach § 6 EEG, Gewerbesteuer und Beteiligungsangebote für Bürger. Feste Beträge je Anlage gibt es nicht; die Höhe hängt von Erzeugung, Gewinn und Vereinbarungen ab.',
+        body: `
+          <ul>
+            <li><strong>Gemeindebeteiligung (§ 6 EEG):</strong> Betreiber „sollen“ betroffene Gemeinden finanziell beteiligen. Bei Windrädern an Land mit mehr als 1 MW dürfen sie insgesamt 0,2 Cent je Kilowattstunde für die tatsächliche Einspeisung und die gesetzlich definierte fiktive Strommenge anbieten. Betroffen sind Gemeinden, deren Gebiet zumindest teilweise im Umkreis von 2.500 Metern um die Turmmitte liegt. <a href="/gesetze/#eeg6">Wie sich die Zahlung verteilt</a>.</li>
+            <li><strong>Landesrecht:</strong> Greift das <a href="${sources.buergeng}">Bürgerenergiegesetz NRW</a>, ist ein Beteiligungsangebot Pflicht. Die 0,2 Cent bei der <a href="/gesetze/#buergenG">Ersatzbeteiligung</a> kommen nicht automatisch zu den 0,2 Cent nach § 6 EEG hinzu.</li>
+            <li><strong>Gewerbesteuer:</strong> Für Betriebe, die ausschließlich die in § 29 Abs. 1 Nr. 2 GewStG genannten Wind- und Solaranlagen betreiben, richtet sich die Zerlegung des Steuermessbetrags zu neun Zehnteln nach der installierten Leistung und zu einem Zehntel nach den Arbeitslöhnen. § 33 Abs. 2 erlaubt eine Einigung der Gemeinden mit dem Steuerschuldner. Beides garantiert keine Einnahmen.</li>
+            <li><strong>Für Nottuln:</strong> Die Stadtwerke Münster nennen für Stockum 90 Prozent der Gewerbesteuer für Nottuln. Das ist eine Betreiberangabe, kein Steuerbescheid. Die 50.000 Euro in der Änderungsliste zum Haushaltsentwurf 2027 betreffen dagegen Erträge nach dem EEG. Der Planansatz ist keinem bestimmten Projekt zugeordnet.</li>
+            <li><strong>Private Beteiligung:</strong> Ein Nachrangdarlehen ist eine Geldanlage mit Verlustrisiko, keine Zahlung an die Gemeinde. <a href="/buergerbeteiligung/">Zu den Beteiligungsformen</a></li>
+          </ul>
+          <p><strong>Was bleibt in der Region?</strong> Die <a href="${sources.municipality}">Gemeinde Nottuln</a> nennt Aufträge an örtliche Dienstleister als Möglichkeit. Wie viel Geld hier bleibt, hängt auch davon ab, wer die Anlagen betreibt und wohin die Gewinne fließen.</p>
+          <p>Ein konkretes Beispiel aus Westfalen: Laut einer <a href="https://www.ioew.de/fileadmin/user_upload/DOKUMENTE/Publikationen/2026/Staerkung-der-regionalen-Wertschoepfung-durch-Erneuerbare-Energien.pdf#page=21">Auftragsstudie für das Bundeswirtschaftsministerium (PDF, S. 21, 90 und 107)</a> beteiligten sich in Lichtenau mehr als 300 Menschen an einem Bürgerwindpark. Die dortigen Stadtwerke nutzten Einnahmen aus Windenergie auch zur Senkung des Wasserpreises. Das ist eine Entscheidung vor Ort, keine Zusage für Nottuln.</p>`,
+        sources: [
+          ['§ 6 EEG', 'https://www.gesetze-im-internet.de/eeg_2014/__6.html'],
+          ['§ 29 GewStG', 'https://www.gesetze-im-internet.de/gewstg/__29.html'],
+          ['§ 33 GewStG', 'https://www.gesetze-im-internet.de/gewstg/__33.html'],
+          ['Stadtwerke Münster: Projekt Nottuln', 'https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln'],
+          ['Änderungsliste Haushalt 2027 (Anlage 1 zu 214/2026)', 'https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=71314&type=do'],
+          ['beteiligung.nottuln.de', 'https://beteiligung.nottuln.de'],
+        ],
+      },
+    ],
+  },
+];
+
+const allItems = groups.flatMap((g) => g.items);
+
+const stripHtml = (s: string) =>
+  s
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allItems.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: stripHtml(`${it.short} ${it.body}`) },
+  })),
+};
+const faqSchemaJson = JSON.stringify(faqSchema).replace(/</g, '\\u003c');
+
+const n = allItems.length;
 const meta = {
   title: 'FAQ – Häufige Fragen zu Windkraft in Nottuln (Kreis Coesfeld)',
-  description: 'Antworten auf häufige Fragen zu Windkraft in Nottuln: Infraschall, Rotmilan, Fledermäuse, Immobilienwerte, EEG-Vergütung, Artenschutz – mit Quellen belegt.',
+  description: `${n} Fragen zu Windkraft in Nottuln, kurz beantwortet und mit Primärquellen belegt: Gesundheit und Lärm, Artenschutz, Netze, Finanzen, Verfahren. Stand ${STAND}.`,
   ogTitle: 'FAQ – Häufige Fragen zu Windkraft in Nottuln',
-  ogDescription: '18 Fragen & Antworten zu Windkraft: Infraschall, Rotmilan, Fledermäuse, Immobilienwerte, EEG-Vergütung, Artenschutz, Netzkosten, Sonderweg – faktenbasiert mit Quellen.',
+  ogDescription: `${n} Fragen und Antworten zu Windkraft mit Quellen, Grenzen der Aussage und Stand ${STAND}.`,
 };
-
-const faqSchemaRaw = `    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "Macht Infraschall von Windrädern krank?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Nach aktuellem wissenschaftlichen Stand: Nein. Das Umweltbundesamt, die Universität Bayreuth und eine Metaanalyse von 400+ Studien (McKenna et al. 2025) finden keine Belege für Gesundheitsschäden durch Infraschall von Windenergieanlagen. 3,5 Stunden Autofahrt setzen mehr Infraschall aus als 27 Jahre Aufenthalt in 300m Nähe zu einem Windrad. Eine aktuelle Ausbreitungsstudie (Mattsson et al. 2026, Uppsala, keine Gesundheitsstudie) zeigt: Moderne Anlagen erzeugen mehr Infraschall als ältere und er ist über mehrere Kilometer messbar. Die an Wohnhäusern gemessenen Pegel (rund 90-99 dB(Z) bei 1 Hz) liegen aber deutlich unter der Hörschwelle, die bei 1 Hz bei rund 130 dB(Z) liegt. Messbar ist nicht gleich wahrnehmbar oder schädlich."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Warum stehen Windräder manchmal still?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Windräder drehen sich nicht 24/7, weil Wind nicht konstant weht – das ist normal, nicht Verschwendung. Onshore-Anlagen erreichen je nach Standort und Generation 1.800-3.200 Volllaststunden pro Jahr (Fraunhofer ISE). Moderne 250m-Anlagen erzielen ~2.500 Stunden, der Flottendurchschnitt aller ~28.700 Anlagen (inkl. alter Kleinanlagen) liegt niedriger. Technische Verfügbarkeit: 98%. Nur 3,5% der erneuerbaren Energie wird wegen Netzengpässen abgeregelt. Bei Abregelung erhalten Betreiber 95% Entschädigung – 2024 waren das 554 Mio. €. Das Problem ist zu langsamer Netzausbau, nicht zu viel Wind. Ultranet (2026) und SuedLink (2028) schaffen neue Kapazitäten."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Sinkt mein Hauswert durch Windräder in der Nähe?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Die Studienlage zeigt ein differenziertes Bild: Laut RWI-Studie (2019) verlieren Häuser innerhalb von 1 km Entfernung durchschnittlich 7% an Wert – ältere Häuser (Baujahr vor 1950) im ländlichen Raum bis zu 23%, Stadtrandlagen kaum. Ab 8-9 km ist kein Effekt mehr messbar. Die Studie basiert auf Daten von 2007-2015 (Anlagen 100-150m). Eine US-Studie (Berkeley/PIK, PNAS 2024) zeigt: Der Wertverlust peakt nach 3 Jahren und erholt sich dann. Für seit 2017 gebaute Anlagen war kein Effekt mehr messbar."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Bekommen Windräder Förderung, auch wenn sie nicht laufen?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Nein. Die EEG-Vergütung gibt es ausschließlich für tatsächlich eingespeisten Strom. Ohne Netzanschluss keine Vergütung. Nach § 36e EEG erlischt der Zuschlag nach 36 Monaten, maximal 54 Monate mit Verlängerung. Die Vergütung wird per Ausschreibung ermittelt und sinkt: von 7,34 ct/kWh (Feb 2024) auf 6,15 ct/kWh (Mai 2025). Seit Februar 2025 entfällt die Vergütung bei negativen Börsenpreisen bereits ab der ersten Viertelstunde (§51 EEG), der Vergütungszeitraum wird im Gegenzug verlängert (§51a EEG)."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Was bekommt Nottuln von den Windrädern?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Nottuln profitiert von Windrädern im Gemeindegebiet: Die Stadtwerke Münster vereinbaren mit der Standortgemeinde eine abweichende Gewerbesteuer-Zerlegung (§33 GewStG), damit die Wertschöpfung am Anlagenstandort anfällt. Zusätzlich erhalten betroffene Gemeinden im 2,5-km-Radius eine EEG-Beteiligung von 0,2 ct/kWh (§6 EEG), verteilt nach Flächenanteil. Allein aus Stockum (6 von 23 Anlagen): sechsstelliger Betrag/Jahr. Neu: Die Gemeinde hat die 'Nottuln.Wind GmbH' gegründet (Februar 2026). Bürger können sich ab 500 EUR finanziell beteiligen (BürgEnG NRW)."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Ist das Genehmigungsverfahren rechtmäßig?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Ja. Der Kreis Coesfeld hat in einer offiziellen Stellungnahme bestätigt, dass das Verfahren rechtmäßig ist. Die bisherigen Vorbescheide prüfen nur die grundsätzliche planungsrechtliche Zulässigkeit. Das vollständige Genehmigungsverfahren mit Artenschutz, Lärmschutz und Umweltverträglichkeitsprüfung steht noch aus und wird 2026 erwartet."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Warum fordern manche einen 2-km-Abstand?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Die Forderung nach 2 km klingt einleuchtend, hat aber keine wissenschaftliche Grundlage. Was Anwohner tatsächlich schützt, sind Immissionsgrenzwerte: je nach Gebietstyp 35-45 dB(A) nachts (TA Lärm), max. 8h Schattenwurf pro Jahr. Im ländlichen Außenbereich gelten meist 45 dB(A). Der 1000m-Mindestabstand in NRW wurde im August 2023 abgeschafft."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Töten Windräder viele Vögel?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Windräder töten in Deutschland etwa 100.000 Vögel pro Jahr (<0,1% aller Vogeltode). Zum Vergleich: Glasscheiben töten 100-115 Millionen, Katzen 20-100 Millionen, Straßenverkehr 70 Millionen Vögel jährlich. Für Greifvögel wie den Rotmilan ist die Situation differenzierter."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Was ist mit dem Rotmilan?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Der Rotmilan fliegt beim Suchflug im Mittel etwa 40m hoch. Bei 266m-Anlagen liegt die Rotorunterkante bei ~96m – meist fliegt er unterhalb. Während der Balzzeit fliegen 18-29% der Flüge in Rotorhöhe. Schutzmaßnahmen: 1.500m Mindestabstand zu Horsten, automatische Abschaltsysteme. Eine europäische Langzeitstudie (Skrabal et al. 2025) zeigt: Je höher der Rotor-Boden-Abstand, desto weniger Kollisionen. Das EU-Projekt LIFE EUROKITE erfasst Todesursachen besenderter Rotmilane: In Deutschland (n=121) machen WEA-Kollisionen etwa 8% aus – hinter Fressfeinden (41%), Schienenverkehr (12%) und Straßenverkehr (10%). WEA sind ein relevanter, aber nicht der größte Faktor (Zwischenergebnisse)."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Sind Fledermäuse durch Windräder gefährdet?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "95% aller Fledermausflüge finden unter 144m statt, die meisten Arten jagen unter 40m. Moderne Windräder werden bei niedrigen Windgeschwindigkeiten und hoher Fledermausaktivität abgeschaltet. Bei Anlagen mit Betriebssteuerung wurden kaum noch Schlagopfer gefunden – bei nur 1-4% Ertragsverlust."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Stören Windräder Zugvögel wie Kraniche und Gänse?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Kraniche fliegen über Deutschland typischerweise auf 50-250m Höhe (NABU). Der Rotorbereich einer 266m-Anlage liegt bei 96-266m – Flughöhe und Rotorbereich überschneiden sich. Trotzdem meiden Zugvögel Windräder aktiv: Seit 2002 wurden in Deutschland 54 Kranich-Schlagopfer dokumentiert (Vogelschutzwarte Brandenburg) – bei Hunderttausenden Kranichen auf dem Zugweg. Die Behörde stuft die Kollisionsgefährdung als 'sehr gering' ein. Bei Wildgänsen: 4 Blässgans-Funde deutschlandweit. Eine Studie der Uni Glasgow (Masden et al. 2009) berechnete die Energiekosten eines Umwegs: 0,04% der Zugstrecke – energetisch nicht messbar. Die Hauptgefährdung liegt nicht in Kollisionen, sondern im möglichen Lebensraumverlust: Gänse meiden Rastflächen im Umkreis von 200-600m um Windräder. Deshalb ist die Standortwahl entscheidend."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Wie viel Schatten werfen Windräder?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Die gesetzlichen Grenzwerte (LAI-Hinweise) erlauben maximal 30 Stunden astronomisch möglichen Schattenwurf pro Jahr und 30 Minuten pro Tag. Durch Abschaltautomatik wird die tatsächliche Beschattung auf maximal 8 Stunden pro Jahr begrenzt. Das entspricht weniger als 1 Minute pro Tag im Durchschnitt."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Ist Eiswurf von Windrädern gefährlich?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Bei Frost kann sich Eis an den Rotorblättern bilden und beim Abtauen herabfallen oder bei drehendem Rotor abgeworfen werden. Moderne Anlagen haben Eiserkennungssysteme, die die Anlage bei Eisansatz automatisch abschalten. Der NRW-Windenergie-Erlass schreibt einen Sicherheitsabstand von 1,5 x (Nabenhöhe + Rotordurchmesser) zu Verkehrswegen und Gebäuden vor – bei einer 266m-Anlage ca. 530m. In Deutschland ist trotz über 30.000 Windrädern und mehr als 100.000 kumulierten Anlagenbetriebsjahren kein einziger Personenschaden durch Eiswurf bekannt."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Wirken Windräder optisch bedrängend?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Seit 2023 regelt §249 Abs. 10 BauGB: Ab einem Abstand von 2x der Anlagenhöhe (2H) steht die optisch bedrängende Wirkung einem Windrad in der Regel nicht entgegen. Bei einer 266m-Anlage wären das 532m – die geplanten Anlagen in Stockum stehen deutlich weiter weg. Nur in atypischen Konstellationen kann bei Einhaltung des 2H-Abstands noch eine bedrängende Wirkung vorliegen. Das OVG NRW legt dafür einen strengen Maßstab an. Die bloße Sichtbarkeit eines Windrads ist kein Ablehnungsgrund."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Brauchen wir wirklich mehr Windkraft?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Ja. 2024 stammten 59% des deutschen Stroms aus erneuerbaren Quellen, 41% noch aus fossilen. Das Klimaziel bis 2030: 80% aus heimischer Erzeugung (EEG 2023). Manchmal heißt es, Erneuerbare deckten nur 22% des Energiebedarfs. Diese Zahl bezieht sich auf den gesamten Endenergieverbrauch (Strom + Wärme + Verkehr). Windräder erzeugen Strom - und dort stieg der EE-Anteil von 46% (2020) auf 59% (2024). Dass Wärme (18% EE) und Verkehr (7% EE) hinterherhinken, liegt nicht an zu vielen Windrädern, sondern an zu wenig Wärmepumpen und E-Autos."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Warum nicht an der Autobahn bauen?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Rechtlich ist es möglich: Nach § 9 Bundesfernstraßengesetz gilt nur ein 40m-Bauverbot direkt neben Autobahnen. Das OVG Berlin-Brandenburg hat 2024 eine Anlage mit nur 110m Abstand genehmigt. Aber: Die Flächenverfügbarkeit entscheidet – Grundstückseigentümer müssen ihre Flächen anbieten. Die geplanten Standorte wurden im Regionalplan nach Eignungskriterien ausgewählt und von den Eigentümern bereitgestellt."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Warum bauen die Stadtwerke Münster nicht in Münster?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Sie bauen beides. Im Stadtgebiet Münster stehen bereits 33-34 Windräder (Amelsbüren, Roxel, Nienberge, St. Mauritz, Wolbeck). Die Stadtwerke betreiben 21 eigene Anlagen zwischen Borkum und dem Münsterland, darunter in Roxel und Amelsbüren. Weitere genehmigte Projekte: Sendenhorst (6 WEA, 2028), Dülmen (5 WEA, 2027), Warendorf-Milte (4 WEA, 2028). In Nottuln sind die Stadtwerke nur einer von mehreren Betreibern – auch Bürgerwind Nottuln-Gladbeck, Bürgerwind Roruper Berg und andere bauen dort."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Warum hat Nottuln den Flächennutzungsplan aufgehoben?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Die 45. FNP-Änderung (2004) mit zwei Konzentrationszonen war laut BVerwG (2020) wegen eines Bekanntmachungsmangels nie wirksam in Kraft getreten. Gleichzeitig schaffte das Wind-an-Land-Gesetz (2022) die Steuerung über Konzentrationszonen ab. Der Rat beschloss deshalb die 86. FNP-Änderung (Aufhebung): Aufstellungsbeschluss am 21.06.2022 (18:5:3), einstimmig im Ausschuss Planen und Bauen am 20.06.2023 (12:0:0), Feststellungsbeschluss am 19.09.2023 (22:5:1). Rechtskraft seit 09.11.2023. Das Moratorium (§36a LPlG NRW) trat erst am 15.02.2025 in Kraft – also über ein Jahr nach der FNP-Aufhebung."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Kosten Erneuerbare 3 Milliarden Euro?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Die oft zitierten 2,8 Milliarden Euro (2024) sind die Gesamtkosten für Netzengpassmanagement - nicht nur für Erneuerbare. Davon entfielen 554 Mio. Euro (20%) auf EE-Abregelung, 80% auf konventionelle Kraftwerke. Pro Kopf sind das etwa 7 Euro im Jahr für EE-Entschädigungen. Diese Kosten werden über Netzentgelte auf der Stromrechnung bezahlt, nicht über Steuern. Der Trend ist rückläufig: von 4,2 Mrd. (2022) über 3,3 Mrd. (2023) auf 2,8 Mrd. Euro (2024). 96,5% des erneuerbaren Stroms kommen beim Verbraucher an. Und das Netz ist stabil: 2024 lag die durchschnittliche Stromunterbrechung bei 11,7 Minuten pro Jahr. Das deutsche Stromnetz gehört laut Bundesnetzagentur zu den zuverlässigsten in Europa."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Sind Windräder umweltschädlich durch Öl, Mikroplastik oder PFAS?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Diese Behauptungen werden übertrieben dargestellt. Getriebeöle in Windrädern sind als WGK 1 (schwach wassergefährdend) eingestuft – nicht als 'hochgiftig'. Gesetzlich vorgeschrieben sind Auffangwannen und regelmäßige Inspektionen. Der Mikrofaserabrieb an Onshore-Anlagen beträgt laut Peer-Review-Studie der TU Dänemark (2024) maximal 0,15 kg pro Anlage und Jahr – die in Anti-Windkraft-Kreisen kursierenden '50-150 kg' stammen nicht aus wissenschaftlichen Quellen. PFAS sind in Rotorblattbeschichtungen enthalten, aber kein windkraftspezifisches Problem: Die Hauptquellen sind Kältemittel, Löschmittel und Textilien."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Ist Deutschland mit der Energiewende auf einem Sonderweg?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Nein. Beim EE-Anteil am Bruttostromverbrauch liegt Deutschland mit 54,1% (Eurostat 2024) über dem EU-Schnitt von 47,5%. Dänemark liegt bei 79,7%, Portugal bei 65,8%, Spanien bei 59,7%. 16 von 19 EU-Ländern haben ihre Windausbauziele erhöht. Die EU hat mit Richtlinie 2023/2413 ein bindendes Ziel von 42,5% EE bis 2030 beschlossen. Global wurden 2024 rund 585 GW neue EE-Kapazität installiert - das sind 92,5% aller neuen Stromerzeugungskapazitäten weltweit (IRENA). China allein installierte 277 GW Solar und 80 GW Wind."
-                }
-            }
-        ]
-    }`;
 ---
 
-<Default
+<Default showProgressBar
   title={meta.title}
   description={meta.description}
   ogTitle={meta.ogTitle}
@@ -193,422 +571,84 @@ const faqSchemaRaw = `    {
 >
   <Fragment slot="head-extras">
     <meta name="keywords" content="Windkraft FAQ, Windenergie Fragen, Nottuln, Infraschall Windrad, Rotmilan Windkraft, Fledermäuse Windenergie, Immobilienwerte Windrad, EEG Vergütung" />
-    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="FAQ – Windkraft Nottuln" />
-    <meta name="twitter:description" content="18 Fragen & Antworten zu Windkraft: Infraschall, Rotmilan, Artenschutz, Netzkosten, Sonderweg – faktenbasiert." />
-    <meta property="og:site_name" content="Windkraft Nottuln" />
-    <script type="application/ld+json" set:html={faqSchemaRaw} />
+    <meta name="twitter:description" content={meta.ogDescription} />
+    <script type="application/ld+json" set:html={faqSchemaJson} />
   </Fragment>
 
+  <article class="reader faq">
+    <h1>Häufige Fragen</h1>
+    <p class="stamp">{n} Antworten · Stand: {STAND}, ergänzt bis 21.12.2026</p>
+    <Chapters items={allItems.map(it=>[it.id,it.nav])} />
+    {groups.map((g) => (
+      <section class="faq-group" aria-labelledby={`gruppe-${g.id}`}>
+        <h2 class="faq-group__title" id={`gruppe-${g.id}`}>{g.title}</h2>
+        {g.items.map((it) => (
+          <div class="faq-item" id={it.id}>
+            <h3 class="faq-question"><a class="titel-link" id={'frage-'+it.id} href={'#'+it.id}>{it.q}</a></h3>
+            <details>
+              <summary aria-labelledby={'mehr-'+it.id+' frage-'+it.id} aria-describedby={'kurz-'+it.id}>
+                <span class="faq-short" id={'kurz-'+it.id}>{it.short}</span>
+                <span class="faq-more" id={'mehr-'+it.id}>Erklärung und Quellen</span>
+              </summary>
+              <div class="faq-answer">
+                {it.id==='schatten' && <ShadowExample />}
+                {it.id==='rotmilan' && <KiteDistances />}
+                <Fragment set:html={it.body} />
+                <p class="faq-source">
+                  Quellen:{' '}
+                  {it.sources.map(([label, href], i) => (
+                    <Fragment>
+                      {i > 0 && ' · '}
+                      <a href={href} target="_blank" rel="noopener">{label}<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
+                    </Fragment>
+                  ))}
+                </p>
+              </div>
+            </details>
+          </div>
+        ))}
+      </section>
+    ))}
+    <p class="stamp">Ergänzt am 17.12.2026: Schatten, Nachtlicht, Hauswert, Infraschall, Artenschutz, Öl, Abrieb, Recycling, Stromkosten, Netze, Importe, CO₂, Ländervergleich, Förderung, Flächenplanung und Beteiligung. Am 18.12.2026 kamen Beispiele zum Sonnenstand und zum Rotmilan, Angaben zu Schall, Eis, Zugvögeln und Fledermäusen sowie Vergleiche zu Abrieb und Stromkosten hinzu. Am 21.12.2026 habe ich die Münsteraner Prüfbereiche, PFAS-Tests, Energieimporte und den Kostenvergleich ergänzt.</p>
+    <p class="faq-note">
+      Fehlt eine Frage oder stimmt etwas nicht? <a href="mailto:kontakt@windkraft-nottuln.de">Schreib mir</a>.
+    </p>
+  </article>
 
-    <main class="content">
-        <div class="container">
-            <div class="content__header">
-                <h1>Häufige Fragen</h1>
-                <p>Antworten auf die wichtigsten Fragen zu Windkraft in Nottuln – mit Quellen belegt.</p>
-            </div>
-
-            <div class="quick-links">
-                <span style="color: var(--color-text-muted); font-size: 0.875rem; padding: var(--space-xs) 0;">Direkt zu:</span>
-                <a href="#infraschall">Infraschall</a>
-                <a href="#stillstand">Stillstand</a>
-                <a href="#hauswert">Hauswert</a>
-                <a href="#eeg-verguetung">EEG-Vergütung</a>
-                <a href="#einnahmen">Einnahmen</a>
-                <a href="#verfahren">Verfahren</a>
-                <a href="#fnp">FNP</a>
-                <a href="#abstand">Abstand</a>
-                <a href="#voegel">Vögel</a>
-                <a href="#rotmilan">Rotmilan</a>
-                <a href="#fledermaeuse">Fledermäuse</a>
-                <a href="#zugvoegel">Zugvögel</a>
-                <a href="#schatten">Schatten</a>
-                <a href="#bedarf">Bedarf</a>
-                <a href="#standort">Standort</a>
-                <a href="#muenster">Münster</a>
-                <a href="#redispatch-kosten">Netzkosten</a>
-                <a href="#sonderweg">Sonderweg</a>
-            </div>
-
-            <div class="content__body">
-                <details class="faq-item" id="infraschall">
-                    <summary class="faq-question">Macht Infraschall von Windrädern krank?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Nach aktuellem wissenschaftlichen Stand: Nein.</strong> Das Umweltbundesamt und die Universität Bayreuth finden keine Belege für Gesundheitsschäden durch Infraschall von Windenergieanlagen.</p>
-                        <p>Zum Vergleich: <strong>3,5 Stunden Autofahrt</strong> setzen Sie mehr Infraschall aus als <strong>27 Jahre Aufenthalt</strong> in 300m Nähe zu einem Windrad. Der Infraschall von Windrädern liegt deutlich unter der menschlichen Wahrnehmungsschwelle.</p>
-                        <p><strong>Was ist mit der „Mainzer Studie"?</strong> In Leserbriefen und Mails wird seit Mai 2026 wiederholt eine „Studie der Universitätsmedizin Mainz" zitiert (Vahl/Dietz), die ein massiv erhöhtes Herz-Kreislauf-Risiko in Wind-Kommunen belege. Bei der Quelle handelt es sich um ein <strong>Kongressposter</strong> beim DGIM-Internistenkongress April 2026, kein peer-reviewtes Paper. Es wurde <strong>kein Infraschall gemessen</strong> und <strong>kein Mensch untersucht</strong> - die Autoren haben Diagnose-Codes aus Kassenarzt-Abrechnungen für vier Gemeinden im Kreis Paderborn verglichen. Hauptautor Prof. em. Vahl ist seit 2020 emeritiert; seine frühere Studie zum Thema (Chaban et al. 2021) wurde 2022 in derselben Fachzeitschrift methodisch widerlegt (Müller et al.). Eine peer-reviewte Kohortenstudie aus den Niederlanden mit <strong>350.000 bis 560.000 Personen</strong> über zehn Jahre (Baliatsas et al. 2025) findet wörtlich „lack of consistent and significant associations" zwischen Windrad-Nähe und Gesundheitsproblemen. <a href="/dokumentation/faktencheck-vahl-mainz-2026.html" style="color: var(--color-primary); font-weight: 600;">→ Ausführlicher Faktencheck zur „Mainzer Studie"</a></p>
-                        <p>Eine aktuelle Studie (Mattsson et al. 2026, online seit November 2025, Uppsala) wird oft falsch zitiert. Es ist eine <strong>Simulations- und Messstudie zur Ausbreitung</strong> von Infraschall, keine Gesundheitsstudie. Sie zeigt zweierlei: Moderne große Anlagen erzeugen mehr Infraschall als ältere, kleinere, und dieser ist über mehrere Kilometer noch <strong>messbar</strong>. Die an Wohnhäusern gemessenen Pegel liegen bei rund <strong>90 bis 99 dB(Z) bei 1 Hz</strong> (ein atmosphärischer Ausreißer bei 112 dB). Zur Einordnung: Die Hörschwelle liegt bei 1 Hz bei rund <strong>130 dB(Z)</strong> (Møller/Pedersen 2004), körperliche Wahrnehmung beginnt erst darüber. Die gemessenen Werte liegen also klar unter der Wahrnehmungsschwelle. Die Studie schreibt selbst, es sei "premature to draw definitive conclusions regarding the health effects of wind turbine infrasound" - sie trifft also gerade keine Gesundheitsaussage. Anti-Windkraft-Gruppen machen aus "weiter messbar" trotzdem einen "Schädigungsradius". Messbar heißt nicht wahrnehmbar und erst recht nicht schädlich.</p>
-                        <p>Ein <strong>Review von 400+ Studien</strong> (McKenna et al. 2025, <em>Joule</em>) stuft Lärm- und Gesundheitseffekte von Windkraft als "not substantial" ein. Bisher hat keine peer-reviewte Studie Gesundheitsschäden durch Infraschall von Windkraftanlagen nachgewiesen - auch nicht eine australische Doppelblindstudie (Marshall et al. 2023), bei der Probanden 72 Stunden lang Infraschall bei ~90 dB ausgesetzt wurden.</p>
-                        <p><strong>Was Anwohner tatsächlich hören</strong>, ist nicht Infraschall, sondern das rhythmische "Wusch"-Geräusch im hörbaren Bereich - die sogenannte Amplitudenmodulation. Eine finnische Laborstudie (Maijala et al. 2021) zeigte: Probanden konnten Infraschall von Windturbinen nicht erkennen, und er hatte keinen Einfluss auf ihr Belästigungsempfinden. Die hörbare Amplitudenmodulation dagegen schon. Auch eine UBA-Feldstudie an fünf deutschen Windparks (2022) bestätigt: Die Belästigung korreliert mit hörbaren Geräuschmerkmalen, nicht mit Infraschall.</p>
-                        <p>Geschürte Angst vor Infraschall ist dabei nicht harmlos: Allein die Erwartung, krank zu werden, kann echte Beschwerden auslösen, auch ohne physikalische Ursache. Dasselbe Muster ist bei der Angst vor WLAN- und Mobilfunkstrahlung belegt. <a href="/betroffenheit/" style="color: var(--color-primary); font-weight: 600;">→ Mehr dazu: Betroffenheit ernst nehmen</a></p>
-                        <p class="faq-source">Quellen: <a href="https://www.bayceer.uni-bayreuth.de/infraschall/" target="_blank" rel="noopener">Uni Bayreuth</a>, <a href="https://www.umweltbundesamt.de/themen/laerm/nachbarschaftslaerm-laerm-von-anlagen/laerm-von-windenergieanlagen" target="_blank" rel="noopener">Umweltbundesamt</a>, <a href="https://doi.org/10.1016/j.apacoust.2025.111156" target="_blank" rel="noopener">Mattsson et al. 2026</a>, <a href="https://doi.org/10.1016/j.joule.2024.11.016" target="_blank" rel="noopener">McKenna et al. 2025</a>, <a href="https://doi.org/10.1289/EHP10757" target="_blank" rel="noopener">Marshall et al. 2023</a>, <a href="https://doi.org/10.1016/j.rser.2025.115642" target="_blank" rel="noopener">Baliatsas et al. 2025</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9703817/" target="_blank" rel="noopener">Müller et al. 2022</a>, <a href="https://doi.org/10.1121/10.0003509" target="_blank" rel="noopener">Maijala et al. 2021</a>, <a href="https://www.umweltbundesamt.de/publikationen/geraeuschwirkungen-bei-der-nutzung-von-windenergie" target="_blank" rel="noopener">UBA TEXTE 69/2022</a>, <a href="https://doi.org/10.1016/j.jpsychores.2012.12.002" target="_blank" rel="noopener">Witthöft &amp; Rubin 2013</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="stillstand">
-                    <summary class="faq-question">Warum stehen Windräder manchmal still?</summary>
-                    <div class="faq-answer">
-                        <p>Windräder drehen sich nicht 24/7, weil Wind nicht konstant weht – <strong>das ist normal, nicht Verschwendung</strong>.</p>
-                        <p>Onshore-Anlagen erreichen je nach Standort und Generation <strong>1.800–3.200 <span class="tooltip" tabindex="0">Volllaststunden<span class="tooltip-content">Rechnerische Stunden pro Jahr, in denen eine Anlage mit voller Leistung laufen müsste, um die tatsächliche Jahresproduktion zu erreichen.</span></span></strong> pro Jahr (Fraunhofer ISE). Moderne Anlagen der 250m-Klasse erzielen im Schnitt bereits rund <strong>2.500 Stunden</strong> – deutlich mehr als der Flottendurchschnitt aller ~28.700 Anlagen, der alte Kleinanlagen einschließt. Technische Verfügbarkeit: <strong>98%</strong>. Nur <strong>3,5%</strong> der erneuerbaren Energie wird wegen Netzengpässen abgeregelt (9,4 TWh in 2024). Das bedeutet: <strong>96,5% werden genutzt.</strong></p>
-                        <p><strong>Entschädigung bei Abregelung:</strong> Bei Netzengpässen erhalten Betreiber 95% Entschädigung für entgangene Einnahmen – 2024 waren das <strong>554 Mio. €</strong>. Das klingt viel, ist aber &lt;1% des Strommarktwerts. Das Problem ist nicht „zu viel Wind", sondern zu langsamer Netzausbau.</p>
-                        <p><strong>Lösung in Sicht:</strong> <span class="tooltip" tabindex="0">Ultranet<span class="tooltip-content">Gleichstromleitung von NRW nach Baden-Württemberg. 2 GW Kapazität.</span></span> (2026) und <span class="tooltip" tabindex="0">SuedLink<span class="tooltip-content">Größtes deutsches Stromleitungsprojekt. Verbindet Windstrom aus dem Norden mit Verbrauchern im Süden. 4 GW Kapazität.</span></span> (2028) schaffen neue Kapazitäten.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250103_smard.html" target="_blank" rel="noopener">Bundesnetzagentur</a>, <a href="https://www.tennet.eu/de/projekte/suedlink" target="_blank" rel="noopener">SuedLink</a>, <a href="https://www.amprion.net/Netzausbau/Unsere-Projekte/Ultranet/" target="_blank" rel="noopener">Ultranet</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="hauswert">
-                    <summary class="faq-question">Sinkt mein Hauswert durch Windräder in der Nähe?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Die Studienlage zeigt ein differenziertes Bild:</strong></p>
-                        <p>Laut RWI-Studie (2019) verlieren Häuser innerhalb von <strong>1 km Entfernung</strong> durchschnittlich <strong>7%</strong> an Wert. <strong>Ältere Häuser (Baujahr vor 1950) im ländlichen Raum</strong> sind stärker betroffen - hier kann der Wertverlust <strong>bis zu 23%</strong> betragen. Ab <strong>8-9 km</strong> ist kein Effekt mehr messbar.</p>
-                        <p><strong>Aktualisierte RWI-Studie (2024):</strong> Eine neuere RWI-Studie (Heuer &amp; Sommer, 2024) mit 4 Mio. Immobilienangeboten (2009-2021) findet einen Durchschnittseffekt von <strong>1,8%</strong> in 1-2 km Entfernung. Ab 3 km kein Effekt mehr nachweisbar. Der Effekt ist bei älteren Immobilien und in weniger dicht besiedelten Gebieten größer.</p>
-                        <p><strong>US-Studie (PNAS 2024):</strong> Eine große US-Studie (Berkeley/PIK, <a href="https://www.pnas.org/doi/10.1073/pnas.2309372121" target="_blank" rel="noopener">PNAS 2024</a>) untersuchte speziell Häuser mit <strong>direktem Blick</strong> auf Windräder. Ergebnis: Der Wertverlust erreicht seinen Höhepunkt nach etwa 3 Jahren und erholt sich danach. Für <strong>seit 2017 gebaute Anlagen</strong> war kein Effekt mehr messbar.</p>
-                        <p><strong>Einordnung:</strong> Die RWI-Studie von 2019 basiert auf Daten von 2007-2015, als Anlagen 100-150m hoch waren. Beide RWI-Studien werten Verkaufsangebote auf ImmoScout24 aus, also Angebotspreise; die aktualisierte Studie von 2024 reicht bis 2021 und findet niedrigere Werte. Die Meta-Analyse von Schütt (2024), die 720 Schätzungen aus 25 Studien publikationsbias-korrigiert zusammenfasst, kommt im Mittel auf 0,68% bei rund 3 km.</p>
-                        <p><strong>Rechtliche Lage:</strong> Wertminderungen bilden nach ständiger Rechtsprechung <strong>für sich genommen keinen Maßstab</strong> für die Zulässigkeit eines Vorhabens (<a href="https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BVerwG&Datum=26.09.1991&Aktenzeichen=4%20C%205/87" target="_blank" rel="noopener">BVerwG, 4 C 5/87</a>). Ein Abwehranspruch besteht nur, wenn die Wertminderung Folge einer unzumutbaren Nutzungsbeeinträchtigung ist (<a href="https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BVerwG&Datum=23.08.1996&Aktenzeichen=4%20C%2013/94" target="_blank" rel="noopener">BVerwG, 4 C 13/94</a>). Im Außenbereich muss mit privilegierten Vorhaben wie Windrädern gerechnet werden.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.rwi-essen.de/presse/wissenschaftskommunikation/pressemitteilungen/detail/windraeder-lassen-immobilienpreise-sinken" target="_blank" rel="noopener">RWI Essen (2019)</a>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4918064" target="_blank" rel="noopener">RWI/Heuer &amp; Sommer (2024)</a>, <a href="https://www.pnas.org/doi/10.1073/pnas.2309372121" target="_blank" rel="noopener">PNAS (2024)</a>, <a href="https://dejure.org/dienste/vernetzung/rechtsprechung?Gericht=BVerwG&Datum=26.09.1991&Aktenzeichen=4%20C%205/87" target="_blank" rel="noopener">BVerwG 4 C 5/87</a> | <a href="/hauswert/">Interaktive Karte: Gebäudealter in Stockum</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="eeg-verguetung">
-                    <summary class="faq-question">Bekommen Windräder Förderung, auch wenn sie nicht laufen?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Nein.</strong> Die <span class="tooltip" tabindex="0">EEG-Vergütung<span class="tooltip-content">Vergütung nach dem Erneuerbare-Energien-Gesetz. Gibt es ausschließlich für tatsächlich eingespeisten Strom.</span></span> gibt es <strong>ausschließlich für tatsächlich eingespeisten Strom</strong>. Ohne Netzanschluss und Einspeisung gibt es keine Vergütung.</p>
-                        <p><strong>Rechtslage nach § 36e EEG:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li>Der Zuschlag für eine Windkraftanlage erlischt <strong>36 Monate</strong> nach Erteilung, wenn die Anlage nicht in Betrieb genommen wurde</li>
-                            <li>Verlängerung nur bei Klagen oder Insolvenz möglich, maximal <strong>18 Monate</strong> zusätzlich</li>
-                            <li>Maximale Frist also: <strong>54 Monate</strong> (4,5 Jahre) – danach erlischt der Zuschlag</li>
-                        </ul>
-                        <p><strong>Was ist mit Entschädigungen?</strong> Bei „Abregelung" (Einspeisemanagement) erhalten <em>angeschlossene</em> Anlagen 95% der entgangenen Einnahmen. Das betrifft aber nur Anlagen, die bereits am Netz sind und wegen Netzengpässen vorübergehend heruntergefahren werden – etwas völlig anderes als „Förderung ohne Netzanschluss".</p>
-                        <p><strong>Wie hoch ist die Vergütung?</strong> Die <span class="tooltip" tabindex="0">EEG<span class="tooltip-content">Erneuerbare-Energien-Gesetz – regelt die Förderung erneuerbarer Energien in Deutschland.</span></span>-Vergütung wird per Ausschreibung ermittelt – Betreiber bieten um den niedrigsten Preis. Der Höchstwert liegt bei 7,35 ct/kWh, aber die tatsächlichen Zuschläge sind deutlich niedriger und sinken: <strong>7,34 ct</strong> (Feb 2024) → <strong>7,15 ct</strong> (Nov 2024) → <strong>7,00 ct</strong> (Feb 2025) → <strong>6,15 ct</strong> (Mai 2025). Bei negativen Strompreisen über 4 Stunden erhalten Betreiber zudem <strong>keine Vergütung</strong> (§51 EEG).</p>
-                        <p class="faq-source">Quellen: <a href="https://www.gesetze-im-internet.de/eeg_2014/__36e.html" target="_blank" rel="noopener">§36e EEG</a>, <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/BeendeteAusschreibungen/2025/GT1022025/artikel.html" target="_blank" rel="noopener">BNetzA Ausschreibungsergebnisse</a>, <a href="https://www.next-kraftwerke.de/wissen/einspeisemanagement" target="_blank" rel="noopener">Einspeisemanagement erklärt</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="einnahmen">
-                    <summary class="faq-question">Was bekommt Nottuln von den Windrädern?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Nottuln profitiert von Windrädern im Gemeindegebiet:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li><strong>Gewerbesteuer:</strong> Bei klassischen Projektgesellschaften zerlegt §29 GewStG die Gewerbesteuer zu 90% nach installierter Leistung an die Standortgemeinde. Bei integrierten Stadtwerke-Konzernen kann das Ergebnis allerdings durch Verluste aus anderen Bereichen aufgezehrt werden. Stadtwerke Münster planen daher für Nottuln eine abweichende Zerlegung nach §33 GewStG – so bereits beim Windpark Südlohn-Venn praktiziert. Die Vereinbarung wird jährlich neu festgesetzt und setzt einen positiven Konzern-Gewerbeertrag voraus. Details: <a href="/buergerbeteiligung/">Bürgerbeteiligung am Windpark</a>.</li>
-                            <li><strong>EEG-Beteiligung</strong> von 0,2 ct/kWh (§6 EEG), verteilt nach Flächenanteil im 2,5-km-Radius an betroffene Gemeinden. Allein aus Stockum (6 von 23 Anlagen): sechsstelliger Betrag/Jahr</li>
-                            <li><strong>Bürgerbeteiligung</strong> ab 500€, max. 25.000€ pro Person, 10 Jahre Laufzeit (BürgEnG NRW, gilt für neue Anlagen ab 2024)</li>
-                        </ul>
-                        <p style="margin: var(--space-sm) 0;"><strong>Dreistufiges Sicherheitsnetz</strong> (BürgEnG NRW, für neue Anlagen): Kommt keine freie Vereinbarung zustande, greift die Ersatzbeteiligung (0,2 ct/kWh + Nachrangdarlehen). Verweigert der Betreiber auch das, droht eine Ausgleichsabgabe von <strong>0,8 ct/kWh</strong> - das Vierfache. Die Gelder sind zweckgebunden. <a href="/gesetze/#beteiligung-finanziell" style="color: var(--color-primary);">→ Details auf der Gesetze-Seite</a></p>
-                        <p style="margin: var(--space-sm) 0;"><strong>Neu:</strong> Die Gemeinde hat im Februar 2026 die <strong>„Nottuln.Wind GmbH"</strong> gegründet (Ratsbeschluss 26:4). Erstes Projekt: <strong>Bürgerbeteiligung Windpark Roruper Berg</strong> (3 Nordex-Anlagen). Seit dem 9. März 2026 können Nottulner über <a href="https://beteiligung.nottuln.de" target="_blank" rel="noopener" style="color: var(--color-primary);">beteiligung.nottuln.de</a> investieren: 500-25.000 EUR als Nachrangdarlehen, <strong>5% Zinsen p.a.</strong>, Laufzeit bis 2036. Gesamtvolumen: 1 Mio. EUR. Kontakt: <a href="mailto:buergerwind@nottuln.de">buergerwind@nottuln.de</a></p>
-                        <p style="font-size: 0.9375rem; color: var(--color-text-muted); margin-bottom: var(--space-sm);"><strong>Betreiber in Nottuln:</strong> Stadtwerke Münster, Bürgerwind Nottuln-Gladbeck, Bürgerwind Roruper Berg u.a. Alle zahlen nach §6 EEG an die betroffenen Gemeinden im 2,5-km-Umkreis.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.gesetze-im-internet.de/gewstg/__33.html" target="_blank" rel="noopener">§33 GewStG</a>, <a href="https://www.gesetze-im-internet.de/gewstg/__29.html" target="_blank" rel="noopener">§29 GewStG</a>, <a href="https://www.gesetze-im-internet.de/eeg_2014/__6.html" target="_blank" rel="noopener">§6 EEG</a>, <a href="https://www.stadtwerke-muenster.de/unternehmen/muenster-wird-gruen/energiewende/windenergie/nottuln" target="_blank" rel="noopener">Stadtwerke Münster</a>, <a href="https://www.nottuln.de/sessionnet/sessionnetbi/vo0050.php?__kvonr=2006033526" target="_blank" rel="noopener">Gemeinde Nottuln (SessionNet)</a>, <a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln" target="_blank" rel="noopener">nottuln.de/windenergie</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="verfahren">
-                    <summary class="faq-question">Ist das Genehmigungsverfahren rechtmäßig?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Ja.</strong> Der Kreis Coesfeld hat in einer offiziellen Stellungnahme bestätigt, dass die Vorbescheide auf Grundlage der damals geltenden Rechtslage rechtmäßig erteilt wurden.</p>
-                        <p>Wichtig: <strong>Vorbescheide sind keine Baugenehmigungen.</strong> Sie klären vorab die grundsätzliche planungsrechtliche Zulässigkeit eines Standorts. Nach §9 BImSchG ist die Behörde im Regelfall zur positiven Bescheidung verpflichtet, wenn alle Voraussetzungen erfüllt sind (Soll-Vorschrift). Das vollständige Genehmigungsverfahren mit <strong>Artenschutz, Lärmschutz und Umweltverträglichkeitsprüfung</strong> steht noch aus und wird 2026 erwartet.</p>
-                        <p><strong>Wie umfangreich ist das Verfahren?</strong> Das BImSchG-Genehmigungsverfahren für Windräder umfasst: Schallgutachten, Schattenwurfprognose, Artenschutz-Kartierungen (mindestens 1 Jahr Feldarbeit), Turbulenzgutachten, Brandschutzkonzept, Standsicherheitsnachweis und ggf. UVP. Mehrere Fachbehörden werden beteiligt (Naturschutz, Immissionsschutz, Bauordnung, Luftfahrt, Forst, Wasser, Denkmalschutz). Die Öffentlichkeit hat 1 Monat Einsicht und 2 Wochen Einwendungsfrist. Es ist eine <strong>gebundene Entscheidung</strong>: Die Behörde muss genehmigen, wenn alle Voraussetzungen erfüllt sind - sie hat kein Ermessen, Genehmigungen aus politischen Gründen zu verweigern (<a href="https://www.gesetze-im-internet.de/bimschg/__6.html" target="_blank" rel="noopener">§6 Abs. 1 BImSchG</a>).</p>
-                        <p style="font-size: 0.9375rem; color: var(--color-text-muted);">Die rechtlichen Grundlagen - von §9 BImSchG über §36a LPlG NRW bis zum Regionalplan - werden auf der <a href="/gesetze/#vorbescheid" style="color: var(--color-primary);">Gesetze-Seite</a> ausführlich erklärt.</p>
-                        <p class="faq-source">Quelle: <a href="https://www.kreis-coesfeld.de/aktuelles/pressemeldungen/details/news-stellungnahme-des-kreises-coesfeld-zu-in-der-gemeinde-nottuln-in-umlauf-befindlichen-flugblaettern" target="_blank" rel="noopener">Kreis Coesfeld</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="fnp">
-                    <summary class="faq-question">Warum hat Nottuln den Flächennutzungsplan aufgehoben?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Weil die alte Planung rechtlich unwirksam war und das Bundesrecht sich geändert hat.</strong></p>
-                        <p>Die 45. <span class="tooltip" tabindex="0">FNP<span class="tooltip-content">Flächennutzungsplan – legt fest, welche Flächen einer Gemeinde wie genutzt werden dürfen (Wohnen, Gewerbe, Landwirtschaft, Windenergie etc.).</span></span>-Änderung (2004) wies zwei Konzentrationszonen für Windenergie aus (Buxtrup/Horst und Hastehausen). Das <span class="tooltip" tabindex="0">BVerwG<span class="tooltip-content">Bundesverwaltungsgericht – höchstes deutsches Verwaltungsgericht.</span></span> stellte 2020 fest: Diese Änderung war <strong>wegen eines Bekanntmachungsmangels nie wirksam</strong> in Kraft getreten.</p>
-                        <p>Gleichzeitig schaffte das <strong>Wind-an-Land-Gesetz</strong> (Juli 2022) die Steuerung über Konzentrationszonen nach §35 Abs. 3 Satz 3 BauGB ab. Konzentrationszonen-Planungen liefen zum 01.02.2024 aus.</p>
-                        <p><strong>Der Rat hat die Aufhebung mit breiter Mehrheit beschlossen:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li>Aufstellungsbeschluss: 21.06.2022 (<strong>18:5:3</strong>)</li>
-                            <li>Ausschuss Planen und Bauen: 20.06.2023 (<strong>einstimmig 12:0:0</strong>)</li>
-                            <li>Feststellungsbeschluss: 19.09.2023 (<strong>22:5:1</strong>)</li>
-                            <li>Rechtskraft: <strong>09.11.2023</strong></li>
-                        </ul>
-                        <p>Erklärtes Ziel der Aufhebung: „Der Windenergienutzung im Gemeindegebiet mehr Raum geben." Das Moratorium nach §36a LPlG NRW trat erst am 15.02.2025 in Kraft – also <strong>über ein Jahr nach</strong> der FNP-Aufhebung.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.nottuln.de/sessionnet/sessionnetbi/vo0050.php?__kvonr=2006032995" target="_blank" rel="noopener">Vorlage 126/2023 (SessionNet)</a>, <a href="https://www.nottuln.de/fileadmin/media/PDF/Fachbereich_3/Flaechennutzungsplan_AEnderungen/86.AEnderung_FNP__zusammenfassende_Erklaerung_.pdf" target="_blank" rel="noopener">Zusammenfassende Erklärung 86. FNP-Änderung (PDF)</a>, <a href="https://www.kreis-coesfeld.de/aktuelles/pressemeldungen/details/news-stellungnahme-des-kreises-coesfeld-zu-in-der-gemeinde-nottuln-in-umlauf-befindlichen-flugblaettern" target="_blank" rel="noopener">Kreis Coesfeld</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="abstand">
-                    <summary class="faq-question">Warum fordern manche einen 2-km-Abstand?</summary>
-                    <div class="faq-answer">
-                        <p>Die Forderung klingt einleuchtend, <strong>hat aber keine wissenschaftliche Grundlage</strong>.</p>
-                        <p>Was Anwohner tatsächlich schützt, sind <strong>Immissionsgrenzwerte</strong>: je nach Gebietstyp 35-45 dB(A) nachts (TA Lärm), max. 8h Schattenwurf pro Jahr. Im ländlichen Außenbereich, wo die meisten Windräder stehen, gelten 45 dB(A). Welcher Wert für ein Grundstück gilt, ergibt sich aus dem <a href="https://www.o-sp.de/nottuln/karte" target="_blank" rel="noopener">Bebauungsplan</a>.</p>
-                        <p>Der 1000m-Mindestabstand in NRW wurde im <strong>August 2023 abgeschafft</strong>.</p>
-                        <p><strong>Sind größere Anlagen lauter?</strong> Kaum. Die Schallemission moderner 6-7 MW-Anlagen liegt bei 104-107 dB(A) mit Schallminderungstechnik (Serrations) – nur 2-3 dB(A) mehr als ältere 2-3 MW-Anlagen mit ca. 104 dB(A). Hersteller haben die Schallemission von der Leistungssteigerung entkoppelt (<a href="https://doi.org/10.1016/j.apenergy.2023.120856" target="_blank" rel="noopener">Hoen et al. 2023, Applied Energy</a>). Zudem verfügen moderne Anlagen über bis zu 16 schallreduzierte Betriebsmodi für den Nachtbetrieb.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.umweltbundesamt.de/themen/laerm/regelungen-normen/technische-anleitung-zum-schutz-gegen-laerm" target="_blank" rel="noopener">UBA: TA Lärm</a>; <a href="https://www.uvp-verbund.de/documents-ige-ng/igc_ni/69946C06-3D23-4D35-953E-864F269C9072/06_2_Schallemissionen-Leistungskurven-Schubbeiwerte_N163-6x_LKVE.pdf" target="_blank" rel="noopener">Nordex N163 Schalldaten</a>; <a href="https://doi.org/10.1016/j.apenergy.2023.120856" target="_blank" rel="noopener">Hoen et al. 2023</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="voegel">
-                    <summary class="faq-question">Töten Windräder viele Vögel?</summary>
-                    <div class="faq-answer">
-                        <p>Windräder töten in Deutschland etwa <strong>100.000 Vögel pro Jahr</strong>. Das klingt viel, ist aber im Vergleich wenig:</p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li>Glasscheiben: <strong>100-115 Millionen</strong></li>
-                            <li>Katzen: <strong>20-100 Millionen</strong></li>
-                            <li>Straßenverkehr: <strong>70 Millionen</strong></li>
-                        </ul>
-                        <p>Windkraft verursacht damit <strong>&lt;0,1%</strong> der Vogeltode. Für Greifvögel wie den Rotmilan ist die Situation differenzierter – siehe nächste Frage.</p>
-                        <p class="faq-source">Quelle: <a href="https://www.nabu.de/tiere-und-pflanzen/voegel/gefaehrdungen/24661.html" target="_blank" rel="noopener">NABU</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="rotmilan">
-                    <summary class="faq-question">Was ist mit dem Rotmilan?</summary>
-                    <div class="faq-answer">
-                        <p>Der <span class="tooltip" tabindex="0">Rotmilan<span class="tooltip-content">Greifvogel mit gegabeltem Schwanz. Deutschland beherbergt über 50% des weltweiten Bestands.</span></span> ist ein häufiges Argument gegen Windkraft. Die Wissenschaft zeigt ein differenziertes Bild:</p>
-                        <p><strong>Flughöhen:</strong> Der Rotmilan fliegt beim Suchflug (Beutesuche) im Mittel etwa <strong>40m</strong> hoch, selten über 80m. Bei einer 266m-Anlage liegt die Rotorunterkante bei etwa <strong>96m</strong> – meist fliegt er also unterhalb der Rotoren.</p>
-                        <p><strong>Aber:</strong> Während der Balzzeit fliegen Rotmilane höher. Eine Telemetriestudie zeigt: <strong>18-29% der Flüge</strong> finden dann in Rotorhöhe (80-250m) statt.</p>
-                        <p><strong>Schutzmaßnahmen:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li><strong>1.500m Mindestabstand</strong> zu Horsten (<span class="tooltip" tabindex="0">Helgoländer Papier<span class="tooltip-content">Fachliche Empfehlung der Länderarbeitsgemeinschaft der Vogelschutzwarten zu Abständen zwischen WEA und Vogellebensräumen.</span></span>)</li>
-                            <li><strong>Automatische Abschaltsysteme</strong> (<a href="https://www.identiflight.com/deutschland" target="_blank" rel="noopener">IdentiFlight</a>, <a href="https://protecbird.com/en/aves-wind-anti-collision-system/" target="_blank" rel="noopener">ProTecBird AVES Wind</a>) erkennen Greifvögel per KI-Kamera auf bis zu 1.000m und lösen automatische Abschaltung aus. In mehreren Bundesländern offiziell anerkannt.</li>
-                        </ul>
-                        <p><strong>Europäische Langzeitstudie</strong> (Skrabal et al. 2025, <em>Biological Conservation</em>, 11 Jahre, 3.000 besenderte Rotmilane): Je höher die Rotorblätter angebracht sind (<span class="tooltip" tabindex="0">Rotor-Boden-Abstand<span class="tooltip-content">Abstand zwischen dem tiefsten Punkt der Rotorblätter und dem Boden. Auch „Clearance" genannt.</span></span>), desto <em>weniger</em> Kollisionen. <strong>Aber:</strong> Größere Rotordurchmesser <em>erhöhen</em> das Risiko. Entscheidend ist nicht die Gesamthöhe, sondern das Verhältnis von Nabenhöhe zu Rotordurchmesser.</p>
-                        <p><strong>Todesursachen:</strong> Das EU-Projekt <span class="tooltip" tabindex="0">LIFE EUROKITE<span class="tooltip-content">EU-Projekt (2019–2027) zum Schutz des Rotmilans. Über 3.000 Tiere in 12 Ländern mit GPS-Sendern ausgestattet.</span></span> erfasst systematisch, woran besenderte Rotmilane sterben. Zwischenergebnisse für Deutschland (n=121): natürliche Fressfeinde (41%), Schienenverkehr (12%), Straßenverkehr (10%), WEA-Kollisionen (<strong>8%</strong>). WEA sind damit ein relevanter, aber nicht der größte Faktor. <em>(Zwischenergebnisse; peer-reviewed Publikation zur Todesursachen-Rangfolge steht noch aus.)</em></p>
-                        <p class="faq-source">Quellen: <a href="https://www.presseportal.ch/de/pm/100002863/100936241" target="_blank" rel="noopener">Skrabal et al. 2025 / Schweizer Vogelwarte</a>, <a href="https://www.topagrar.com/energie/news/erneut-bestaetigt-rotmilane-und-windraeder-vertragen-sich-9372399.html" target="_blank" rel="noopener">Biologische Station Paderborn</a>, <a href="https://www.life-eurokite.eu/en/our-birds/numbers-facts.html" target="_blank" rel="noopener">LIFE EUROKITE</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="fledermaeuse">
-                    <summary class="faq-question">Sind Fledermäuse durch Windräder gefährdet?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Flughöhen:</strong> 95% aller Fledermausflüge finden unter <strong>144m</strong> statt (Leibniz-IZW). Die meisten Arten jagen unter 40m (Baumwipfelhöhe). Bei 266m-Anlagen mit Rotorunterkante bei ~96m gibt es zwar Überschneidungen, aber die meisten bodennah fliegenden Arten sind nicht betroffen.</p>
-                        <p><strong>Wirksamer Schutz:</strong> Moderne Windräder werden bei niedrigen Windgeschwindigkeiten (&lt;8 m/s) und hoher Fledermausaktivität abgeschaltet. Bei Anlagen mit solcher <strong>Betriebssteuerung</strong> wurden in Studien kaum noch Schlagopfer gefunden.</p>
-                        <p><strong>Ertragsverlust:</strong> Nur <strong>1-4%</strong> – ein kleiner Preis für effektiven Artenschutz.</p>
-                        <p class="faq-source">Quellen: <a href="https://mecklenburg-vorpommern.nabu.de/tiere-und-pflanzen/aktionen-und-projekte/fledermauszug/21333.html" target="_blank" rel="noopener">NABU MV / Leibniz-IZW</a>, <a href="https://www.leibniz-gemeinschaft.de/ueber-uns/neues/forschungsnachrichten/forschungsnachrichten-single/newsdetails/alte-windenergieanlagen-gefaehrden-fledermaeuse" target="_blank" rel="noopener">Leibniz-Gemeinschaft</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="zugvoegel">
-                    <summary class="faq-question">Stören Windräder Zugvögel wie Kraniche und Gänse?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Flughöhe:</strong> <span class="tooltip" tabindex="0">Kraniche<span class="tooltip-content">Grus grus – Großvogel mit bis zu 2,2m Flügelspannweite. Zieht auf dem westeuropäischen Zugweg über das Münsterland.</span></span> fliegen über Deutschland typischerweise auf <strong>50–250m Höhe</strong> (NABU) – nach der Ostseeüberquerung verlieren sie an Höhe. Der <span class="tooltip" tabindex="0">Rotorbereich<span class="tooltip-content">Bei einer 266m-Anlage: Rotorunterkante ~96m, Rotoroberkante ~266m.</span></span> einer 266m-Anlage liegt bei 96–266m – Flughöhe und Rotorbereich überschneiden sich also. Über die gesamte Zugroute gemittelt liegt die Flughöhe bei <span class="tooltip" tabindex="0">~300m<span class="tooltip-content">GPS-Studie mit 7 besenderten Kranichen (kraniche.de). Kleine Stichprobe.</span></span> (kraniche.de). Bei Schlechtwetter (Nebel, tiefe Wolken) steigt das Kollisionsrisiko zusätzlich, weil die Sicht eingeschränkt ist.</p>
-                        <p><strong>Dokumentierte Kollisionen:</strong> Seit 2002 wurden in ganz Deutschland <strong>54 Kranich-Schlagopfer</strong> dokumentiert (<span class="tooltip" tabindex="0">Vogelschutzwarte Brandenburg<span class="tooltip-content">Staatliche Fachbehörde, die seit 2002 eine zentrale Schlagopferkartei für ganz Deutschland führt (Tobias Dürr).</span></span>) – bei Hunderttausenden Kranichen auf dem Zugweg und über 28.000 Windrädern. Die Behörde stuft die Kollisionsgefährdung als „sehr gering" ein. Auch bei <span class="tooltip" tabindex="0">Wildgänsen<span class="tooltip-content">Vor allem Bläss- und Saatgänse. 120.000–200.000 Blässgänse überwintern jährlich in NRW.</span></span>: <strong>4 Blässgans-Funde</strong> deutschlandweit.</p>
-                        <p><strong>Ausweichverhalten:</strong> Zugvögel meiden Windräder aktiv. Kraniche weichen einzelnen Anlagen kleinräumig aus, Gänse umfliegen ganze Windparks. Eine Studie der Uni Glasgow berechnete die Energiekosten eines Umwegs: <strong>0,04% der Zugstrecke</strong> – energetisch nicht messbar (Masden et al. 2009, <em>ICES Journal of Marine Science</em>).</p>
-                        <p><strong>Aber – Lebensraumverlust:</strong> Die Hauptgefährdung liegt nicht in Kollisionen, sondern in der Meidung von Rastflächen. Gänse meiden Nahrungsgebiete im Umkreis von <strong>200–600m</strong> um Windräder (je nach Studie und Art). Deshalb ist die <strong>Standortwahl</strong> entscheidend: Windräder sollten nicht in der Nähe wichtiger Rast- und Nahrungsgebiete stehen (Hötker et al., Michael-Otto-Institut/BfN).</p>
-                        <p><strong>Münsterland:</strong> An guten Tagen ziehen bis zu <strong>50.000 Kraniche</strong> über NRW (NABU NRW). Schutzmaßnahmen: In Norddeutschland gibt es eine ehrenamtliche „Kranich-Meldekette" (NABU) für temporäre Abschaltungen bei Massenzug. In NRW gilt ein <strong>1.000m-Ausschlussbereich</strong> um Kranich-Brutplätze.</p>
-                        <p class="faq-source">Quellen: <a href="https://lfu.brandenburg.de/sixcms/media.php/9/Dokumentation-Voegel-Windkraft.pdf" target="_blank" rel="noopener">LfU Brandenburg</a>, <a href="https://www.naturschutz-energiewende.de/fragenundantworten/189-stoerungsempfindlichkeit-kollisionsgefaehrdung-kranich-windenergieanlagen/" target="_blank" rel="noopener">KNE</a>, <a href="https://www.nabu.de/tiere-und-pflanzen/voegel/artenschutz/kranich/kranichzug-aktuell.html" target="_blank" rel="noopener">NABU</a>, <a href="https://kraniche.de/de/news-leser/wie-hoch-fliegen-kraniche-eigentlich.html" target="_blank" rel="noopener">kraniche.de</a>, <a href="https://nrw.nabu.de/tiere-und-pflanzen/voegel/vogelzug/14200.html" target="_blank" rel="noopener">NABU NRW</a>, <a href="https://academic.oup.com/icesjms/article/66/4/746/603346" target="_blank" rel="noopener">Masden et al. 2009</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="schatten">
-                    <summary class="faq-question">Wie viel Schatten werfen Windräder?</summary>
-                    <div class="faq-answer">
-                        <p>Die gesetzlichen Grenzwerte (<span class="tooltip" tabindex="0">LAI<span class="tooltip-content">Länderausschuss für Immissionsschutz – das Gremium der Bundesländer, das einheitliche Umweltschutz-Richtlinien erarbeitet.</span></span>-Hinweise) erlauben maximal <strong>30 Stunden</strong> <span class="tooltip" tabindex="0">astronomisch möglichen<span class="tooltip-content">Theoretisches Maximum: Berechnet unter der Annahme, dass die Sonne immer scheint (keine Wolken) und der Rotor immer senkrecht zur Sonne steht. In der Realität deutlich weniger.</span></span> Schattenwurf pro Jahr und <strong>30 Minuten pro Tag</strong>.</p>
-                        <p>Durch <strong>Abschaltautomatik</strong> wird die tatsächliche Beschattung auf maximal <strong>8 Stunden pro Jahr</strong> begrenzt. Das entspricht weniger als 1 Minute pro Tag im Durchschnitt.</p>
-                        <p class="faq-source">Quelle: <a href="https://www.lai-immissionsschutz.de/documents/wka_schattenwurfhinweise_stand_23_1588595757.01.pdf" target="_blank" rel="noopener">LAI-Hinweise (PDF)</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="eiswurf">
-                    <summary class="faq-question">Ist Eiswurf von Windrädern gefährlich?</summary>
-                    <div class="faq-answer">
-                        <p>Bei Frost kann sich Eis an den Rotorblättern bilden und beim Abtauen herabfallen (Eisfall) oder bei drehendem Rotor abgeworfen werden (Eiswurf). Moderne Anlagen haben deshalb <strong>Eiserkennungssysteme</strong>, die die Anlage bei Eisansatz automatisch abschalten.</p>
-                        <p><strong>Sicherheitsabstand:</strong> Der NRW-Windenergie-Erlass schreibt einen Abstand von <strong>1,5 x (Nabenhöhe + Rotordurchmesser)</strong> zu Verkehrswegen und Gebäuden vor. Bei einer 266m-Anlage (181m Nabenhöhe + 170m Rotor) wären das ca. 530m - in der Praxis ist der Abstand zu Wohnhäusern deutlich größer.</p>
-                        <p><strong>Unfallstatistik:</strong> In Deutschland ist trotz über 30.000 Windrädern und über 100.000 kumulierter Anlagenbetriebsjahre <strong>kein einziger Personenschaden</strong> durch Eiswurf bekannt.</p>
-                        <p class="faq-source">Quellen: NRW-Windenergie-Erlass Kap. 5.2.3.5, BWE, <a href="https://www.fachagentur-wind-solar.de/fileadmin/Veroeffentlichungen/Wind/Allgemein/FA_Wind_Zusammenfassung_Eiswurf_11-2019.pdf" target="_blank" rel="noopener">FA Wind / IEA Wind TCP Task 19 (2019)</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="optik">
-                    <summary class="faq-question">Wirken Windräder optisch bedrängend?</summary>
-                    <div class="faq-answer">
-                        <p>Seit 2023 regelt <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 Abs. 10 BauGB</a>: Ab einem Abstand von <strong>2x der Anlagenhöhe</strong> (2H) steht die optisch bedrängende Wirkung einem Windrad <strong>"in der Regel nicht entgegen"</strong>. Bei einer 266m-Anlage wären das 532m - die geplanten Anlagen in Stockum stehen deutlich weiter weg.</p>
-                        <p>Nur in <strong>atypischen Konstellationen</strong> kann bei Einhaltung des 2H-Abstands noch eine bedrängende Wirkung vorliegen. Das OVG NRW legt dafür einen <strong>strengen Maßstab</strong> an: Regelmäßig vorkommende Umstände reichen nicht aus, auch wenn sie erhebliche Auswirkungen auf die Nachbarn haben.</p>
-                        <p>Wichtig: Die bloße <strong>Sichtbarkeit</strong> eines Windrads ist kein Ablehnungsgrund. Im Außenbereich muss mit privilegierten Vorhaben gerechnet werden.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.gesetze-im-internet.de/bbaug/__249.html" target="_blank" rel="noopener">§249 Abs. 10 BauGB</a>, <a href="https://www.maslaton.de/news/Windenergie--OVG-Muenster-Zusammenspiel-von--249-Abs-10-BauGB-und--2-EEG-2023--n906" target="_blank" rel="noopener">OVG Münster zu §249 Abs. 10</a> | <a href="/gesetze/#optisch">Details auf der Gesetze-Seite</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="bedarf">
-                    <summary class="faq-question">Brauchen wir wirklich mehr Windkraft?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Ja.</strong> 2024 stammten <strong>59%</strong> des deutschen Stroms aus erneuerbaren Quellen, <strong>41%</strong> noch aus fossilen. Das Klimaziel bis 2030: <strong>80% aus heimischer Erzeugung</strong> (EEG 2023).</p>
-                        <p>Hinzu kommt steigender Strombedarf durch E-Autos und Wärmepumpen. Deutschland importiert zudem <strong>70% seiner Energie</strong> für etwa <strong>70 Milliarden Euro jährlich</strong> - heimische Windkraft reduziert diese Abhängigkeit.</p>
-                        <p><strong>Häufiges Missverständnis:</strong> Manchmal heißt es, Erneuerbare deckten "nur 22% des Energiebedarfs". Diese Zahl bezieht sich auf den gesamten <span class="tooltip" tabindex="0">Endenergieverbrauch<span class="tooltip-content">Strom + Wärme + Verkehr zusammen. Strom macht davon etwa 25% aus, Wärme ~50%, Verkehr ~25%.</span></span> (Strom + Wärme + Verkehr). Windräder erzeugen aber <strong>Strom</strong> - und dort stieg der EE-Anteil von 46% (2020) auf 59% (2024). Dass Wärme (18% EE) und Verkehr (7% EE) hinterherhinken, liegt nicht an zu vielen Windrädern, sondern an zu wenig Wärmepumpen und E-Autos.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/03/PD25_091_43312.html" target="_blank" rel="noopener">Destatis</a>, <a href="https://www.gesetze-im-internet.de/eeg_2014/__1.html" target="_blank" rel="noopener">EEG 2023</a>, <a href="https://www.umweltbundesamt.de/daten/energie/erneuerbare-energien-in-zahlen" target="_blank" rel="noopener">UBA</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="standort">
-                    <summary class="faq-question">Warum nicht an der Autobahn bauen?</summary>
-                    <div class="faq-answer">
-                        <p>Diese Frage wird oft gestellt – die Antwort ist differenzierter als erwartet:</p>
-                        <p><strong>Rechtlich ist es möglich:</strong> Nach <span class="tooltip" tabindex="0">§ 9 FStrG<span class="tooltip-content">Bundesfernstraßengesetz – regelt u.a. Bauverbote und -beschränkungen entlang von Autobahnen und Bundesstraßen.</span></span> gilt nur ein 40m-Bauverbot direkt neben Autobahnen, darüber hinaus eine 100m-Beschränkungszone. Für Windräder, bei denen nur der Rotor in diese Zone ragt, gelten die Beschränkungen nicht. Das <span class="tooltip" tabindex="0">OVG<span class="tooltip-content">Oberverwaltungsgericht – zweite Instanz der Verwaltungsgerichtsbarkeit, entscheidet über Berufungen gegen Urteile der Verwaltungsgerichte.</span></span> Berlin-Brandenburg hat 2024 eine Anlage mit nur <strong>110m Abstand</strong> zur A12 genehmigt.</p>
-                        <p><strong>Aber:</strong> Auch entlang der Autobahn müssen Mindestabstände zu Wohnhäusern (auch einzelnen Höfen) eingehalten werden. Zudem spielen bei der Standortwahl weitere Faktoren eine Rolle: Windverhältnisse, Netzanschluss, Naturschutz und vor allem die <strong>Flächenverfügbarkeit</strong> – die Grundstücke müssen vom Eigentümer bereitgestellt werden.</p>
-                        <p>Die geplanten Standorte wurden im Regionalplan Münsterland nach Eignungskriterien ausgewählt und von den Grundstückseigentümern angeboten.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.gesetze-im-internet.de/fstrg/__9.html" target="_blank" rel="noopener">§9 FStrG</a>, <a href="https://www.maslaton.de/news/Windenergie--Zulaessigkeit-einer-Windenergieanlage-dicht-an-Bundesautobahn--n1068" target="_blank" rel="noopener">OVG Berlin-Brandenburg 2024</a>, <a href="https://www.bezreg-muenster.de/themen/regionalplanung-und-regionalrat/regionalplan-muensterland/windenergie-flaechenbeitragswert" target="_blank" rel="noopener">Regionalplan Münsterland</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="muenster">
-                    <summary class="faq-question">Warum bauen die Stadtwerke Münster nicht in Münster?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Kurze Antwort: Sie bauen beides.</strong> Die Stadtwerke Münster betreiben Windräder in Münster <em>und</em> im Umland – und in Nottuln sind sie nur einer von vielen Betreibern.</p>
-
-                        <p><strong>Windkraft im Stadtgebiet Münster:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li><strong>33–34 Windräder</strong> stehen bereits im Stadtgebiet</li>
-                            <li>Stadtteile mit Windrädern: <strong>Amelsbüren, Roxel, Nienberge, St. Mauritz, Wolbeck</strong></li>
-                            <li>In <strong>Albachten</strong> läuft aktuell ein Planungsverfahren</li>
-                        </ul>
-
-                        <p><strong>Stadtwerke Münster – aktueller Stand:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li><strong>21 eigene Anlagen</strong> zwischen Borkum und dem Münsterland</li>
-                            <li>Davon in Münster: Anlagen in <strong>Roxel und Amelsbüren</strong></li>
-                            <li>Ziel: Verdopplung bis 2030 auf ~280 GWh/Jahr</li>
-                        </ul>
-
-                        <p><strong>Weitere genehmigte Projekte der Stadtwerke:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li><strong>Sendenhorst</strong> (~20 km): 6 WEA, 39,6 MW – IBN 2028</li>
-                            <li><strong>Dülmen</strong>: 5 WEA, 28 MW – IBN 2027</li>
-                            <li><strong>Warendorf-Milte</strong>: 4 WEA, 27,2 MW – IBN 2028</li>
-                            <li><strong>Lemgo</strong>: 1 WEA, 5,7 MW – IBN 2026</li>
-                        </ul>
-
-                        <p><strong>Warum auch Nottuln?</strong> Die Standortwahl hängt von mehreren Faktoren ab: Windverhältnisse, Netzanschluss, Naturschutz – und vor allem <strong>Flächenverfügbarkeit</strong>. In Nottuln haben Grundstückseigentümer ihre Flächen angeboten. Außerdem sind die Stadtwerke in Nottuln nur <em>ein</em> Betreiber unter vielen: Auch <strong>Bürgerwind Nottuln-Gladbeck</strong>, <strong>Bürgerwind Roruper Berg</strong>, <strong>Reckmann Energy</strong> und andere bauen hier.</p>
-
-                        <p class="faq-source">Quellen: <a href="https://www.stadtwerke-muenster.de/unternehmen/muenster-wird-gruen/energiewende/windenergie" target="_blank" rel="noopener">Stadtwerke Münster</a>, <a href="https://www.stadt-muenster.de/klima/erneuerbare-energien/windenergie" target="_blank" rel="noopener">Stadt Münster</a>, <a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln" target="_blank" rel="noopener">Gemeinde Nottuln</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="redispatch-kosten">
-                    <summary class="faq-question">Kosten Erneuerbare 3 Milliarden Euro?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Die oft zitierten „3 Milliarden" sind irreführend.</strong> 2,8 Mrd. Euro (2024) sind die Gesamtkosten für <span class="tooltip" tabindex="0">Netzengpassmanagement<span class="tooltip-content">Maßnahmen der Netzbetreiber, um Engpässe im Stromnetz zu beheben - z.B. Kraftwerke hoch- oder runterfahren. Betrifft alle Energieträger, nicht nur Erneuerbare.</span></span> - also alle Eingriffe ins Stromnetz, nicht nur bei Erneuerbaren.</p>
-                        <p><strong>Aufschlüsselung:</strong></p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li><strong>554 Mio. Euro (20%)</strong> für EE-Abregelung (Entschädigungen an Wind- und Solarbetreiber)</li>
-                            <li><strong>~2,25 Mrd. Euro (80%)</strong> für konventionelle Kraftwerke (Redispatch, Reservekraftwerke)</li>
-                        </ul>
-                        <p><strong>Pro Kopf:</strong> 554 Mio. Euro geteilt durch 83,5 Mio. Einwohner = etwa <strong>7 Euro pro Person und Jahr</strong> für EE-Entschädigungen.</p>
-                        <p><strong>Wer zahlt?</strong> Diese Kosten werden über <span class="tooltip" tabindex="0">Netzentgelte<span class="tooltip-content">Teil der Stromrechnung. Netzentgelte finanzieren Bau, Betrieb und Instandhaltung des Stromnetzes. Sie machen etwa 20-25% des Strompreises aus.</span></span> auf der Stromrechnung bezahlt - nicht über Steuern. Es fließt kein Cent aus dem Bundeshaushalt.</p>
-                        <p><strong>Trend:</strong> Die Kosten sinken: <strong>4,2 Mrd.</strong> (2022) - <strong>3,3 Mrd.</strong> (2023) - <strong>2,8 Mrd.</strong> (2024). Der Netzausbau (Ultranet 2026, SuedLink 2028) wird die Engpässe weiter reduzieren.</p>
-                        <p>Zur Einordnung: <strong>96,5%</strong> des erneuerbaren Stroms kommen beim Verbraucher an. Die Abregelungsverluste (3,5%) sind das Ergebnis eines Netzausbaus, der nicht mit dem Windkraft-Zubau Schritt gehalten hat.</p>
-                        <p><strong>Und das Netz ist stabil:</strong> 2024 lag die durchschnittliche Stromunterbrechung bei <strong>11,7 Minuten pro Jahr</strong> - das deutsche Stromnetz gehört laut Bundesnetzagentur zu den zuverlässigsten in Europa. Trotz steigendem EE-Anteil gibt es laut BNetzA "keine negativen Tendenzen" bei der Versorgungssicherheit.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.smard.de/page/home/topic-article/5892/213288" target="_blank" rel="noopener">SMARD Jahresbericht 2024</a>, <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251009_Saidi_Strom.html" target="_blank" rel="noopener">BNetzA SAIDI 2024</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="umweltvertraeglichkeit">
-                    <summary class="faq-question">Sind Windräder umweltschädlich durch Öl, Mikroplastik oder PFAS?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Diese Behauptungen werden in Anti-Windkraft-Kampagnen übertrieben dargestellt.</strong> Die tatsächlichen Umweltauswirkungen sind gering und reguliert:</p>
-                        <p><strong>Getriebeöle:</strong> Windräder enthalten je nach Größe 200-1.500 Liter Schmier- und Hydrauliköl. Diese sind als <span class="tooltip" tabindex="0">WGK 1<span class="tooltip-content">Wassergefährdungsklasse 1 = schwach wassergefährdend. Die Skala reicht von WGK 1 (schwach) bis WGK 3 (stark). Benzin und Altöl sind WGK 3. Quelle: BLAK UmwS Merkblatt 2023.</span></span> eingestuft (schwach wassergefährdend) – die Bezeichnung "hochgiftig" ist sachlich falsch. Gesetzlich vorgeschrieben sind Auffangwannen nach <span class="tooltip" tabindex="0">AwSV<span class="tooltip-content">Verordnung über Anlagen zum Umgang mit wassergefährdenden Stoffen. Regelt Schutzmaßnahmen wie Auffangwannen, Doppelwandigkeit und Leckageerkennung.</span></span>, regelmäßige Inspektionen und verschärfte Auflagen in Wasserschutzgebieten. Getriebelose Anlagen (z.B. Enercon) benötigen deutlich weniger Öl.</p>
-                        <p><strong>Mikrofaserabrieb:</strong> Durch Erosion an Rotorblättern lösen sich Materialpartikel. Laut einer Peer-Review-Studie der TU Dänemark (Mishnaevsky et al. 2024) beträgt der Abrieb an Onshore-Anlagen maximal <strong>0,15 kg pro Anlage und Jahr</strong>. Der <span class="tooltip" tabindex="0">BWE<span class="tooltip-content">Bundesverband WindEnergie – Branchenverband der Windkraftindustrie in Deutschland.</span></span>-Faktencheck (2024) nennt 2,74 kg/Jahr basierend auf Wartungsfirmen-Daten. Die in Anti-Windkraft-Kreisen kursierenden Zahlen von "50-150 kg pro Windrad" stammen nicht aus wissenschaftlichen Quellen, sondern von einem Rechtsanwalt – selbst der theoretische Worst Case des Fraunhofer IWES (45 kg bei vollständigem Beschichtungsverlust) liegt deutlich darunter.</p>
-                        <p><strong><span class="tooltip" tabindex="0">PFAS<span class="tooltip-content">Per- und polyfluorierte Alkylsubstanzen ("Ewigkeitschemikalien"). Werden in vielen Produkten eingesetzt: Beschichtungen, Textilien, Löschmittel, Kältemittel. Persistentes Umweltproblem.</span></span>:</strong> In Rotorblattbeschichtungen als Erosionsschutz enthalten. PFAS sind ein ernstes Umweltproblem – aber kein windkraftspezifisches. Die Hauptquellen globaler PFAS-Emissionen sind Kältemittel/Löschmittel und Textilien. Es gibt keine wissenschaftlichen Studien, die eine messbare PFAS-Kontamination durch Windkraftanlagen in der Umgebung nachweisen.</p>
-                        <p><strong><span class="tooltip" tabindex="0">BPA<span class="tooltip-content">Bisphenol A – Industriechemikalie, die in Epoxidharzen (z.B. Rotorblättern) vorkommt. EU-Trinkwassergrenzwert: 2,5 µg/L (seit 2024).</span></span> (Bisphenol A):</strong> In Epoxidharzen der Rotorblätter enthalten. Der EU-Trinkwassergrenzwert liegt bei 2,5 µg/L (TrinkwV, seit Januar 2024). Die tatsächliche Freisetzung aus Rotorblättern im Betrieb ist minimal.</p>
-                        <p class="faq-source">Quellen: <a href="https://www.umwelt.niedersachsen.de/download/198345" target="_blank" rel="noopener">BLAK UmwS Merkblatt WEA (2023)</a>, <a href="https://doi.org/10.3390/en17246260" target="_blank" rel="noopener">Mishnaevsky et al. (2024), DTU</a>, <a href="https://www.wind-energie.de/fileadmin/redaktion/dokumente/Aktuelles/Faktenchecks/20240801_BWE-Faktencheck_-_Erosion_an_Rotorblaettern.pdf" target="_blank" rel="noopener">BWE-Faktencheck Erosion (2024)</a>, <a href="https://www.bundestag.de/resource/blob/817020/27cf214cfbeaac330d3b731cbbd8610b/WD-8-077-20-pdf.pdf" target="_blank" rel="noopener">Bundestag WD 8-077/20</a></p>
-                    </div>
-                </details>
-
-                <details class="faq-item" id="sonderweg">
-                    <summary class="faq-question">Ist Deutschland mit der Energiewende auf einem Sonderweg?</summary>
-                    <div class="faq-answer">
-                        <p><strong>Nein - die Energiewende ist ein globaler Trend.</strong> Deutschland liegt beim EE-Anteil im europäischen Mittelfeld:</p>
-                        <ul style="margin: var(--space-xs) 0 var(--space-xs) var(--space-md);">
-                            <li>Dänemark: <strong>79,7%</strong></li>
-                            <li>Portugal: <strong>65,8%</strong></li>
-                            <li>Spanien: <strong>59,7%</strong></li>
-                            <li>Deutschland: <strong><span class="tooltip" tabindex="0">54,1%<span class="tooltip-content">Eurostat misst den EE-Anteil am Bruttostromverbrauch (inkl. Netzverluste und Eigenverbrauch). Destatis misst den Anteil an der Bruttostromerzeugung und kommt auf 58,6% für 2025 (2024: 59,4%). Beide Werte sind korrekt - unterschiedliche Methode, unterschiedliche Bezugsgröße.</span></span></strong></li>
-                            <li>Großbritannien: <strong>50,8%</strong></li>
-                            <li>EU-Durchschnitt: <strong>47,5%</strong></li>
-                        </ul>
-                        <p>(EE-Anteil am Bruttostromverbrauch 2024, Eurostat)</p>
-                        <p><strong>Europa baut aus:</strong> <strong>16 von 19</strong> EU-Ländern haben ihre Windausbauziele erhöht (Ember European Electricity Review). Die EU hat mit <span class="tooltip" tabindex="0">Richtlinie 2023/2413<span class="tooltip-content">Erneuerbare-Energien-Richtlinie (RED III). Bindendes EU-Ziel: 42,5% EE-Anteil am Bruttoendenergieverbrauch bis 2030, mit dem Vorsatz 45% zu erreichen.</span></span> ein bindendes Ziel von 42,5% EE bis 2030 beschlossen.</p>
-                        <p><strong>Global:</strong> 2024 wurden weltweit rund <strong>585 GW</strong> neue EE-Kapazität installiert - das sind <strong>92,5%</strong> aller neuen Stromerzeugungskapazitäten (IRENA). China allein installierte <strong>277 GW Solar</strong> und <strong>80 GW Wind</strong> in einem Jahr. Deutschland kam auf rund 19 GW.</p>
-                        <p class="faq-source">Quellen: <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en" target="_blank" rel="noopener">Eurostat (Jan 2026)</a>, <a href="https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025" target="_blank" rel="noopener">IRENA Renewable Capacity Statistics 2025</a>, <a href="https://ember-energy.org/latest-insights/european-electricity-review-2025/" target="_blank" rel="noopener">Ember European Electricity Review 2025</a></p>
-                    </div>
-                </details>
-            </div>
-
-            <p style="margin-top: var(--space-lg); color: var(--color-text-muted); font-size: 0.9375rem; text-align: center;">
-                Fehlt eine Frage? <a href="mailto:kontakt@windkraft-nottuln.de">Schreiben Sie mir</a> – ich ergänze sie gerne.
-            </p>
-        </div>
-    </main>
-
-    <script is:inline>
-      (function () {
-        function openTarget() {
-          var hash = window.location.hash.slice(1);
-          if (!hash) return;
-          var el = document.getElementById(hash);
-          if (el && el.tagName === 'DETAILS') {
-            el.open = true;
-            setTimeout(function () {
-              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 50);
+  <script is:inline>
+    (function () {
+      function openTarget() {
+        var hash;
+        try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+        if (!hash) return;
+        var el = document.getElementById(hash);
+        const answer = el?.querySelector(':scope.faq-item > details');
+        if (!answer) return;
+        answer.open = true;
+        el.scrollIntoView({ block: 'start' });
+        return answer.querySelector('summary');
+      }
+      // Ein zweiter Klick auf denselben Anker löst kein hashchange aus.
+      document.querySelectorAll('.faq-question a').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || link.hash !== location.hash) return;
+          event.preventDefault();
+          const answer = link.closest('.faq-item').querySelector('details');
+          answer.open = !answer.open;
+        });
+      });
+      window.addEventListener('hashchange', () => openTarget()?.focus({ preventScroll: true }));
+      // Beim ersten Sprung setzt der Browser den Fokus nach DOMContentLoaded zurück.
+      const summary = openTarget();
+      if (summary) {
+        window.addEventListener('load', () => {
+          if (document.activeElement === document.body && summary.matches('.faq-item:target > details[open] > summary')) {
+            summary.focus({ preventScroll: true });
           }
-        }
-        window.addEventListener('hashchange', openTarget);
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', openTarget);
-        } else {
-          openTarget();
-        }
-      })();
-    </script>
-
-    <!-- Explore More -->
-    <section class="explore-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Mehr erfahren</h2>
-                <p>Weitere Themen rund um Windkraft in Nottuln.</p>
-            </div>
-            <div class="explore-grid">
-                <a href="/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-primary-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                    </div>
-                    <div class="explore-card__title">Faktenchecks</div>
-                    <p class="explore-card__desc">Gesundheit, Artenschutz, Klima, Technik - die häufigsten Behauptungen im Faktencheck.</p>
-                    <span class="explore-card__arrow">Zur Startseite &rarr;</span>
-                </a>
-                <a href="/gesetze/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-primary-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    </div>
-                    <div class="explore-card__title">Gesetze & Verfahren</div>
-                    <p class="explore-card__desc">BImSchG, BauGB, Artenschutz - welche Gesetze gelten und wie das Genehmigungsverfahren funktioniert.</p>
-                    <span class="explore-card__arrow">Zur Übersicht &rarr;</span>
-                </a>
-                <a href="/anlagen/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-accent-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-                    </div>
-                    <div class="explore-card__title">Interaktive Karte</div>
-                    <p class="explore-card__desc">Alle 17 geplanten Standorte mit Schutzgebieten, Abständen und Windenergiebereichen.</p>
-                    <span class="explore-card__arrow">Karte öffnen &rarr;</span>
-                </a>
-                <a href="/petition/" class="explore-card">
-                    <div class="explore-card__icon" style="background: var(--color-primary-light);">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    </div>
-                    <div class="explore-card__title">Petitions-Analyse</div>
-                    <p class="explore-card__desc">630 Kommentare der Gegenwind-Petition ausgewertet - was die Unterzeichner wirklich schreiben.</p>
-                    <span class="explore-card__arrow">Analyse lesen &rarr;</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact-section">
-        <div class="container">
-            <div class="contact-section__inner">
-                <h2>Fehler gefunden? Fragen?</h2>
-                <p>Diese Seite lebt von Genauigkeit. Wenn Ihnen ein Fehler auffällt, eine Quelle fehlt oder Sie eine andere Sichtweise mit Belegen haben - ich freue mich über jede Nachricht.</p>
-                <a href="mailto:kontakt@windkraft-nottuln.de" class="contact-section__email">kontakt@windkraft-nottuln.de</a>
-            </div>
-        </div>
-    </section>
-
+        }, { once: true });
+      }
+    })();
+  </script>
 
 </Default>

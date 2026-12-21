@@ -1,7 +1,5 @@
 ---
 export interface Props {
-  /** localStorage key used to remember dismissal */
-  dismissKey: string;
   /** Short label on the left (e.g. "NEU") */
   badge?: string;
   /** Link target */
@@ -13,7 +11,6 @@ export interface Props {
 }
 
 const {
-  dismissKey,
   badge = 'NEU',
   href,
   textBefore,
@@ -21,17 +18,17 @@ const {
 } = Astro.props;
 ---
 
-<div class="event-banner" id="eventBanner" role="alert" data-dismiss-key={dismissKey}>
+<div class="event-banner" id="eventBanner" data-pagefind-ignore>
   <div class="event-banner__inner">
     <span class="event-banner__date">{badge}</span>
     <span class="event-banner__text">{textBefore} <a href={href}>{linkLabel}</a></span>
-    <button class="event-banner__close" aria-label="Hinweis schließen" id="eventBannerClose">&times;</button>
+    <button class="event-banner__close" type="button" hidden aria-label="Hinweis schließen" id="eventBannerClose">&times;</button>
   </div>
 </div>
 
 <style is:global>
   .event-banner {
-    background: var(--color-primary-dark);
+    background: #103948;
     color: rgba(255,255,255,0.92);
     font-size: 0.875rem;
     line-height: 1.4;
@@ -74,7 +71,7 @@ const {
     color: #fff;
   }
   .event-banner__text { flex: 0 1 auto; }
-  .event-banner__text a {
+  #eventBanner .event-banner__text a {
     color: #fff;
     text-decoration: underline;
     text-decoration-color: rgba(255,255,255,0.4);
@@ -84,13 +81,10 @@ const {
   }
   .event-banner__text a:hover { color: #fff; text-decoration-color: #fff; }
   .event-banner__close {
-    position: absolute;
-    right: var(--space-md);
-    top: 50%;
-    transform: translateY(-50%);
+    flex: none; width:44px; height:44px;
     background: none;
     border: none;
-    color: rgba(255,255,255,0.5);
+    color: #fff;
     cursor: pointer;
     padding: 0.25rem;
     font-size: 1.125rem;
@@ -98,16 +92,17 @@ const {
     transition: color 0.2s;
   }
   .event-banner__close:hover { color: #fff; }
-  .event-banner[hidden] { display: none; }
+  .event-banner__close:focus-visible {outline:3px solid white;outline-offset:-3px}
+  .event-banner__close[hidden],.event-banner[hidden] { display: none; }
   @media (prefers-color-scheme: dark) {
     .event-banner { background: #0d2a30; color: rgba(255,255,255,0.92); }
-    .event-banner__text a { color: #fff; text-decoration-color: rgba(255,255,255,0.5); }
+    #eventBanner .event-banner__text a { color: #fff; text-decoration-color: rgba(255,255,255,0.5); }
     .event-banner__text a:hover { color: #fff; text-decoration-color: #fff; }
-    .event-banner__close { color: rgba(255,255,255,0.6); }
+    .event-banner__close { color: #fff; }
     .event-banner__close:hover { color: #fff; }
   }
   @media (max-width: 600px) {
-    .event-banner__inner { padding-right: 2.5rem; }
+    .event-banner__inner { padding:.35rem 1rem; }
     .event-banner__date { display: none; }
   }
 </style>
@@ -116,12 +111,13 @@ const {
   (function () {
     var banner = document.getElementById('eventBanner');
     if (!banner) return;
-    var key = banner.dataset.dismissKey;
-    try { if (localStorage.getItem(key)) banner.hidden = true; } catch (e) {}
     var btn = document.getElementById('eventBannerClose');
-    if (btn) btn.addEventListener('click', function () {
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var next = banner.nextElementSibling?.querySelector('a[href]');
       banner.hidden = true;
-      try { localStorage.setItem(key, '1'); } catch (e) {}
+      if (next) next.focus({preventScroll:true});
     });
   })();
 </script>

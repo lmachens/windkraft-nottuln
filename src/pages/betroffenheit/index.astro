@@ -1,150 +1,69 @@
 ---
 import Default from '../../layouts/Default.astro';
-import '../../styles/betroffenheit.css';
-
-const meta = {
-  title: 'Betroffenheit ernst nehmen – Windkraft Nottuln',
-  description: 'Gefühle und Sorgen prüfe ich hier nicht - die sind legitim. Was ein Faktencheck prüft, sind überprüfbare Behauptungen. Über den Unterschied, und warum geschürte Angst nicht harmlos ist.',
-  ogDescription: 'Sorgen sind keine Fehler. Was ein Faktencheck prüft - und was nicht.',
-};
+import Chapters from '../../components/Chapters.astro';
+import { sources } from '../../data/updates';
 ---
-
-<Default
-  title={meta.title}
-  description={meta.description}
-  ogDescription={meta.ogDescription}
->
-
-  <main class="content">
-    <div class="container">
-
-      <div class="content__header reveal" style="animation-delay:0.05s">
-        <h1>Betroffenheit ernst nehmen</h1>
-        <p class="lede">Über Sorgen, Gefühle und was ein Faktencheck damit zu tun hat.</p>
-      </div>
-
-      <div class="essay">
-
-        <div class="kurz reveal" style="animation-delay:0.15s">
-          <strong>Kurz gesagt:</strong> Gefühle und Sorgen prüfe ich hier nicht. Sie sind kein Faktum, das richtig oder falsch sein kann. Wer sich um seine Landschaft, seine Ruhe oder sein Zuhause sorgt, hat ein Recht darauf. Was ich prüfe, sind überprüfbare Behauptungen. Das ist etwas anderes, und der Unterschied ist mir wichtig.
-        </div>
-
-        <section class="reveal" style="animation-delay:0.25s">
-          <h2>Sorgen sind keine Fehler</h2>
-          <p>Wenn sich die vertraute Landschaft verändert, wenn am Lieblingsweg bald Windräder stehen, wenn man um den Wert des eigenen Hauses bangt, dann sind das echte Gefühle und oft echte Betroffenheit. Das nehme ich ernst. Niemand muss sich dafür rechtfertigen, und ich werde niemandem seine Gefühle ausreden.</p>
-        </section>
-
-        <section class="reveal" style="animation-delay:0.3s">
-          <h2>Zwei Dinge, beide ernst</h2>
-          <div class="stance-grid">
-            <div class="stance stance--dont">
-              <h3>Was ich hier nicht tue</h3>
-              <ul>
-                <li>Ich rede niemandem seine Sorgen aus.</li>
-                <li>Ich benutze den Nocebo-Effekt nicht, um jemandem zu sagen, er bilde sich etwas ein. Wer Beschwerden hat, hat sie wirklich.</li>
-                <li>Ich halte niemandem eine Statistik vor die Nase, um seine Angst ums Eigenheim für unberechtigt zu erklären. Ein Durchschnitt sagt nichts über den Einzelfall.</li>
-                <li>Ich sage nicht "beruhigt euch, hier sind die Fakten". So meine ich es nicht.</li>
-              </ul>
-            </div>
-            <div class="stance stance--do">
-              <h3>Was ich tue</h3>
-              <ul>
-                <li>Ich prüfe überprüfbare Tatsachenbehauptungen.</li>
-                <li>Ich erkläre den wissenschaftlichen Konsens und die Rechtslage.</li>
-                <li>Ich benenne Desinformation.</li>
-              </ul>
-              <p style="font-size:1rem; margin-top:var(--space-sm); margin-bottom:0;">Eine Meinung oder eine Sorge kann man nicht "widerlegen". Eine Behauptung wie "Infraschall macht krank" oder "der Hauswert fällt um die Hälfte" dagegen schon. Nur Letzteres ist mein Thema.</p>
-            </div>
-          </div>
-        </section>
-
-        <blockquote class="pullquote reveal" style="animation-delay:0.35s">Sorgen mit Fakten wegzuwischen nimmt Menschen nicht ernst.</blockquote>
-
-        <div class="careful reveal" style="animation-delay:0.4s">
-          <h2>Warum Angst nicht harmlos ist</h2>
-          <p>Hier wird es heikel, deshalb sage ich es vorsichtig. Gefühle sind das eine. Gezielt geschürte Angst ist etwas anderes, und sie ist nicht folgenlos.</p>
-          <p>Es geht dabei längst nicht nur um Infraschall. Die Beschwerden, die man Windrädern zuschreibt, reichen von Schlafstörungen über Kopfschmerzen und Schwindel bis zu Herzklopfen. Mehrere Studien deuten darauf hin, dass viele davon eher mit der Erwartung, krank zu werden, zusammenhängen als mit der Anlage selbst. Allein diese Erwartung kann echte Symptome auslösen, auch wenn der vermutete Auslöser gar nicht da ist (Crichton et al. 2014, Health Psychology). Und solche Beschwerden traten vor allem dort und dann auf, wo zuvor öffentlich vor Gesundheitsgefahren gewarnt wurde, nicht einfach dort, wo Anlagen stehen (Chapman et al. 2013). Die Symptome folgen oft der Erzählung, nicht der Anlage (Crichton et al. 2014, Frontiers in Public Health).</p>
-          <p>Das ist kein Vorwurf an die Besorgten, sondern an die Angstmacherei. Und es heißt nicht, dass jede Beschwerde eingebildet ist: Wer sich von hörbarem Geräusch oder Schattenwurf gestört fühlt, hat ein echtes Problem, für das es Grenzwerte und Auflagen gibt. Es heißt: Wer pauschale Gesundheitsangst vor Windrädern schürt, kann genau das Leid erst erzeugen, das er zu bekämpfen vorgibt. Das gilt für Infraschall wie für jede andere behauptete Gesundheitsgefahr. Am besten untersucht ist das bei der Angst vor WLAN- und Mobilfunkstrahlung: Wer zuvor einen Warnfilm über deren angebliche Gefahren gesehen hatte, berichtete deutlich mehr Beschwerden durch ein Funksignal, das in Wahrheit gar nicht eingeschaltet war (Witthöft &amp; Rubin 2013).</p>
-          <p>Und das Hoffnungsvolle: Wer sachlich über diesen Mechanismus aufgeklärt wird, berichtet anschließend weniger Beschwerden (Crichton &amp; Petrie 2015). Auch das Umweltbundesamt behandelt die Sorge vor Infraschall genau so, als Aufklärungsaufgabe, und hat dafür ein eigenes Konzept vorgelegt (TEXTE 111/2024). Desinformation aufzudecken ist deshalb kein Wegwischen von Sorgen. Es schützt gerade die, die ehrlich besorgt sind, davor, mit haltlosen Behauptungen krank geredet zu werden.</p>
-        </div>
-
-        <section class="reveal" style="animation-delay:0.45s">
-          <h2>Was Betroffenheit verdient</h2>
-          <p>Nicht eine Fakten-Dusche, sondern echte Antworten: faire Beteiligung an den Erträgen, verbindliche Schutzauflagen bei Schall und Schattenwurf, ernst gemeinte Mitsprache im Verfahren. Auf dieser Ebene nimmt man Betroffenheit ernst. Das ist die Debatte, die sich lohnt.</p>
-        </section>
-
-        <section class="reveal" style="animation-delay:0.5s">
-          <h2>Und an die, die solche Behauptungen teilen</h2>
-          <p>Die allermeisten, die Warnungen vor Infraschall oder Wertverlust weitergeben, tun das aus ehrlicher Sorge, nicht aus Berechnung. Das nehme ich ihnen ab. Genau da liegt aber auch die Verantwortung: Wer eine Behauptung teilt, ohne sie zu prüfen, gibt die Angst weiter, nicht die Wahrheit. Und Angst kann, wie oben beschrieben, selbst krank machen.</p>
-          <p>Jede Sorge darf offen ausgesprochen werden. Aber bevor man eine konkrete Gesundheits- oder Zahlenbehauptung in Umlauf bringt, lohnt eine einzige Frage: Stimmt das, und woher weiß ich es? Wenn die Quelle eine andere Facebook-Seite ist, ein Vortrag oder ein Bauchgefühl, ist es noch kein Fakt. Diese Prüfung ist kein Misstrauen gegen die eigenen Leute. Sie ist Rücksicht auf die, die man eigentlich schützen will.</p>
-        </section>
-
-        <section class="reveal" style="animation-delay:0.55s">
-          <h2>Worauf das hier hinausläuft</h2>
-          <p>Gefühle und Fakten sind zwei verschiedene Dinge, und beide verdienen Respekt. Wer Sorgen mit falschen Zahlen begründet, macht die echten Anliegen angreifbar. Wer Sorgen mit Fakten wegwischt, nimmt Menschen nicht ernst. Ich versuche, beide Fehler zu vermeiden.</p>
-
-          <p class="signature">Leon Machens<span class="sig-note">windkraft-nottuln.de</span></p>
-
-          <p class="sources">Quellen: <a href="https://pubmed.ncbi.nlm.nih.gov/23477573/" target="_blank" rel="noopener">Crichton et al. 2014 (Health Psychology)</a>; <a href="https://doi.org/10.3389/fpubh.2014.00220" target="_blank" rel="noopener">Crichton et al. 2014 (Frontiers in Public Health)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/25981871/" target="_blank" rel="noopener">Crichton &amp; Petrie 2015 (Environmental Research)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3797792/" target="_blank" rel="noopener">Chapman et al. 2013 (PLOS One)</a>; <a href="https://doi.org/10.1016/j.jpsychores.2012.12.002" target="_blank" rel="noopener">Witthöft &amp; Rubin 2013 (Journal of Psychosomatic Research)</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/15784787/" target="_blank" rel="noopener">Rubin et al. 2005 (Psychosomatic Medicine)</a>; <a href="https://www.umweltbundesamt.de/publikationen/aufklaerungskonzept-zu-infraschall-dessen-wirkungen" target="_blank" rel="noopener">Umweltbundesamt, Aufklärungskonzept Infraschall (TEXTE 111/2024)</a>.</p>
-        </section>
-
-      </div>
-    </div>
-  </main>
-
-  <!-- Explore More -->
-  <section class="explore-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Mehr erfahren</h2>
-        <p>Die überprüfbaren Behauptungen rund um die emotionalen Themen - im Faktencheck.</p>
-      </div>
-      <div class="explore-grid">
-        <a href="/faq/#infraschall" class="explore-card">
-          <div class="explore-card__icon" style="background: var(--color-primary-light);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <div class="explore-card__title">Macht Infraschall krank?</div>
-          <p class="explore-card__desc">Was der wissenschaftliche Konsens zu Infraschall von Windrädern sagt - und was nicht.</p>
-          <span class="explore-card__arrow">Zur FAQ &rarr;</span>
-        </a>
-        <a href="/dokumentation/faktencheck-vahl-mainz-2026.html" class="explore-card">
-          <div class="explore-card__icon" style="background: var(--color-accent-light);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <div class="explore-card__title">Die "Mainzer Studie"</div>
-          <p class="explore-card__desc">Das DGIM-Poster zu Windkraft und Herzerkrankungen - was es ist und was nicht.</p>
-          <span class="explore-card__arrow">Faktencheck lesen &rarr;</span>
-        </a>
-        <a href="/hauswert/" class="explore-card">
-          <div class="explore-card__icon" style="background: var(--color-primary-light);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <div class="explore-card__title">Sinkt mein Hauswert?</div>
-          <p class="explore-card__desc">Was die Studien zum Immobilienwert wirklich zeigen - jenseits der "40-50%".</p>
-          <span class="explore-card__arrow">Mehr erfahren &rarr;</span>
-        </a>
-        <a href="/quellen/" class="explore-card">
-          <div class="explore-card__icon" style="background: var(--color-accent-light);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          </div>
-          <div class="explore-card__title">Quellen</div>
-          <p class="explore-card__desc">Alle verwendeten Studien und amtlichen Dokumente, nachprüfbar verlinkt.</p>
-          <span class="explore-card__arrow">Zum Verzeichnis &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="contact-section">
-    <div class="container">
-      <div class="contact-section__inner">
-        <h2>Etwas anzumerken?</h2>
-        <p>Ob Sorge, Kritik oder ein Hinweis auf einen Fehler - ich höre zu und antworte.</p>
-        <a href="mailto:kontakt@windkraft-nottuln.de" class="contact-section__email">kontakt@windkraft-nottuln.de</a>
-      </div>
-    </div>
-  </section>
-
+<Default showProgressBar title="Was ändert sich für Anwohner? | Windkraft Nottuln" description="Mitreden, eine Schallprognose lesen oder eine Störung melden: Unterlagen, Fristen und der Kontakt zum Immissionsschutz des Kreises Coesfeld.">
+  <article class="reader">
+    <h1>Was ändert sich für mich?</h1>
+    <p class="lead">Wer jeden Tag auf eine Landschaft schaut, darf sich wünschen, dass sie so bleibt. Dafür braucht es weder eine medizinische Begründung noch eine Mehrheit.</p>
+    <h2>Was kann ich prüfen und was nicht?</h2>
+    <p>Wenn dich ein Windrad auf deinem Lieblingsweg stören würde, kann ich dir mit einer Statistik nicht erklären, dass du es anders sehen solltest. Und wenn du nachts vom Rotorgeräusch wach wirst, hilft dir auch der Hinweis wenig, dass andere gut schlafen.</p>
+    <p>Was ich prüfen kann: Gilt der genannte Richtwert überhaupt für dein Wohngebiet? Steht in der Studie wirklich, dass dein Haus ein Viertel seines Werts verliert? Und wenn es heißt, am Haus werde nie ein Schatten ankommen: Welches Fenster wurde dafür untersucht?</p>
+    <nav class="jump-list" aria-label="Was möchtest du tun?"><a href="#mitreden">Bei der Planung mitreden</a><a href="#schall">Prognose für mein Haus prüfen</a><a href="#beschwerde">Eine Störung melden</a></nav>
+    <Chapters items={[["mitreden","Mitreden"],["wohnlage","Mein Zuhause"],["beschwerde","Störung melden"],["nocebo","Nocebo-Effekt"],["teilen","Vor dem Teilen"],["kontakt","Nachfragen"]]} />
+    <section id="mitreden">
+      <h2>Wie kann ich mitreden?</h2>
+      <p>Schau zuerst nach, <a href="/vor-ort/#zustaendig">wer gerade worüber entscheidet</a>. Für einen Plan der Gemeinde und für den Antrag auf eine einzelne Anlage können unterschiedliche Unterlagen und Fristen gelten. Für beides musst du kein Geld anlegen.</p>
+      <h3>Die Gemeinde plant eine Fläche</h3>
+      <p>Im <a href="https://www.nottuln.de/rathaus/gemeindeverwaltung/amtsblatt">Amtsblatt der Gemeinde Nottuln</a> findest du die Bekanntmachung zur öffentlichen Auslegung. Such nach dem Namen des Plans. Wo kannst du ihn einsehen? Bis wann und an wen kannst du deine Stellungnahme schicken? Für <a href="/vor-ort/#buxtrup">Buxtrup</a> endete diese Frist am 22. November 2026. Das war keine Frist für Stockum.</p>
+      <h3>Der Kreis prüft eine Anlage</h3>
+      <p>Im förmlichen Verfahren findest du die Auslegung unter den <a href={sources.announcements}>Bekanntmachungen des Kreises Coesfeld zum Immissionsschutz</a>. Achte auf die beiden Termine: Bis wann kannst du die Unterlagen einsehen? Bis wann kannst du Einwendungen erheben? Die Bekanntmachung nennt auch die Stelle, an die du schreiben kannst.</p>
+      <p>Im vereinfachten Verfahren gibt es diese öffentliche Auslegung nicht. Aus der Zahl der geplanten Windräder allein folgt nicht, welches Verfahren für Stockum gilt. <a href="/gesetze/#beteiligung">Wann die Öffentlichkeit beteiligt wird</a></p>
+      <p><strong>Wenn du die Unterlagen vor dir hast:</strong> Such dein Haus im Lageplan. Notiere dir die Bezeichnung des untersuchten Punkts und die Seiten der Gutachten. Frag nach, wenn dein Haus fehlt oder die Standorte in den Plänen voneinander abweichen. <a href="/gesetze/#rechtsschutz">Wer Akteneinsicht beantragen kann und was nach einem Bescheid zählt</a></p>
+    </section>
+    <section id="wohnlage"><h2>Was ich mir für mein Haus zeigen lassen würde</h2>
+      <p>Wer um den Wert des eigenen Hauses bangt, hat eine andere Frage als jemand, der eine Zahl aus einem Leserbrief prüfen möchte. Ich kann nachlesen, <a href="/hauswert/#rwi-2019">woher die 23 Prozent aus einer Studie kommen</a>. Wie viel jemand für ein bestimmtes Haus zahlen würde, weiß ich damit nicht.</p>
+      <h3 id="schall">Wie laut wird es nachts bei mir?</h3>
+      <p>Für Stockum kann ich aus den <a href="/anlagen/#kartenansicht">ungefähren Punkten einer früheren Planung</a> keinen Pegel für dein Haus ablesen. In der Schallprognose würde ich nach der Zeile für den untersuchten Ort am Haus suchen. Sie heißt häufig „Immissionsort“. Vergleiche die erwartete Gesamtbelastung mit dem Richtwert für die Nacht, nicht mit dem für den Tag.</p>
+      <p>Nach <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_26081998_IG19980826.htm">TA Lärm, Nr. 2.3 und 3.2.1</a>, ist entscheidend, wo eine Überschreitung am ehesten zu erwarten ist. Nicht jedes Fenster muss deshalb eine eigene Zeile haben. Ich würde fragen: Welcher Punkt steht für mein Haus? Welche anderen Anlagen sind in die Rechnung eingegangen? Welche Betriebsweise wurde für die Nacht angenommen? Die Lautstärkeangabe aus dem Datenblatt allein beantwortet diese Fragen nicht. Ein Datenblatt nennt oft viele Betriebsweisen mit unterschiedlichen Pegeln, <a href="/technik/#schall">am Beispiel einer Nordex N163</a>. <a href="/verstehen/#schall">Entfernung im Modell verändern</a> · <a href="/gesetze/#laerm">Richtwerte und Schallprognose</a></p>
+      <h3>Schatten am Fenster</h3><p>An welchen Tagen und zu welcher Uhrzeit könnte ein Rotor Schatten auf das Fenster werfen? Ist die angegebene Dauer das theoretische Maximum oder die erwartete tatsächliche Beschattung? Was soll die Abschaltung auslösen? <a href="/faq/#schatten">So unterscheiden sich die Zeitangaben</a></p>
+      <h3>Eis und Wege</h3><p>Führt ein Weg oder eine Straße in der Nähe vorbei? Welche Einrichtung verhindert den Betrieb bei Eisansatz, und welche Hinweise gelten bei Stillstand? <a href="/faq/#eiswurf">Was der NRW-Erlass dazu verlangt</a></p>
+      <h3>Blick auf den Horizont</h3><p>Von welchem Standort aus wurde eine Visualisierung gemacht? Stimmen Augenhöhe, Blickrichtung und Größe? Ist der aktuelle Plan dargestellt? Eine Luftlinienmessung auf der <a href="/anlagen/#map">Karte</a> ersetzt diesen Blick nicht.</p>
+    </section>
+    <section>
+      <h2 id="beschwerde">Beschwerde über eine laufende Anlage: Wo melde ich eine Störung?</h2>
+      <p>Wenn dich die Betriebsgeräusche stören, kannst du dich an den <a href={sources.complaints}>Immissionsschutz des Kreises Coesfeld</a> wenden. Dort findest du das Formular „Nachbarschaftsbeschwerde“ online und als PDF. Du erreichst die Behörde auch unter <a href="tel:+492541186500">02541 18-6500</a> oder <a href="mailto:immissionsschutz@kreis-coesfeld.de">immissionsschutz@kreis-coesfeld.de</a>.</p>
+      <p>Der Kreis bittet um eine zeitnahe, möglichst genaue Schilderung. Ich würde mir Folgendes notieren:</p>
+      <ul>
+        <li>Datum, Beginn und Ende der Störung. Trat sie mehrfach auf?</li>
+        <li>Wo war sie zu bemerken? Im Freien oder in welchem Raum, bei offenem oder geschlossenem Fenster?</li>
+        <li>Was genau war zu hören oder zu sehen? Welche Anlage könnte es gewesen sein? Falls du es nicht weißt, lass die Ursache offen.</li>
+      </ul>
+      <p>Bei Schattenwurf würde ich auch das betroffene Fenster und die Uhrzeit des Schattenwechsels nennen und beim Kreis nach der Abschaltauflage für diesen Ort fragen. Das verlinkte Formular ist für Nachbarbeschwerden allgemein gedacht. Einen besonderen Meldeweg für Schattenwurf nennt die Seite nicht.</p>
+      <p>Wie der Kreis auf Hinweise zu Windrädern reagiert hat, beschreibt er <a href="https://www.kreis-coesfeld.de/aktuelles/pressemeldungen/details/news-kurzmessbericht-zur-schallabnahmemessung-eingegangen">am Beispiel Senden-Ottmarsbocholt vom 15. April 2026</a>. Die Ergebnisse einer Messung dort sagen nichts über die Geräusche an deinem Haus aus.</p>
+      <p class="note">Eine Beschwerde über den Betrieb ist etwas anderes als eine Einwendung gegen einen Antrag. Wenn du einen Bescheid anfechten möchtest, prüfe sofort die Rechtsbehelfsbelehrung. <a href="/gesetze/#rechtsschutz">Was nach der Entscheidung zu beachten ist</a></p>
+    </section>
+    <section id="nocebo">
+      <h2 id="erwartungen">Was haben Erwartungen mit Beschwerden zu tun?</h2>
+      <p>In einem Versuch bekamen 54 Menschen vorab unterschiedliche Informationen über Infraschall. Eine Gruppe sollte danach eher mit Beschwerden rechnen, die andere weniger. Alle erlebten zehn Minuten mit Infraschall und zehn Minuten ohne. Die Versuchspersonen wussten nicht, wann die Anlage tatsächlich Infraschall erzeugte.</p>
+      <p>Wer mit Beschwerden rechnen sollte, berichtete in beiden Situationen über mehr und stärkere Symptome als vor dem Versuch. In der anderen Gruppe stellte das Team keine Veränderung fest. Das ist ein Beispiel für den <strong>Nocebo-Effekt</strong>: Eine negative Erwartung kann beeinflussen, welche Beschwerden jemand erlebt. Das bedeutet nicht, dass die Beschwerden vorgetäuscht sind.</p>
+      <p><a href={sources.nocebo}>Crichton und andere, Health Psychology 2014 (Kurzfassung)</a> · <a href="https://doi.org/10.3389/fpubh.2014.00220">Einordnung aus derselben Forschungsgruppe, keine zweite Bestätigung</a></p>
+      <h3>Was passiert, wenn man den Effekt erklärt?</h3>
+      <p>Im <a href={sources.explanation}>Folgeversuch von Crichton und Petrie 2015 (Kurzfassung)</a> sahen 66 Personen zunächst Warnungen. Diesmal liefen Infraschall und hörbare Windparkgeräusche zusammen. Vor dem zweiten Durchgang bekam eine Gruppe den Nocebo-Effekt erklärt. Ihre Angaben zu Beschwerden und Stimmung kehrten zum Ausgangsniveau zurück. In der Gruppe, die eine körperliche Erklärung für die Beschwerden gehört hatte, blieben die Veränderungen bestehen.</p>
+      <p class="note"><strong>Korrektur vom 17. Dezember 2026:</strong> Ich hatte hier geschrieben, öffentliche Warnungen könnten bei Anwohnern genau das Leid erzeugen, vor dem sie warnen. Das ging über die Versuche hinaus. Ob ein bestimmter Mensch wegen hörbarer Geräusche, aus Sorge oder aus einem anderen Grund schlecht schläft, ist damit nicht geklärt. <a href="/forschung/#schall">Was über Belästigung und Schlaf bekannt ist</a></p>
+      <h3 id="australien">Wann meldeten sich Anwohner in Australien?</h3>
+      <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3797792/">Chapman und andere (2013, Kurzfassung)</a> trugen Meldungen über Lärm oder gesundheitliche Probleme bei 51 australischen Windparks zusammen. Von 129 Personen meldeten sich 116 erstmals nach 2009. Damals griffen Gruppen gegen Windkraft verstärkt Gesundheitsthemen auf.</p>
+      <p>Auf meiner früheren Startseite stand, Beschwerden seien erst aufgetreten, nachdem solche Gruppen vor Ort aktiv geworden waren. Das war zu weitgehend. Es gab schon vorher Meldungen. Die Studie erfasste, wann Menschen sich beschwerten, nicht wann ihre Symptome begannen oder was sie auslöste.</p>
+      <details><summary>Wie verlief der Versuch mit ausgeschaltetem WLAN?</summary>
+        <p>Im <a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=23438710&amp;retmode=text&amp;rettype=abstract">WLAN-Versuch von Witthöft und Rubin (2013, Kurzfassung)</a> blieb das Signal aus. Nach einem Warnfilm berichteten Personen mit bereits hoher Ängstlichkeit mehr Symptome. Diese Einschränkung fehlte früher hier. Auch die <a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=15784787&amp;retmode=text&amp;rettype=abstract">Übersicht von Rubin und anderen (2005, Kurzfassung)</a> betrifft elektromagnetische Felder, keinen Windanlagenschall.</p>
+        <p>Wie man über Infraschall und mögliche Wirkungen informieren kann, behandelt das <a href="https://www.umweltbundesamt.de/publikationen/aufklaerungskonzept-zu-infraschall-dessen-wirkungen">Aufklärungskonzept des Umweltbundesamts (TEXTE 111/2024)</a>.</p>
+      </details>
+    </section>
+    <section id="teilen"><h2>Was ich vor dem Teilen prüfen würde</h2>
+      <p>Eine Sorge kann ich weitererzählen, ohne sie zu bewerten. Bei einer Zahl frage ich: Woher kommt sie und worauf bezieht sie sich? Das gilt auch für beruhigende Vergleiche. Die <a href="/faktenchecks/autofahrt/">27 Jahre neben einem Windrad</a> aus der Diskussion zur Petition sind das Ergebnis einer Rechnung mit Schallpegeln.</p>
+      <p>Wer mitreden möchte, muss kein Geld investieren. <a href="/gesetze/#beteiligung">Mitsprache im Verfahren</a> und <a href="/buergerbeteiligung/">finanzielle Beteiligung</a> sind zwei verschiedene Dinge.</p>
+    </section>
+    <section id="kontakt"><h2>Wo kann ich nachfragen?</h2><p>Geht es um ein Vorhaben? <a href="#mitreden">Zu den Bekanntmachungen von Gemeinde und Kreis</a>. Geht es um den laufenden Betrieb? <a href="#beschwerde">Zum Kontakt beim Immissionsschutz</a>.</p><p>Wenn du eine Aussage auf dieser Seite für falsch hältst, freue ich mich über eine <a href="mailto:kontakt@windkraft-nottuln.de">Nachricht mit der konkreten Stelle</a>. Für eine Frage zu dieser Seite musst du mir keine Wohnadresse schicken.</p></section>
+  </article>
 </Default>

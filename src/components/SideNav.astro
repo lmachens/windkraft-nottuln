@@ -1,45 +1,42 @@
 ---
-export interface NavSection {
-  href: string;
-  label: string;
+interface Props {
+  items: [string, string][];
+  claims: {id:string; label:string}[];
 }
-
-export interface ClaimSection {
-  id: string;
-  label: string;
-}
-
-export interface Props {
-  title?: string;
-  sections: NavSection[];
-  hasClaimSubnav?: boolean;
-  claims?: ClaimSection[];
-  /** ID-Wert der Hauptsection, deren Sub-Nav (claims) ausgeklappt werden soll */
-  claimsParentSection?: string;
-}
-
-const {
-  title = 'Inhalt',
-  sections,
-  hasClaimSubnav = false,
-  claims = [],
-  claimsParentSection = 'faktencheck',
-} = Astro.props;
+const {items,claims} = Astro.props;
 ---
-
-<nav class="side-nav" id="sideNav">
-  <div class="side-nav-title">{title}</div>
-  {sections.map((s) => (
-    <>
-      <a href={s.href}>{s.label}</a>
-      {hasClaimSubnav && s.href === `#${claimsParentSection}` && claims.length > 0 && (
-        <div class="side-nav-sub" id="claimNav">
-          <div class="claim-counter" id="claimCounter">Gelesen: <strong>0</strong>/{claims.length}</div>
-          {claims.map((c) => (
-            <a href={`#${c.id}`}><span class="chk"></span>{c.label}</a>
-          ))}
-        </div>
+<nav class="side-nav" id="sideNav" aria-label="Seitennavigation" data-pagefind-ignore>
+  <div class="side-nav-title">Inhalt <span class="position"></span></div>
+  <div class="side-nav-list">
+    {items.map(([id,label]) => <>
+      <a href={'#'+id}>{label}</a>
+      {id==='faktencheck' && claims.length>0 && (
+        <details class="side-nav-sub" id="claimNav">
+          <summary>Prüfpunkte <span id="claimCounter" hidden><strong>0</strong>/{claims.length} gesehen</span></summary>
+          {claims.map(c => <a href={'#'+c.id}><span class="chk" aria-hidden="true"></span>{c.label}</a>)}
+        </details>
       )}
-    </>
-  ))}
+    </>)}
+  </div>
 </nav>
+<style>
+  .side-nav{display:none}
+  /* A negative margin places the original left rail outside the 750px reading column.
+     Sticky, rather than fixed, keeps it out of the header and footer. */
+  @media screen and (min-width:1260px) and (min-height:410px){
+    :global(.reader) > .side-nav{display:flex;flex-direction:column;position:sticky;top:calc(var(--mast-height) + 1.15rem);float:left;margin-left:-247px;width:224px;max-height:calc(100dvh - var(--mast-height) - 2.3rem);z-index:10;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--border-radius);box-shadow:var(--shadow-md);overflow:hidden;font:400 .95rem/1.35 var(--font-body)}
+  }
+  .side-nav-title{display:flex;justify-content:space-between;align-items:baseline;color:var(--color-primary-dark);font-weight:700;padding:.8rem .85rem;border-bottom:1px solid var(--color-border)}
+  .position{font-size:.875rem;font-weight:600;color:var(--color-primary)}
+  .side-nav-list{overflow-y:auto;scrollbar-width:thin;padding-block:.35rem;scroll-padding-block:1rem}
+  .side-nav a,.side-nav summary{display:block;color:var(--color-text);text-decoration:none;padding:.46rem .7rem;border-left:3px solid transparent;hyphens:auto}
+  .side-nav a:hover,.side-nav summary:hover{background:var(--color-bg);text-decoration:underline}
+  .side-nav :focus-visible{outline-offset:-3px}
+  .side-nav a[aria-current]{background:var(--color-primary-light);color:var(--color-primary);border-left-color:currentColor;font-weight:700}
+  .side-nav .side-nav-sub{margin:0;background:var(--color-bg);border-block:1px solid var(--color-border);border-radius:0;padding:0}
+  .side-nav .side-nav-sub summary{display:list-item;padding-left:.8rem;min-height:0;font:600 .9rem/1.4 var(--font-body);color:var(--color-primary)}
+  #claimCounter:not([hidden]){display:block;padding-left:1rem;color:var(--color-text-muted);font-size:.85rem}
+  .side-nav-sub a{display:flex;align-items:baseline;gap:.45rem;font-size:.88rem;padding:.38rem .55rem .38rem .85rem}
+  .chk{flex:none;width:.65rem;height:.65rem;border-radius:50%;border:1px solid var(--color-text-muted)}
+  .read .chk{background:var(--color-primary);border-color:var(--color-primary)}
+</style>

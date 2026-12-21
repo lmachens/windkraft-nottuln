@@ -22,7 +22,7 @@ const schema = {
 };
 ---
 
-<nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+<nav class="breadcrumbs" data-pagefind-ignore aria-label="Seitenpfad">
   <ol>
     {trail.map((c, idx) => (
       <li class="breadcrumbs__item">
@@ -42,9 +42,9 @@ const schema = {
 
 <style is:global>
   .breadcrumbs {
-    max-width: var(--max-width, 1200px);
+    width: var(--measure);
     margin: 0 auto;
-    padding: var(--space-sm) var(--space-md) 0;
+    padding: 1.35rem 0 0;
   }
   .breadcrumbs ol {
     list-style: none;
@@ -54,7 +54,7 @@ const schema = {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.5rem;
-    font-size: 0.8125rem;
+    font: 400 .98rem/1.4 var(--font-body);
     color: var(--color-text-muted);
   }
   .breadcrumbs__item { display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -73,7 +73,7 @@ const schema = {
     font-weight: 500;
   }
   .breadcrumbs__sep {
-    color: var(--color-border);
+    color: var(--color-text-muted);
     font-size: 0.875rem;
   }
 </style>

@@ -1,0 +1,327 @@
+---
+import { sources } from '../data/updates';
+import ShadowExample from './ShadowExample.astro';
+import WindScene from './WindScene.astro';
+import MunicipalShare from './MunicipalShare.astro';
+import '../styles/scenes.css';
+import EnergyExample from './EnergyExample.astro';
+import LandExample from './LandExample.astro';
+import EventBanner from './EventBanner.astro';
+const batGuide = 'https://artenschutz.naturschutzinformationen.nrw.de/artenschutz/web/babel/media/24_04_12_nrw-leitfaden%20windenergie%20arten-%20und%20habitatschutz_modul%20a_inkl.%20runderlass%20(versendet).pdf';
+---
+<div id="fakten" class="lesefassung">
+  <section id="gesundheit" class="kapitel">
+    <div class="wrap buch">
+      <h2>Gesundheit und Anwohner</h2>
+      <div class="text">
+        <h3>Macht Infraschall von Windrädern krank?</h3>
+        <p><strong>Dass Infraschall von Windrädern bei den am Wohnort üblichen Pegeln krank macht, ist bislang nicht belegt.</strong> Infraschall ist Schall mit sehr niedriger Frequenz.</p>
+        <p>In der Debatte wird eine Gesundheitsgefahr teils <a href="/dokumentation/faktencheck-prof-schulte.html#claim6">als gesichert vorausgesetzt</a>. Infraschall lässt sich tatsächlich messen. Ob er bei diesen Pegeln Beschwerden verursacht, ist eine andere Frage. Einen Überblick über Messungen und Versuche gibt das <a href={sources.windInfrasound}>Umweltbundesamt (2021, PDF)</a>.</p>
+        <p>In einem <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10032045/">Doppelblindversuch von 2023</a> verbrachten lärmempfindliche, sonst gesunde Erwachsene 72 Stunden mit künstlich erzeugtem Windrad-Infraschall. Zum Vergleich gab es einen Durchgang mit Scheinbeschallung.</p>
+        <p>Das Team maß, wie lange die Teilnehmenden nach dem Einschlafen wieder wach waren. Es fand keinen statistisch signifikanten Unterschied zwischen den beiden Durchgängen. <a href="/forschung/#infraschall">Was die Forschung zum Infraschall zeigt</a></p>
+        <p>Und die <a href="/faktenchecks/herzerkrankungen/">Herzdiagnosen in der Mainzer Untersuchung</a>? Das Poster zeigt Unterschiede zwischen Gemeinden. Es zeigt nicht, wie viel Infraschall die einzelnen Menschen abbekamen. Dass die Windräder die Erkrankungen verursacht haben, ist damit nicht nachgewiesen.</p>
+        <p>Für Infraschall am Wohnhaus nennt die <a href={sources.nightNoise}>TA Lärm (Nr. 7.3)</a> keinen eigenen Grenzwert. Bei Geräuschen, deren Energie vorwiegend unter 90 Hertz liegt, sind die örtlichen Verhältnisse im Einzelfall zu beurteilen. <a href="/gesetze/#laerm">Was dabei in Wohnräumen geprüft wird</a></p>
+        <h3 id="nocebo">Kann die Sorge vor Infraschall Beschwerden auslösen?</h3>
+        <p><strong>Ja. Wer mit Beschwerden rechnet, kann sie tatsächlich spüren, auch wenn der erwartete Auslöser fehlt.</strong> Das nennt man Nocebo-Effekt. Die Beschwerden sind dabei echt.</p>
+        <p>In einem <a href={sources.nocebo}>Doppelblindversuch von Crichton und anderen (2014, Kurzfassung)</a> sahen 54 Menschen unterschiedliche Beiträge über Infraschall. Bei einer Gruppe sollten die Beiträge die Erwartung wecken, dass Beschwerden auftreten, bei der anderen möglichst wenig. Dann bekamen alle zehn Minuten Infraschall und zehn Minuten Scheinbeschallung. Sie wussten nicht, wann der Infraschall eingeschaltet war.</p>
+        <p>Die Gruppe, die mit Beschwerden rechnete, meldete mehr und stärkere Symptome als vor dem Versuch. <strong>Das geschah mit und ohne Infraschall.</strong> In der anderen Gruppe änderten sich die Angaben nicht.</p>
+        <p>Was hilft? In einem <a href={sources.explanation}>Folgeversuch mit 66 Personen (2015, Kurzfassung)</a> erklärte das Team einer Gruppe vor dem zweiten Durchgang den Nocebo-Effekt. In dieser Gruppe gingen die berichteten Beschwerden auf das Ausgangsniveau zurück. In der Gruppe, die eine körperliche Erklärung gehört hatte, blieben sie erhöht.</p>
+        <p>Ein ähnliches Ergebnis gab es in einem <a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=23438710&amp;retmode=text&amp;rettype=abstract">WLAN-Versuch mit 147 Personen (Kurzfassung)</a>. Das Signal blieb aus. Wer schon vorher besonders ängstlich war, berichtete nach einem Warnfilm über mehr Symptome als nach dem Vergleichsfilm.</p>
+        <p>Und außerhalb des Labors? Bei 51 australischen Windparks erfasste ein Team 129 Menschen, die sich über Lärm oder gesundheitliche Probleme beschwert hatten. 116 meldeten sich erstmals nach 2009, als Windkraftgegner verstärkt vor Gesundheitsgefahren warnten. Wie viele Beschwerden der Nocebo-Effekt erklärt, lässt sich daraus nicht ableiten. <a href="/betroffenheit/#australien">Was die australische Studie erfasste</a> · <a href="/betroffenheit/#nocebo">Die Versuche im Detail</a></p>
+        <h3>Wie viel Infraschall entsteht im Auto?</h3>
+        <p>Bei einer Messung der Universität Bayreuth lagen die Messgeräte direkt hinter der Rückbank. Die <a href={sources.drive}>Rückfahrt dauerte dreieinhalb Stunden</a>. Für dieselbe Menge an Infraschallenergie hätte das <a href={sources.harsdorf}>Windrad in Harsdorf</a> in 300 Metern Entfernung rechnerisch rund 27 Jahre gebraucht.</p>
+        <p>Das <a href={sources.harsdorfType}>Harsdorfer Windrad</a> hat einen 66-Meter-Rotor. Bei neueren Anlagen mit bis zu 170 Metern Rotordurchmesser in Schweden fanden Forschende höhere Infraschallpegel als in früheren Arbeiten zu kleineren Anlagen. Die 27 Jahre lassen sich deshalb nicht auf jedes Windrad übertragen. Verglichen wurde die Schallenergie, nicht die gesundheitliche Wirkung. <a href="/faktenchecks/autofahrt/">Wie aus Stunden Jahre werden</a> · <a href="/forschung/#grosse-anlagen">Was in Schweden gemessen wurde</a></p>
+        <h3>Und wenn mich das Windrad nachts wach hält?</h3>
+        <p>Das hörbare Auf und Ab des Rotorgeräuschs kann stören. Fachleute nennen es Amplitudenmodulation. Wer es hört, nimmt deshalb nicht automatisch Infraschall wahr.</p>
+        <p>Dass Windradgeräusche Menschen belästigen können, ist laut einer <a href={sources.noise}>Übersichtsarbeit von 2026 (Kurzfassung)</a> besser belegt als ihr Einfluss auf den Schlaf. <a href="/forschung/#schall">Was Schlafmessungen und Befragungen zeigen</a></p>
+        <p>Angenommen, im Schallgutachten stehen für die Nacht vor deinem Haus 42 Dezibel, angegeben als Beurteilungspegel in dB(A). In einem allgemeinen Wohngebiet wäre das über dem Richtwert von 40 dB(A). In einem Dorfgebiet läge derselbe Wert unter dem Richtwert von 45 dB(A). <a href={sources.nightNoise}>Die Richtwerte der TA Lärm, Nr. 6.1</a></p>
+        <p>In einem reinen Wohngebiet liegt der Richtwert nachts bei 35 dB(A). Die Einstufung des Gebiets macht also einen Unterschied. <a href="/betroffenheit/#schall">So liest du die Schallprognose für dein Haus</a></p>
+        <p>In Senden-Ottmarsbocholt meldeten sich Anwohner wegen störender Betriebsgeräusche beim Kreis. Die Messung an den beiden Windrädern zeigte laut Kreis keine Auffälligkeiten. Gemessen wurde, wie viel Schall die Anlagen abgaben, nicht wie die Menschen zu Hause schliefen. <a href="/petition/#ottmarsbocholt">Was der Kreis im April 2026 mitgeteilt hat</a></p>
+        <h3>Sind größere Windräder lauter?</h3>
+        <p>Die Höhe allein sagt nicht, wie laut es am Haus wird. Schon beim selben Windrad ändert sich das Geräusch mit der Betriebsweise. Beim Modell Nordex N163/6.X sinkt der Schallleistungspegel ohne gezackte Blattkante vom leistungsstärksten zum leisesten Modus von 108,4 auf 99,5 dB(A). Zugleich sinkt die Nennleistung von 6.800 auf 3.380 Kilowatt. <a href="/technik/#schall">Die Werte aus dem Datenblatt und der Einfluss der Blattkante</a></p>
+        <p>Das beschreibt den Schall an der Anlage. Was davon am Haus ankommt, hängt unter anderem von der Entfernung ab. <a href="/verstehen/#schall">Was ändert sich bei doppeltem Abstand?</a></p>
+        <h3 id="wohnen">Wie lange fällt Schatten auf mein Fenster?</h3>
+        <p>Steht das Windrad östlich von deinem Haus, kann die Morgensonne durch den Rotor auf dein Fenster scheinen. Bei jedem vorbeiziehenden Blatt wird es kurz dunkler. Das ist Schattenschlag.</p>
+        <p><strong>Eine Abschaltautomatik kann den Rotor gezielt anhalten.</strong> Dafür zählt, wann der Schatten dein Fenster treffen kann und wie viel Schattenzeit dort noch übrig ist. Die Zeiten aller Windräder zählen zusammen.</p>
+        <p>Für die Planung rechnet man mit ständigem Sonnenschein und laufendem Rotor in der ungünstigsten Stellung. Dafür gelten als Richtwerte <strong>30 Minuten am Tag und 30 Stunden im Jahr.</strong> Erfasst die Automatik mit einem Sensor, wann die Sonne tatsächlich scheint, gelten stattdessen <strong>acht Stunden im Jahr</strong>. Die Tagesgrenze bleibt gleich.</p>
+        <ShadowExample />
+        <p><a href="/faq/#schatten">Wie die Schattenzeiten berechnet werden</a> · <a href="/betroffenheit/#wohnlage">Worauf ich im Gutachten für mein Haus achten würde</a></p>
+        <h3 id="nachtlicht">Warum blinken manche Windräder nachts noch rot?</h3>
+        <p>Die Lichter warnen den Flugverkehr. Bei der bedarfsgesteuerten Nachtkennzeichnung überwacht das System einen Luftraum von mindestens vier Kilometern Radius. Er reicht vom Boden bis mindestens 600 Meter <strong>über das Hindernis</strong>.</p>
+        <p>Die Lichter dürfen ausgehen, wenn sich dort kein relevantes Luftfahrzeug befindet, das System zuverlässig arbeitet und die Beleuchtung nicht von außen eingeschaltet wurde. Deshalb kann es auch blinken, wenn du kein Flugzeug siehst. <a href={sources.bnk}>Vorschrift für die Nachtkennzeichnung</a> · <a href="/faq/#nachtlicht">Für welche Anlagen sie gilt</a></p>
+        <h3>Welche Regeln gelten während der Bauarbeiten?</h3>
+        <p>Für Baumaschinen gelten eigene Richtwerte. In Gebieten mit vorwiegend Wohnungen nennt die <a href="https://www.verwaltungsvorschriften-im-internet.de/bsvwvbund_19081970_IGI7501331.htm">Verwaltungsvorschrift zum Baulärm (Nr. 3.1)</a> tagsüber 55 und nachts 40 dB(A). Als Nacht gilt hier die Zeit von 20 bis 7 Uhr.</p>
+      </div>
+    </div>
+  </section>
+  <section id="natur" class="kapitel">
+    <div class="wrap buch">
+      <h2>Natur und Artenschutz</h2>
+      <div class="text">
+        <h3>Sterben Vögel und Fledermäuse an Windrädern?</h3>
+        <p><strong>Ja.</strong> Die <a href={sources.birdFinds}>Vogelschutzwarte Brandenburg (Excel, Stand 5. Februar 2026)</a> hat aus ganz Deutschland unter anderem Meldungen über 831 tote Rotmilane und 34 tote Kraniche an Windrädern gesammelt. Aus NRW stammen 98 dieser Rotmilanmeldungen und eine Kranichmeldung. <a href="#fledermaeuse">Welche Fledermäuse wurden gefunden?</a></p>
+        <p>Die Fundmeldungen aus vielen Jahren sind keine Jahresstatistik. Für den Vergleich mit anderen Todesursachen gibt es <strong>Schätzungen pro Jahr</strong>.</p>
+        <table class="vergleich" id="vogelvergleich">
+          <caption>Vogelverluste pro Jahr in Deutschland laut <a href={sources.birdEstimates}>NABU</a> (Schätzungen)</caption>
+          <tbody>
+            <tr><th scope="row">Glasscheiben</th><td>100 bis 115 Millionen</td></tr>
+            <tr><th scope="row">Katzen</th><td>20 bis 100 Millionen</td></tr>
+            <tr><th scope="row">Straße und Bahn</th><td>rund 70 Millionen</td></tr>
+            <tr><th scope="row">Windräder</th><td>rund 100.000</td></tr>
+          </tbody>
+        </table>
+        <p>Die <a href={sources.birdGlass}>Vogelschutzwarten (S. 29, PDF)</a> haben für Glas Zahlen aus den USA auf deutsche Gebäude übertragen. Bei Katzen ist schon die Spanne der Schätzung groß. Aus diesen Zahlen lässt sich <a href="/faq/#voegel">kein verlässlicher Anteil an allen Vogeltodesfällen</a> berechnen.</p>
+        <h3>Warum kommt es auf die Vogelart an?</h3>
+        <p>An Scheiben verunglücken laut NABU vor allem kleine, häufige Arten. An Windrädern kann es auch <a href="https://www.nabu.de/natur-und-artenwissen/voegel/gefahren-fuer-voegel/100000-tote-voegel-durch-windraeder">Greifvögel wie den Rotmilan</a> treffen. Für einen konkreten Standort kommt es deshalb darauf an, wo die Tiere brüten und auf Nahrungssuche gehen.</p>
+        <p>Ein europäisches Team untersuchte 624 Todesfälle bei voll flugfähigen Rotmilanen mit GPS-Sendern. Es ordnete <strong>68 dem Straßenverkehr, 34 der Bahn und 24 den Windrädern</strong> zu. Auch unsichere Zuordnungen zählten mit. <a href="/forschung/#rotmilan-todesursachen">Wie das Team die Todesursachen ermittelt hat (noch nicht abschließend begutachtete Studie)</a></p>
+        <h3>Was schützt einen Rotmilan am Brutplatz?</h3>
+        <p>Für den Rotmilan nennt das <a href="https://www.gesetze-im-internet.de/bnatschg_2009/anlage_1.html">Bundesnaturschutzgesetz</a> drei Entfernungen vom Brutplatz: 500 Meter für den Nahbereich, 1.200 Meter für den zentralen und 3.500 Meter für den erweiterten Prüfbereich. <a href="/faq/#rotmilan">Was die drei Bereiche für die Prüfung bedeuten</a></p>
+        <p>Für Buxtrup nennt der <a href={sources.buxtrupWildlife}>Umweltbericht zum Planentwurf (S. 57 und 58, PDF)</a> mehrere Möglichkeiten: etwa Abschaltungen, wenn auf den umliegenden Flächen gemäht wird, oder eine Abschaltung vom 15. Juni bis 31. Juli. Eine weitere Alternative ist ein Kamerasystem. Erkennt es einen heranfliegenden Rotmilan, muss der Rotor rechtzeitig abbremsen. <a href="/forschung/#technik">Wie die Vogelerkennung funktioniert</a></p>
+        <h3>Fliegen Kraniche über die Rotoren hinweg?</h3>
+        <p>Nicht immer. Sieben Kraniche mit GPS-Sendern flogen auf dem Zug <a href="https://kraniche.de/de/news-leser/wie-hoch-fliegen-kraniche-eigentlich.html">im Schnitt 300 Meter hoch</a>. Das ist keine Mindesthöhe. Auf dem Weg vom Schlafplatz zum Futter fliegen Kraniche auch tiefer. <a href="/faq/#zugvoegel">Welche Rolle Nebel und Rastplätze spielen</a></p>
+        <p>Wie schützt man die Vögel während des Zugs? Das <a href="https://www.naturschutz-energiewende.de/fragenundantworten/189-stoerungsempfindlichkeit-kollisionsgefaehrdung-kranich-windenergieanlagen/">Kompetenzzentrum Naturschutz und Energiewende</a> beschreibt eine Meldekette für besonders gefährdete Strecken: Melden Beobachter einen Massenzug, wird die Wettervorhersage am Windpark geprüft. Ist eine Schlechtwetterfront angekündigt, werden die Anlagen für den Durchzug abgeschaltet. Erst nach Freigabe dürfen sie wieder anlaufen.</p>
+        <p>Bei rastenden Gänsen geht es auch darum, ob sie Felder in der Nähe von Windrädern noch nutzen. Am Unteren Niederrhein wurde das sieben Jahre lang untersucht. Laut <a href={batGuide+'#page=61'}>NRW-Leitfaden (PDF-S. 61 und 62)</a> ließ sich dort über 200 Meter hinaus keine Meidung feststellen. Die angrenzenden Schlafgewässer waren nicht betroffen. <a href="/faq/#zugvoegel">Was das für die Standortprüfung bedeutet</a></p>
+        <h3 id="fledermaeuse">Welche Fledermäuse werden an Windrädern tot gefunden?</h3>
+        <p>In Groß-Rietz in Brandenburg fand ein Forschungsteam an zwei Windrädern in zwei Monaten <strong>37 tote Fledermäuse</strong>. Die Anlagen liefen ohne Abschaltzeiten zum Fledermausschutz. Bei jeder zweiten der 32 Suchen fand das Team mindestens ein Tier.</p>
+        <table class="vergleich">
+          <caption>Funde an beiden Windrädern zusammen, August und September 2022</caption>
+          <tbody>
+            <tr><th scope="row">Großer Abendsegler</th><td>16</td></tr>
+            <tr><th scope="row">Mückenfledermaus</th><td>10</td></tr>
+            <tr><th scope="row">Rauhautfledermaus</th><td>5</td></tr>
+            <tr><th scope="row">Kleiner Abendsegler</th><td>3</td></tr>
+            <tr><th scope="row">Zwergfledermaus</th><td>3</td></tr>
+          </tbody>
+        </table>
+        <p>Die beiden Windräder in Groß-Rietz wurden 2001 auf einem Acker errichtet. In Ullersdorf suchte das Team zur selben Zeit an zwei Windrädern, die seit 2014 im Wald mit Schutzsteuerung liefen. Bei 25 Suchen fand es dort <strong>keine tote Fledermaus</strong>. Wie viel des Unterschieds an der Abschaltung lag, lässt sich an diesen beiden Orten allein nicht ablesen. <a href={sources.batSearch}>Scholz und andere (2023), Abschnitte 2.1 bis 2.2 und 3.1</a></p>
+        <h3>Fliegen die Tiere unter den neuen Rotoren hindurch?</h3>
+        <p>Das kommt auf den Turm und die Länge der Blätter an. In Groß-Rietz blieb die Blattspitze mindestens <strong>53 Meter</strong> über dem Boden. Bei zwei in Nottuln geplanten Windrädern desselben Typs sind es einmal <a href={sources.nottuln175}>24,5 Meter</a> und einmal <a href={sources.darup175}>74,5 Meter</a>. Beide sind höher als die alten Windräder, aber eines reicht deutlich weiter nach unten. <a href="/technik/#generationen">Die vier Rotoren im Vergleich</a> · <a href="/stockum/#anlagentyp">Welche Maße für Stockum belegt sind</a></p>
+        <p><strong>Und in NRW?</strong> Von 77 gemeldeten Funden an Windrädern in Nordrhein-Westfalen waren 48 Zwergfledermäuse. Die Vogelschutzwarte sammelt die Meldungen seit 2002. Nicht überall wird gleich oft gesucht. <a href="/forschung/#fundmeldungen">Welche Arten in NRW und bundesweit gemeldet wurden</a></p>
+        <h3>Welche Arten wurden in Nottuln nachgewiesen?</h3>
+        <p>Zwischen Nottuln und Appelhülsen, bei Beisenbusch, haben Fachleute im Sommer 2022 Rufe von <a href={sources.batSurvey}>mindestens neun Arten</a> aufgenommen. Abendsegler, Breitflügel-, Mücken- und Zwergfledermaus wurden dort nachgewiesen und gehören laut <a href={batGuide+'#page=21'}>NRW-Leitfaden (PDF-S. 21 und 22)</a> zu den Arten, die besonders durch Kollisionen gefährdet sind. <a href="/forschung/#fledermaeuse-nottuln">Welche Arten das Team noch gehört hat</a></p>
+        <p><strong>Was zeigen die Flugdaten der Großen Abendsegler?</strong> Ein Forschungsteam verfolgte acht Tiere in der Uckermark mit GPS. Über Äckern und Grünland lagen 95 Prozent der GPS-Ortungen in höchstens 144 Metern Höhe. Wie viele davon lagen auf Höhe der Rotoren? Im Untersuchungsgebiet drehten sich viele Rotorblätter zwischen 67 und 133 Metern über dem Boden. In diesem Höhenbereich lagen 80 von 1.009 Ortungen der fünf Männchen im Frühsommer und 711 von 2.469 Ortungen der drei Weibchen im Hochsommer.</p>
+        <p>Die <a href={sources.batFlights}>Ortungen dieser acht Abendsegler (Abb. 5)</a> zeigen, dass die Tiere in Rotorhöhe flogen. Sie sagen nicht, wie oft sie mit einem Rotorblatt zusammenstießen. Auf der früheren Startseite hatte ich die 95 Prozent fälschlich auf alle Fledermausflüge bezogen. <a href="/forschung/#flughoehe">Warum ein Ortungspunkt kein ganzer Flug ist</a></p>
+        <p>Die <a href={sources.bechstein}>Bechsteinfledermaus</a> jagt dagegen oft ein bis drei Meter über dem Boden, aber auch in Baumkronen. Sie gehört zu den Schutzzielen der europäischen Schutzgebiete <a href="https://natura2000-meldedok.naturschutzinformationen.nrw.de/natura2000-meldedok/de/fachinfo/listen/meldedok/DE-4010-302">Baumberge</a> und <a href="https://natura2000-meldedok.naturschutzinformationen.nrw.de/natura2000-meldedok/de/fachinfo/listen/meldedok/DE-4009-301">Roruper Holz mit Kestenbusch</a>.</p>
+        <p>Bleiben zwischen der untersten Blattspitze und den Baumkronen mindestens 50 Meter, gilt eine Kollision für diese Art laut <a href={sources.batHeight}>Zusammenfassung des Kompetenzzentrums Naturschutz und Energiewende</a> als unwahrscheinlich. Beim Bau können trotzdem Bäume mit Quartieren verloren gehen. <a href="/forschung/#wald">Wie Windräder den Lebensraum im Wald verändern</a></p>
+        <h3>Sterben Fledermäuse am Luftdruck oder am Aufprall?</h3>
+        <p>Druckunterschiede können Gewebe verletzen. Fachleute sprechen von einem Barotrauma. Bei der Untersuchung von 262 toten Fledermäusen fanden <a href="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&amp;id=22291071&amp;retmode=text&amp;rettype=abstract">Rollins und andere (2012, Kurzfassung)</a> bei 190 Tieren Verletzungen, die zu einem Aufprall passten. Das Team sah darin die Hauptursache. <a href="/forschung/#fledermaeuse">Warum innere Blutungen allein die Frage nicht klären</a></p>
+        <h3 id="fledermausschutz">Wann schalten Windräder für Fledermäuse ab?</h3>
+        <p>Ein Beispiel aus dem <a href={batGuide+'#page=47'}>NRW-Leitfaden zum Artenschutz (2024, PDF-S. 47)</a> zeigt, wie das an einem warmen Sommerabend funktioniert. Im umfassenden Abschaltprogramm müssen diese Bedingungen zusammenkommen:</p>
+        <table class="vergleich">
+          <caption>Abschaltung zum Fledermausschutz</caption>
+          <tbody>
+            <tr><th scope="row">Zeitraum</th><td>1. April bis 31. Oktober</td></tr>
+            <tr><th scope="row">Tageszeit</th><td>Sonnenuntergang bis Sonnenaufgang</td></tr>
+            <tr><th scope="row">Temperatur</th><td>über 10 °C</td></tr>
+            <tr><th scope="row">Wind in Gondelhöhe, im Mittel über zehn Minuten</th><td>unter 6 m/s</td></tr>
+          </tbody>
+        </table>
+        <WindScene scene="bat-night" />
+        <p>Der <a href={sources.buxtrupWildlife}>Umweltbericht für Buxtrup (S. 58, PDF)</a> nennt diese Kombination aus Jahreszeit, Nacht, Temperatur und Wind als mögliche Schutzmaßnahme im Planentwurf.</p>
+        <p>Die Zeiten lassen sich an den Standort anpassen. Beim <a href={batGuide+'#page=50'}>Gondelmonitoring (PDF-S. 50 und 51)</a> zeichnen Geräte oben am Windrad über zwei vollständige Aktivitätsperioden die Ultraschallrufe auf. Aus den Daten berechnet die Software ProBat, wann die Anlage an diesem Standort zum Schutz der Tiere abschalten soll. Verbindlich sind die Auflagen der Genehmigung.</p>
+        <h3>Wie viel bringt der Schutz, wie viel Strom kostet er?</h3>
+        <p>Ein Forschungsteam verglich 30 Windparks in Frankreich. In einem Teil der Parks ließen die Betreiber die Rotoren in warmen Nächten bei wenig Wind langsamer laufen. In anderen Parks blieb der Betrieb unverändert.</p>
+        <p>Für die Gruppe, zu der Zwerg-, Mücken- und Rauhautfledermäuse gehören, sank die geschätzte Zahl getöteter Tiere je Anlage <strong>von 5,18 auf 0,93</strong>. In den Vergleichsparks ohne Drosselung stieg sie von 2,45 auf 4,42.</p>
+        <p>Für die Gruppe mit den Abendseglern sank die Schätzung <strong>von 0,83 auf 0,13</strong>. In den Vergleichsparks gab es bei dieser Gruppe keine statistisch eindeutige Veränderung. Alle Werte beziehen sich auf den jeweiligen Beobachtungszeitraum, nicht auf ein ganzes Jahr.</p>
+        <p>Die <a href={sources.bats}>Studie von Ravache und anderen (2026, Abb. 3)</a> fand einen Schutzeffekt für zwei Fledermausgruppen. Bei nachts ziehenden Vögeln sanken die Zahlen auch in den Vergleichsparks. Für diese Vögel ließ sich keine zusätzliche Schutzwirkung der Drosselung nachweisen. <a href="/forschung/#fledermaeuse">Wie die Forschenden die Wirkung ermittelt haben</a></p>
+        <p>Für Abschaltungen zum Fledermausschutz in gemäßigten Klimazonen schätzt eine <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11075649/">Übersichtsarbeit von 2024</a> den Ertragsverlust auf <strong>etwa ein bis vier Prozent der Jahresproduktion</strong>. Bei zehn Millionen Kilowattstunden im Jahr entspräche das 100.000 bis 400.000 Kilowattstunden.</p>
+      </div>
+    </div>
+    <EventBanner badge="Klarstellung" href="/faktenchecks/#fledermaeuse-wn" textBefore="Fliegen heimische Fledermäuse bis zu den Rotoren?" linkLabel="Zum Zitat in den WN" />
+  </section>
+  <section id="energie" class="kapitel">
+    <div class="wrap buch">
+      <h2>Windstrom und Klimaschutz</h2>
+      <div class="text">
+        <h3>Wie viel Windstrom erzeugt Nottuln schon?</h3>
+        <p>2024 erzeugten die Windräder in Nottuln rund 16 Millionen Kilowattstunden. Der Nettostromverbrauch der Gemeinde lag bei 63 Millionen Kilowattstunden. Die Jahresmenge aus Wind entsprach damit <strong>etwa einem Viertel des Verbrauchs.</strong> <a href="/energie/#muensterland">Die Zahlen für Nottuln und das Münsterland</a></p>
+        <p>Für neue Windräder taugt der Durchschnitt der alten Anlagen nicht als Prognose. In Darup hat eine Anlage von 1998 eine Leistung von 500 Kilowatt. Für ein neues Windrad sind dort 7.000 Kilowatt geplant. <a href="/technik/#leistung">Warum die 14-fache Leistung nicht automatisch 14-mal so viel Strom bedeutet</a></p>
+        <h3>Wie steht Münster im Vergleich zu Nottuln da?</h3>
+        <p>Die Windräder im Stadtgebiet von Münster erzeugten im selben Jahr 146,7 Millionen Kilowattstunden. Das ist gut neunmal so viel wie in Nottuln. Der Verbrauch war mit 1.447 Millionen Kilowattstunden aber rund 23-mal so hoch. Gemessen am eigenen Verbrauch lag Münster deshalb mit <strong>10,1 Prozent</strong> hinter Nottuln mit <strong>25,4 Prozent</strong>. <a href="/energie/#muensterland">Der Vergleich mit den vier Kreisen im Münsterland</a></p>
+        <h3 id="muenster">Warum baut Münster nicht selbst?</h3>
+        <p>In der <a href="/petition/#muenster">Petition zu Stockum</a> wird gefordert, Münster solle eigene Flächen nutzen. <strong>In Münster stehen bereits Windräder.</strong> Das heißt aber nicht, dass sie den Stadtwerken gehören. Für je zwei Windräder in Roxel und Amelsbüren nennen die <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie">Stadtwerke Münster</a> die Genossenschaft Unsere Münster-Energie als Eigentümerin.</p>
+        <p>Die Stadtverwaltung will weitere Standorte prüfen: drei Windräder in Handorf, je zwei in Nienberge und Wolbeck und eines in Hiltrup. Warum ist mal von vier, mal von acht die Rede? Es geht um <strong>vier Stadtteile mit Platz für höchstens acht Windräder</strong>. Die <a href={sources.muensterPlan}>Vorlage vom 17. Dezember 2026 (PDF, S. 8)</a> rechnet damit, dass in den nächsten Jahren ein Teil davon gebaut wird.</p>
+        <p>Der <a href={sources.muensterDates}>Rat soll am 24. Februar 2027 beraten</a>. Ein Ja zum Konzept würde noch keinen Bau erlauben. Die Vorlage nennt die Stadtwerke für keinen der Standorte als Vorhabenträger. Sie ist also auch keine Ankündigung, dass die sechs für Stockum geplanten Windräder nach Münster umziehen. <a href="/faq/#muenster">Welche Flächen die Stadt vorschlägt</a></p>
+        <h3 id="ausprobieren">Genug Strom und trotzdem Zukauf?</h3>
+        <p>Stell dir einen Ort ohne Stromspeicher vor. Er braucht in zwei Stunden jeweils drei Megawattstunden (MWh). Das Windrad liefert genau die sechs MWh, aber alle in der ersten Stunde.</p>
+        <WindScene scene="power-flow" />
+        <p>Insgesamt passt die Menge. Trotzdem muss der Ort in der zweiten Stunde drei MWh aus dem Netz beziehen. Genauso wenig verrät eine Jahresbilanz, ob der Strom in jeder Stunde reicht. <a href="/verstehen/#strom">Was sich bei gleichmäßigem Wind ändert</a></p>
+        <EnergyExample />
+        <h3>Warum steht ein Windrad still, obwohl Wind weht?</h3>
+        <p>In einer warmen Nacht kann der Fledermausschutz der Grund sein, an einem sonnigen Morgen der Schatten auf dem Nachbarhaus. Beides kann auch bei freier Leitung passieren. <a href="#fledermausschutz">Beispiel für eine Abschaltung im Juli</a> · <a href="#wohnen">Wann der Schatten zählt</a></p>
+        <p><strong>Wird für den Stillstand bezahlt?</strong> Für eine Flaute gibt es keinen Ausgleich wegen eines Netzengpasses. Verlangt der Netzbetreiber dagegen eine Drosselung, kann ein finanzieller Ausgleich anfallen. Das ist keine Förderung nach dem EEG. <a href="/faq/#eeg-verguetung">Wann der Netzbetreiber zahlen muss</a></p>
+        <h3>Wie viel Strom geht durch Netzengpässe verloren?</h3>
+        <p>Wenn eine Leitung überlastet wäre, lassen Netzbetreiber Kraftwerke vor dem Engpass weniger und an anderer Stelle mehr Strom erzeugen. Das nennt man Redispatch. Für 2025 meldet <a href={sources.congestion}>SMARD, das Stromportal der Bundesnetzagentur</a>, dass <strong>3,5 Prozent der erneuerbaren Stromerzeugung</strong> in Deutschland abgeregelt wurden. Das ist ein Anteil an der Strommenge, nicht an den Stunden, in denen ein Windrad stillstand.</p>
+        <p>Die Maßnahmen gegen Netzengpässe kosteten 2025 vorläufig rund 3,07 Milliarden Euro. Davon entfielen rund 433 Millionen Euro auf den Ausgleich für abgeregelte erneuerbare Anlagen, also etwa 14 Prozent. <a href="/faq/#redispatch-kosten">Wofür der Rest anfiel</a> · <a href="/faq/#stillstand">Was Ultranet und SuedLink ändern sollen</a></p>
+        <h3>Was passiert bei einer Dunkelflaute?</h3>
+        <p>Der Ort aus dem Beispiel braucht jede Stunde drei Megawattstunden. Liefert eine Stunde lang allein ein Speicher den Strom, muss er drei Megawattstunden abgeben. Für eine Nacht von zwölf Stunden wären es <strong>36 Megawattstunden</strong>. <a href="/energie/#speicher">Wie viel Energie Großbatterien in Deutschland speichern können</a></p>
+        <p>Wenn Wind und Sonne wenig Strom liefern, können auch andere Kraftwerke und das Verschieben von Verbrauch helfen. <a href="/energie/#dunkelflaute">Welchen Bedarf die Bundesnetzagentur bis 2035 sieht</a></p>
+        <h3 id="stromkosten">Was kostet Strom aus einem neuen Kraftwerk?</h3>
+        <p>Teilt man die Kosten für Bau und Betrieb über die Lebensdauer durch die erzeugte Strommenge, erhält man die Stromgestehungskosten. An einem windreicheren Standort verteilen sich dieselben Kosten auf mehr Kilowattstunden.</p>
+        <table class="vergleich">
+          <caption>Neue Anlagen in Deutschland, Modellrechnung des <a href={sources.lcoe}>Fraunhofer ISE (2024, PDF-S. 5, 20 und 21)</a></caption>
+          <thead><tr><th scope="col">Anlage</th><th scope="col">Cent je kWh</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Solarpark über 1 MW, Süddeutschland</th><td>4,1 bis 5,0</td></tr>
+            <tr><th scope="row">Solarpark über 1 MW, Norddeutschland</th><td>5,7 bis 6,9</td></tr>
+            <tr><th scope="row">Windrad an Land</th><td>4,3 bis 9,2</td></tr>
+            <tr><th scope="row">Windrad auf See (Offshore)</th><td>5,5 bis 10,3</td></tr>
+            <tr><th scope="row">Gas- und Dampfturbinenkraftwerk</th><td>10,9 bis 18,1</td></tr>
+            <tr><th scope="row">Kernkraftwerk</th><td>13,6 bis 49,0</td></tr>
+            <tr><th scope="row">Braunkohlekraftwerk</th><td>15,1 bis 25,7</td></tr>
+          </tbody>
+        </table>
+        <p>Warum ist die Spanne beim Atomstrom so groß? Für ein neues Kernkraftwerk setzt Fraunhofer je nach Modellfall sehr unterschiedliche Baukosten und Betriebsstunden an. <a href={sources.lcoe.replace('#page=5','#page=18')}>Rückbau und Endlagerung (PDF, S. 18)</a> sind nicht eingerechnet. Was der Weiterbetrieb eines bestehenden Kraftwerks kostet, steht nicht in dieser Tabelle.</p>
+        <p>Die Tabelle zeigt, was die Erzeugung kostet. Wer abends Strom braucht, kann mit Solarstrom vom Mittag erst dann etwas anfangen, wenn er zwischengespeichert wurde. <a href="/faq/#kosten">Was der Vergleich mit dem Preis auf der Stromrechnung zu tun hat</a></p>
+        <h3 id="braunkohle">Ist Braunkohlestrom beim CO₂ günstiger als Windstrom?</h3>
+        <p><strong>Nein. Für die gleiche Strommenge ist das falsch.</strong> Bei einem <a href="/faktenchecks/braunkohle/">Infoabend in Nottuln</a> ging es um die Rohstoffe für Windräder. Laut WN vom 17. Juli 2025 fiel dort auch der Vergleich mit modernen Braunkohlekraftwerken.</p>
+        <p>Herstellung und Rückbau der Windräder zählen mit. Für eine Kilowattstunde Windstrom an Land nennt das Umweltbundesamt insgesamt <a href={sources.avoidance.replace('#page=56','#page=55')}>16,71 Gramm CO₂ (Tabelle 13)</a>. Bei modernen Braunkohleblöcken mit 43 Prozent Nettowirkungsgrad entstehen <a href="https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/171207_uba_hg_braunsteinkohle_bf.pdf#page=33">rund 940 Gramm CO₂ (PDF-S. 33)</a> schon bei der Verbrennung. Wie viel Kupfer für ein Windrad gebraucht wird, ist eine andere Frage.</p>
+        <h3>Wie viel bringt ein Windrad fürs Klima?</h3>
+        <p>Liefert ein Windrad im Jahr zehn Millionen Kilowattstunden, vermeidet es rechnerisch rund <strong>7.550 Tonnen Treibhausgase</strong>, umgerechnet in CO₂. Dabei sind die Emissionen für das Windrad selbst schon abgezogen.</p>
+        <p>Das Beispiel nutzt den Durchschnitt für Wind an Land in Deutschland aus der <a href={sources.avoidance}>Emissionsbilanz 2024 des Umweltbundesamts (Tabelle 14, PDF)</a>. Entscheidend ist, welche Kraftwerke wegen des Windstroms weniger laufen. <a href="/faq/#vermeidung">Die Rechnung pro Kilowattstunde</a></p>
+        <h3>Wie groß ist Deutschlands Anteil an den weltweiten Emissionen?</h3>
+        <p>Nach der <a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf#page=153">Schnellschätzung der EU-Kommission für 2025 (PDF)</a> entfielen rund 1,2 Prozent der weltweiten Treibhausgase auf Deutschland. Pro Person waren es hier 8,0 Tonnen CO₂-Äquivalente, im <a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf#page=13">weltweiten Schnitt 6,6 Tonnen</a>. Die Rechnung lässt Landnutzung und Forstwirtschaft außen vor. <a href="/energie/#klima">Wie sich die deutschen Emissionen seit 1990 verändert haben</a></p>
+        <h3>Ist nicht schon mehr als die Hälfte unserer Energie erneuerbar?</h3>
+        <p>Beim Strom ja. 2025 deckten erneuerbare Energien in Deutschland <strong>55,1 Prozent des Bruttostromverbrauchs</strong>. Zählt man auch Wärme und Verkehr mit, lag der Anteil am gesamten Bruttoendenergieverbrauch laut <a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">Umweltbundesamt</a> vorläufig bei <strong>23,8 Prozent</strong>. Das gesetzliche <a href="https://www.gesetze-im-internet.de/eeg_2014/__1.html">Ziel von mindestens 80 Prozent bis 2030</a> bezieht sich auf Strom.</p>
+        <h3 id="energieunabhaengigkeit">Energieunabhängigkeit: Wo das Geld hinfließt</h3>
+        <p>Deutschland deckte 2025 laut <a href={sources.energyImports}>AG Energiebilanzen (PDF, S. 12)</a> <strong>65,6 Prozent seiner Energieversorgung</strong> durch Importe. Bei Mineralöl waren es mehr als 96 Prozent, bei Steinkohle 100 Prozent. Für Kohle, Öl und Gas gab Deutschland <strong>66,8 Milliarden Euro</strong> mehr für Einfuhren aus, als es mit Ausfuhren einnahm.</p>
+        <p>Wie viel davon kann Windstrom ersetzen? Läuft ein Gaskraftwerk wegen des Windes weniger, spart es Gas. Eine Gasheizung verbraucht deshalb noch keinen Kubikmeter weniger. Dafür müsste sich auch im Haus etwas ändern, etwa durch eine Wärmepumpe. <a href="/energie/#fossil">Wie viel Öl, Gas und Kohle kosten</a> · <a href="/energie/#geld">Welches Geld in der Region bleibt</a></p>
+        <h3 id="klima">Ist Nottuln klimaneutral, wenn es mehr Strom erzeugt als verbraucht?</h3>
+        <p>Nein. Windstrom kann Strom aus fossilen Brennstoffen ersetzen. Die Abgase aus dem Straßenverkehr im Gemeindegebiet bleiben aber in der Klimabilanz, auch wenn Nottuln Stromüberschüsse ins Netz einspeist. <a href="/faktenchecks/klimabilanz/">So rechnet die Gemeinde</a></p>
+      </div>
+    </div>
+  </section>
+  <section id="umwelt" class="kapitel">
+    <div class="wrap buch">
+      <h2>Umwelt und Technik</h2>
+      <div class="text">
+        <h3>Wie viel vom Windpark ist versiegelt?</h3>
+        <p>Im <a href={sources.land}>Beispiel des Kompetenzzentrums Naturschutz und Energiewende</a> entfallen auf ein Windrad mit den Abständen zu seinen Nachbarn 16,5 Hektar. Im Betrieb ist davon <strong>knapp ein halber Hektar ganz oder teilweise versiegelt</strong>. Die Zufahrt und der Stellplatz für den Kran brauchen jeweils mehr Platz als das Fundament.</p>
+        <LandExample />
+        <p>Wie viel Platz ein konkretes Windrad braucht, hängt auch davon ab, ob schon Wege vorhanden sind. <a href="/technik/#flaeche">Was die Fläche im Plan für Buxtrup bedeutet</a></p>
+        <h3>Wie viel Wald muss für ein Windrad weichen?</h3>
+        <p>Für die gesamte Betriebszeit bleiben im Schnitt <strong>5.300 Quadratmeter pro Windrad</strong> baumfrei, einschließlich Wegen und Kranflächen. Für die Bauarbeiten kommen vorübergehend im Schnitt 5.900 Quadratmeter hinzu. Die <a href={sources.forest}>Fachagentur Wind und Solar (2026, S. 14 und 15, PDF)</a> hat dafür Angaben zu 2.027 genehmigten oder bereits laufenden Anlagen in Deutschland ausgewertet.</p>
+        <p>Was passiert im Wald neben dem Windrad? In 24 hessischen Wäldern erfassten Forschende die Rufe von Fledermäusen. Bei Arten, die auf engem Raum jagen, war die Rufaktivität 80 Meter vom Windrad entfernt fast halb so hoch wie in 450 Metern Entfernung. Der Unterschied zeigte sich von Mitte Mai bis Mitte August bei Rotoren mit mehr als 93 Metern Durchmesser. <a href="/forschung/#rufaktivitaet">Warum die Mikrofone keine einzelnen Tiere zählen</a></p>
+        <div id="technik"><h3>Warum steckt Öl in einem Windrad mit Direktantrieb?</h3>
+        <p>Der Rotor treibt den Generator an. Der wandelt die Drehbewegung in elektrische Energie um. Bei manchen <a href="/technik/">Windrädern</a> erhöht ein Getriebe dazwischen die Drehzahl.</p></div>
+        <p>Beim Direktantrieb dreht der Rotor den Generator ohne ein Getriebe dazwischen. Zum Verstellen der Rotorblätter können trotzdem kleine Getriebe nötig sein. Bei der ENERCON E-175 EP5 E2 stecken darin jeweils zwölf Liter Öl. Das sind 36 Liter für die drei Blätter, nicht für das ganze Windrad. <a href="/technik/#oel">Wo die Anlage sonst noch Öl braucht</a></p>
+        <p><strong>Was fängt austretende Flüssigkeit auf?</strong> Unter dem Transformator dieses Modells sitzt eine Wanne mit 2.545 Litern Fassungsvermögen. Der Transformator selbst enthält 2.186 Liter Isolierflüssigkeit. <a href={sources.fluids.replace('#page=6','#page=19')}>ENERCON, Füllmenge und Auffangwanne (PDF-S. 7 und 19)</a></p>
+        <h3>Was löst sich von den Rotorblättern?</h3>
+        <p>Regentropfen treffen mit hoher Geschwindigkeit auf die Vorderkante des Blatts. Dabei kann sich Material aus der Beschichtung lösen. Der <a href={sources.buxtrupReport}>Umweltbericht für Buxtrup (S. 52 und 53, PDF)</a> vergleicht den Abrieb mit dem von Schuhsohlen und Reifen.</p>
+        <table class="vergleich">
+          <caption>Abrieb in Deutschland pro Jahr, Schätzungen im Umweltbericht</caption>
+          <tbody>
+            <tr><th scope="row">Rotorblätter, grobe obere Schätzung für 2019</th><td>1.395 Tonnen</td></tr>
+            <tr><th scope="row">Schuhsohlen</th><td>9.047 Tonnen</td></tr>
+            <tr><th scope="row">Reifen</th><td>102.090 Tonnen</td></tr>
+          </tbody>
+        </table>
+        <p>Für die Rotorblätter wurde angenommen, dass sich an jedem Blatt auf zehn Quadratmetern in vier Jahren fünf Millimeter Beschichtung vollständig lösen. Laut den <a href={sources.abrasionComparison}>Wissenschaftlichen Diensten des Bundestages (S. 2, PDF)</a> liegt der tatsächliche Abrieb sehr wahrscheinlich deutlich darunter. Für Schuhe und Reifen stammt die Schätzung aus einer anderen Untersuchung. <a href="/forschung/#abrieb">Die Rechnung und neuere Modelle</a></p>
+        <h3 id="und-was-kommt-davon-im-boden-an">Gelangen PFAS vom Windrad auf den Acker?</h3>
+        <p><strong>Dafür gibt es Hinweise aus einem Windpark.</strong> In Nordwestchina fand ein Forschungsteam sechs dieser Chemikalien sowohl an den Anlagen als auch im Boden daneben. Auf der windabgewandten Seite waren die Konzentrationen höher. Die <a href={sources.pfas}>Kurzfassung der Studie</a> lässt offen, wie viel davon tatsächlich von den Rotorblättern stammt.</p>
+        <p>Eine zweite vergleichbare Bodenuntersuchung habe ich bei meiner Suche in Europe PMC nicht gefunden. In <a href={sources.bladeTests}>Dänemark (PDF, S. 33)</a> lagen Rotorblattstücke in Wassertanks. Zwei bestimmte PFAS ließen sich in drei Versuchen messen, in vier weiteren nicht in bestimmbarer Menge. <strong>Das ist kein Nachweis für PFAS-freie Blätter.</strong> Und ein Versuch mit alten Blattstücken sagt nicht, wie viel im Betrieb auf einem Acker landet. <a href="/forschung/#pfas-andere-messungen">Die Ergebnisse im Vergleich</a></p>
+        <h3 id="pfas">Was können PFAS im Körper bewirken?</h3>
+        <p>Bei Kindern mit höheren Blutwerten bestimmter PFAS beobachteten Forschende nach Impfungen eine geringere Antikörperbildung. Ob die Kinder dadurch häufiger Infektionen bekommen, ist laut <a href={sources.pfasHealth}>Bundesinstitut für Risikobewertung (PDF, S. 8)</a> noch offen.</p>
+        <p><strong>Entscheidend ist, welche Stoffe du wie lange und in welcher Menge aufnimmst.</strong> Einige bleiben jahrelang im Körper. Für vier PFAS zusammen nennt die <a href={sources.pfasIntake}>europäische Lebensmittelbehörde EFSA</a> als langfristig verträgliche Aufnahme 4,4 Nanogramm je Kilogramm Körpergewicht pro Woche. Das ist keine Schwelle, ab der jemand erkrankt.</p>
+        <p>Im Trinkwasser gilt seit Januar 2026 für die Summe von 20 bestimmten PFAS ein <a href={sources.water}>Grenzwert von 100 Nanogramm je Liter</a>. Für vier davon kommen ab dem 12. Januar 2028 zusätzlich 20 Nanogramm je Liter als Summengrenzwert hinzu. Der Stoff mit dem größten Anteil in der chinesischen Studie, 6:2 FTS, steht auf keiner der beiden Listen.</p>
+        <p><strong>Was heißt das für Buxtrup?</strong> Aus einem Bodenfund in China lässt sich keine Überschreitung im Nottulner Trinkwasser ableiten. Dafür müsste man hier das Wasser untersuchen. Für den Acker wären die Zusammensetzung der Beschichtung, Bodenproben vor dem Bau und spätere Vergleichsmessungen wichtig. <a href="/forschung/#pfas-gesundheit">Wie man die Dosis berechnet</a> · <a href="/forschung/#bpa-messungen">Was für Bisphenol A gilt</a></p>
+        <h3>Was passiert bei Eis an den Rotorblättern?</h3>
+        <p>Der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70058&amp;type=do#page=57">Umweltbericht für Buxtrup (S. 57, PDF)</a> nennt die automatische Abschaltung bei Vereisung. Dann kann das drehende Blatt kein Eis mehr wegschleudern. Beim Auftauen kann aber auch vom stehenden Rotor Eis herabfallen. <a href="/faq/#eiswurf">Warum es für die Beurteilung darauf ankommt, wer den Weg unter der Anlage nutzt</a></p>
+        <h3>Werden alte Rotorblätter recycelt oder verbrannt?</h3>
+        <p>Beides kann mit demselben Blatt im selben Zementwerk passieren. Das Harz verbrennt und liefert Wärme. Die mineralischen Bestandteile der Glasfasern können Rohstoffe für den Zement ersetzen. <strong>Die Nutzung als Brennstoff zählt nicht als Recycling.</strong> <a href="/technik/#recycling">Was mit dem Material geschieht</a></p>
+        <p>Wer im Außenbereich nach § 35 Absatz 1 Nr. 5 Baugesetzbuch bauen will, muss sich außerdem zum Rückbau und zur Beseitigung der Bodenversiegelungen verpflichten, wenn die zulässige Nutzung dauerhaft endet. <a href="/technik/#rueckbau">Wie der Rückbau abgesichert wird</a></p>
+      </div>
+    </div>
+  </section>
+  <section id="anlagen" class="kapitel">
+    <div class="wrap buch">
+      <h2 id="lokal">Windkraft in Nottuln</h2>
+      <div class="text">
+        <h3>Was ist in Stockum geplant?</h3>
+        <p>Die Stadtwerke Münster planen sechs Windräder. In älteren Berichten war noch von acht, später von sieben Anlagen die Rede. Der Vorbescheid erlaubt noch keinen Bau. <a href="/stockum/">Wie sich die Planung geändert hat</a> · <a href="/stockum/#anlagentyp">Woher kommen die 266 Meter?</a></p>
+        <p>Die <a href={sources.project}>Stadtwerke</a> rechnen auf ihrer Projektseite mit der Einreichung des Genehmigungsantrags 2026. Ob der Antrag beim Kreis eingegangen ist, geht daraus nicht hervor. Bei erteilter Genehmigung wären Bau und Betrieb laut Stadtwerken frühestens 2028 möglich. <a href="/stockum/#antrag">Zum Stand des Verfahrens</a></p>
+        <h3>Was hat der Kreis schon geprüft?</h3>
+        <p>Auf Flugblättern in Nottuln wurde das Verfahren kritisiert. Der <a href={sources.district}>Kreis Coesfeld erklärte am 18. September 2025</a>, er habe geprüft, ob die Vorhaben planungsrechtlich grundsätzlich zulässig sind und ob Ziele der Raumordnung offensichtlich entgegenstehen. Die umfassende Prüfung etwa von Artenschutz und Lärm ordnete der Kreis dem späteren Genehmigungsverfahren zu. <a href="/stockum/#vorbescheid">Was der Kreis zu den Vorwürfen sagte</a> · <a href="/stockum/#klagestand">Worum es bei der Klage geht</a></p>
+        <h3>Wie viel Strom wären 30.000 Haushalte?</h3>
+        <p>Die <a href={sources.project}>Stadtwerke</a> vergleichen den erwarteten Jahresertrag der sechs Windräder mit dem Verbrauch von rund 30.000 Haushalten. Wie viel Strom wäre das im Vergleich zu ganz Nottuln?</p>
+        <table class="vergleich">
+          <caption>Strom in einem Jahr</caption>
+          <tbody>
+            <tr><th scope="row">Nettostromverbrauch in Nottuln 2024, alle Verbraucher</th><td>63 Mio. kWh</td></tr>
+            <tr><th scope="row">30.000 Haushalte mit je 3.000 kWh</th><td>90 Mio. kWh</td></tr>
+            <tr><th scope="row">30.000 Haushalte mit je 3.500 kWh</th><td>105 Mio. kWh</td></tr>
+          </tbody>
+        </table>
+        <p>Mit beiden Annahmen liegt die Jahresmenge über dem Verbrauch der Gemeinde. <strong>Das heißt nicht, dass die sechs Windräder Nottuln rund um die Uhr versorgen könnten.</strong> Wenn der Wind ausbleibt, müssen Speicher, Leitungen oder andere Kraftwerke einspringen. <a href="/stockum/#versprechen">Wie sich die Beispielrechnung von einer Ertragsprognose unterscheidet</a></p>
+        <h3>Hat das Münsterland sein Flächenziel schon erreicht?</h3>
+        <p><strong>Ja.</strong> Das <a href="https://recht.nrw.de/gvnrw/2025-s385/">Ziel für die Planungsregion Münster</a> liegt bei 12.670 Hektar bis Ende 2032. Die <a href="https://www.brms.nrw.de/system/files/media/document/file/32_rp-msl_7_tabelle_windenergiebereiche_mit_flaechengroessen.pdf#page=3">Tabelle zum Regionalplan (S. 3 und 7, PDF)</a> weist 13.306 Hektar aus, davon 61 Hektar in drei Bereichen in Nottuln.</p>
+        <p>Das Ziel gilt für die Region, nicht für jede Gemeinde einzeln. Ist es erreicht, ändern sich die <a href="/gesetze/#regionalplan">Regeln für neue Windräder außerhalb der ausgewiesenen Gebiete</a>. Gemeinden dürfen nach <a href="https://www.gesetze-im-internet.de/bbaug/__249.html">§ 249 Absatz 4 Baugesetzbuch</a> weitere Flächen ausweisen. Genau darum geht es in Buxtrup.</p>
+        <h3>Warum ist die Fläche in Buxtrup kleiner geworden?</h3>
+        <p>Ein Teil der ursprünglich vorgesehenen Fläche liegt im Überschwemmungsgebiet. Die Gemeinde hat deshalb das Plangebiet für ein Windrad von 3,7 auf rund 1,2 Hektar verkleinert. Das ist die Fläche im Plan, nicht die Fläche, die versiegelt wird. <a href="/vor-ort/#buxtrup">Der Entwurf für Buxtrup</a></p>
+        <h3>Stehen die Baumberge unter Landschafts- oder Naturschutz?</h3>
+        <p>Das hängt von der genauen Fläche ab. Auf der <a href="/anlagen/#map">Karte</a> kannst du Landschaftsschutzgebiete, Naturschutzgebiete und europäische Schutzgebiete einzeln einblenden. Die Grenzen können sich überschneiden.</p>
+        <p>In einem ausgewiesenen Windenergiegebiet steht der <a href="https://www.gesetze-im-internet.de/bnatschg_2009/__26.html">Landschaftsschutz</a> einem sonst zulässigen Windrad grundsätzlich nicht entgegen. Das gilt nicht für Standorte in Natura-2000-Gebieten oder den im Gesetz genannten Welterbestätten. Für ein <a href="/gesetze/#nsg">Naturschutzgebiet</a> sind die Schutzbestimmungen für das jeweilige Gebiet entscheidend. <a href="/gesetze/#ffh">Wann auch ein Windrad außerhalb eines europäischen Schutzgebiets geprüft werden muss</a></p>
+        <h3>Warum nicht an der Autobahn bauen?</h3>
+        <p>Direkt am Fahrbahnrand scheidet ein Standort in der Regel aus. Für Hochbauten gilt an Autobahnen grundsätzlich ein Bauverbot bis 40 Meter, gemessen ab dem äußeren Rand der befestigten Fahrbahn. Bis 100 Meter muss die Straßenbehörde in der Regel zustimmen. Ragt allein der Rotor in diese Beschränkungszone hinein, wird stattdessen eine Stellungnahme eingeholt. <a href="https://www.gesetze-im-internet.de/fstrg/__9.html">§ 9 Bundesfernstraßengesetz</a> · <a href="/faq/#standort">Was bei der Standortwahl noch zählt</a></p>
+        <h3>Hat der Rat das Windrad in Darup abgelehnt?</h3>
+        <p>Nein. Am 15. Dezember lehnte der Rat eine Bürgeranregung ab. Der Vorschlag war, dass der Rat selbst über das gemeindliche Einvernehmen entscheidet. Bei der Abstimmung ging es also um die Zuständigkeit. <a href="/vor-ort/#darup">Die Anregung und die Abstimmung im Livestream</a></p>
+        <p class="weiter"><a href="/anlagen/#map">Anlagenkarte öffnen</a> · <a href="/vor-ort/">Stand am 18. Dezember 2026</a></p>
+        <nav class="wege" aria-label="Fragen vor Ort"><a href="/vor-ort/#zustaendig">Wer entscheidet?</a><a href="/betroffenheit/#mitreden">Wie kann ich mitreden?</a><a href="/betroffenheit/#beschwerde">Wo melde ich eine Störung?</a></nav>
+      </div>
+    </div>
+  </section>
+  <section id="einnahmen" class="kapitel">
+    <div class="wrap buch">
+      <h2>Geld und Beteiligung</h2>
+      <div class="text">
+        <h3>Was hätte Nottuln finanziell von Stockum?</h3>
+        <p>Die <a href={sources.project}>Stadtwerke Münster</a> stellen Nottuln einen sechsstelligen Betrag pro Jahr in Aussicht. Bei 0,2 Cent je Kilowattstunde wären für 100.000 Euro mindestens 50 Millionen Kilowattstunden nötig, die Nottuln zugerechnet werden. <a href="/stockum/#versprechen">Wie ich das für Stockum nachrechne</a></p>
+        <p>Die 0,2 Cent gibt es nicht für jede Gemeinde einzeln. Für Windräder an Land mit mehr als einem Megawatt kann der Betreiber die Zahlung nach <a href={sources.eeg}>§ 6 EEG</a> anbieten. Dann muss er alle betroffenen Gemeinden einbeziehen. Entscheidend ist, wie viel Fläche jede von ihnen im Umkreis von 2.500 Metern um die Mitte des jeweiligen Turms hat.</p>
+        <MunicipalShare />
+        <p><strong>Muss der Betreiber etwas anbieten?</strong> Nach § 6 EEG ist das Angebot freiwillig. Greift das <a href={sources.buergeng+'#ss-7-beteiligungsvereinbarung'}>Bürgerenergiegesetz NRW</a>, muss der Vorhabenträger der Standortgemeinde aber eine Beteiligung für Gemeinden und Bürger anbieten. Die <a href="/gesetze/#buergenG">0,2 Cent aus beiden Gesetzen</a> darfst du nicht einfach zusammenzählen.</p>
+        <p>In der Änderungsliste zum Haushaltsentwurf für 2027 stehen 50.000 Euro aus Windenergie. Die Gemeinde hat das Geld dort keinem bestimmten Park zugeordnet. Ein <a href="/vor-ort/#haushalt">Haushaltsansatz</a> ist weder ein Zahlungseingang noch eine Aussage über die Gewerbesteuer.</p>
+        <h3>Gehen 90 Prozent der Gewerbesteuer an Nottuln?</h3>
+        <p>Das stellen die <a href={sources.project}>Stadtwerke für Stockum</a> in Aussicht. Die 90 Prozent im <a href="https://www.gesetze-im-internet.de/gewstg/__29.html">Gewerbesteuergesetz</a> beziehen sich auf einen Rechenschritt: Wie wird der Steuermessbetrag auf mehrere Gemeinden aufgeteilt?</p>
+        <p>Bei Betrieben, die ausschließlich die dort genannten Wind- oder Solaranlagen betreiben, zählt dafür die installierte Leistung zu neun Zehnteln, die Arbeitslöhne zu einem Zehntel. Auf ihren Anteil wendet jede Gemeinde ihren eigenen Hebesatz an. Deshalb ist <a href="/stockum/#versprechen">der Anteil am Messbetrag nicht automatisch der Anteil an den Steuereinnahmen</a>.</p>
+        <h3>Was hat eine Bürgerbeteiligung mit einem Darlehen zu tun?</h3>
+        <p>In Südlohn konnten Bürger den Stadtwerken Geld leihen. Für zehn Jahre boten die <a href="https://buergerbeteiligung.stadtwerke-muenster.de/suedlohn">Stadtwerke Münster</a> 5,25 Prozent Zinsen im Jahr an. Wer 5.000 Euro verlieh, konnte also mit 262,50 Euro Zinsen pro Jahr rechnen. Das Angebot war ein Nachrangdarlehen. Im schlimmsten Fall gehen die 5.000 Euro vollständig verloren.</p>
+        <p>Das war das Angebot für Südlohn. <a href="/buergerbeteiligung/#eigenschaften">Was Nachrang bedeutet</a> · <a href="/buergerbeteiligung/#status">Was für Stockum bekannt ist</a></p>
+        <h3 id="hauswert-teaser">Verliert mein Haus an Wert?</h3>
+        <p>Zwei deutsche Studien fanden in der Nähe von Windrädern im Durchschnitt niedrigere Angebotspreise. Was bedeuten die Unterschiede bei einem angenommenen Vergleichspreis von 500.000 Euro?</p>
+        <p><a href={sources.heuer}>Heuer und Sommer (2026, Kurzfassung)</a> schätzen für Immobilien in ein bis zwei Kilometern Entfernung rund 2 Prozent niedrigere Preise. Das wären <strong>10.000 Euro weniger</strong>. Ein <a href={sources.rwiPaper+'#page=16'}>älteres RWI-Arbeitspapier (S. 11, PDF)</a> kam für Häuser innerhalb eines Kilometers auf rund 7,1 Prozent. Das wären <strong>35.500 Euro weniger</strong>.</p>
+        <p>Beide Studien vergleichen Preise aus Inseraten, keine abgeschlossenen Verkäufe. Wie groß der Unterschied ausfällt, hängt auch davon ab, <a href="/hauswert/">welche Häuser die Forschenden vergleichen</a>.</p>
+        <p class="weiter"><a href="/buergerbeteiligung/">Wie Bürger und Gemeinden beteiligt werden können</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+  .kapitel:nth-child(even){background:var(--color-bg)}
+  .buch{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.65fr);gap:clamp(2rem,5vw,5.25rem);padding-block:clamp(3rem,5.2vw,5.5rem);align-items:start}
+  .buch h2{color:var(--color-primary);font-size:clamp(2rem,3.55vw,3.1rem);letter-spacing:-.03em;line-height:1.04;hyphens:none;max-width:15ch}
+  .text{max-width:67ch;font-size:clamp(1.13rem,1.42vw,1.25rem);line-height:1.58}
+  .text h3{font-size:clamp(1.6rem,2.4vw,2.25rem);line-height:1.14;letter-spacing:-.022em;text-wrap:balance;hyphens:manual}
+  .text h3:not(:first-child){margin-top:2.1rem}
+  .text p{margin-top:.85rem;text-wrap:pretty}
+  .text strong{font-weight:650}
+  .vergleich{width:100%;margin-block:1.35rem;border-collapse:collapse;font-size:clamp(1rem,1.35vw,1.16rem);line-height:1.35;text-align:left}
+  .vergleich caption{text-align:left;padding-bottom:.7rem;font-weight:600}
+  .vergleich tr{border-block:1px solid var(--color-border)}
+  .vergleich th{font-weight:400;padding:.6rem .65rem .6rem 0;text-wrap:pretty}
+  .vergleich td{font-weight:650;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding:.6rem 0}
+  .vergleich thead th{font-weight:600}
+  .vergleich thead th:last-child{text-align:right;padding-right:0}
+  .vergleich th,.vergleich td{hyphens:auto;overflow-wrap:anywhere}
+  @media(max-width:520px){.vergleich td{white-space:normal;text-wrap:balance;width:46%}}
+  .text :global(.land-model){container-type:inline-size}
+  .text :global(.land-model p){margin:.6rem 0 1rem}
+  @container(max-width:610px){.text :global(.land-model .layout){grid-template-columns:1fr;gap:.6rem}}
+  .text #technik{margin-top:2.1rem}
+  .text .weiter{margin-top:1.6rem;font-weight:600}
+  .wege{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin-top:1rem;font-size:1.06rem}
+  .text :global(.shadow-demo){margin-block:1.65rem;max-width:31rem}
+  @media(min-width:941px) and (min-height:510px){.buch h2{position:sticky;top:calc(var(--mast-height) + 2.4rem)}}
+  @media(max-width:940px){.buch{display:block;max-width:42rem;padding-block:2.55rem}.buch h2{max-width:none;margin-bottom:1.55rem;font-size:clamp(1.85rem,5.1vw,2.6rem)}.text h3{font-size:clamp(1.48rem,4vw,1.85rem)}}
+  @media(max-width:520px){.buch{padding-block:2.1rem}.buch h2{font:650 1.09rem/1.35 var(--font-body);letter-spacing:0;margin-bottom:.6rem}.text h3{font-size:1.7rem}.text p{margin-top:.7rem}.text h3:not(:first-child){margin-top:1.7rem}}
+  @media print{.buch{display:block}.buch h2{position:static;margin-bottom:1rem}}
+</style>

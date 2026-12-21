@@ -1,0 +1,171 @@
+---
+const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
+---
+<template id="feedback-tools">
+  <span class="stimmen" data-pagefind-ignore>
+    {thumbs.map(([vote,label,text]) => <button type="button" data-vote={vote} aria-pressed="false" title={label} aria-label={label}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-7a2.5 2.5 0 0 1 3 3l-1 4h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"/></svg>
+      <span>{text}</span>
+    </button>)}
+    <button type="button" data-hint aria-haspopup="dialog" title="Fehler gefunden? Hinweis zu diesem Abschnitt geben" aria-label="Hinweis zu diesem Abschnitt geben">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM12 7v4M12 14h.01"/></svg>
+    </button>
+  </span>
+</template>
+<div id="seitenfeedback" role="region" aria-label="Rückmeldung zur Seite" data-pagefind-ignore hidden>
+  <div class="feedback-row"><strong>War diese Seite hilfreich?</strong></div>
+  <p>Fehler gefunden oder etwas unklar? <button type="button" id="hinweis" aria-haspopup="dialog">Schreib mir einen Hinweis</button></p>
+  <small>Rückmeldungen sind privat. <a href="/datenschutz/#rueckmeldungen">Datenschutz</a></small>
+</div>
+<div id="stimmstatus" role="status" data-pagefind-ignore></div>
+<dialog id="rueckmeldung" aria-labelledby="feedback-title" data-pagefind-ignore>
+  <button type="button" id="schliessen" aria-label="Schließen">×</button>
+  <h2 id="feedback-title"></h2>
+  <form method="dialog">
+    <label><span id="frage"></span><textarea name="text" rows="4" required minlength="3" maxlength="4000"></textarea></label>
+    <label>E-Mail für Rückfragen (freiwillig)<input type="email" autocomplete="email" name="email" maxlength="254" /></label>
+    <label hidden>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <small>Dein Hinweis geht privat an mich. Die Übermittlung läuft über nottuln.blog. <a href="/datenschutz/#rueckmeldungen" target="_blank" rel="noopener">Datenschutz</a></small>
+    <button type="submit">Hinweis senden</button>
+  </form>
+  <p role="status" id="hinweis-status"></p>
+  <small>Alternativ: <a id="feedback-mail" href="mailto:kontakt@windkraft-nottuln.de">per E-Mail schreiben</a></small>
+</dialog>
+<script>
+  const footer = document.querySelector<HTMLElement>('#seitenfeedback');
+  if (footer) {
+    const modal = document.querySelector<HTMLDialogElement>('#rueckmeldung')!;
+    const form = modal.querySelector('form')!;
+    const submit = form.querySelector('button')!;
+    const input = form.querySelector('textarea')!;
+    const status = modal.querySelector<HTMLElement>('#hinweis-status')!;
+    const toast = document.querySelector<HTMLElement>('#stimmstatus')!;
+    const template = document.querySelector<HTMLTemplateElement>('#feedback-tools')!;
+    const path = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).pathname;
+    const preview = location.origin !== 'https://windkraft-nottuln.de';
+    const drafts = new Map<string,string>();
+    let target = path;
+    let timer: number;
+    function message(text:string) {
+      clearTimeout(timer);
+      toast.textContent = text;
+      timer = window.setTimeout(()=>toast.textContent='',4500);
+    }
+    async function send(data: object) {
+      if (preview) return 'Lokale Vorschau: Es wurde nichts gesendet.';
+      try {
+        const response = await fetch('https://nottuln.blog/api/windkraft', {
+          method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data),
+          credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', signal:AbortSignal.timeout(12000),
+        });
+        if (response.status === 429) return 'Tageslimit erreicht. Bitte probiere es morgen noch einmal.';
+        if (response.status === 422) return 'Bitte prüfe deinen Text und die E-Mail-Adresse.';
+        if (response.ok && (await response.json()).ok === true) return '';
+      } catch { /* Bei Netzfehlern den Text im Formular lassen. */ }
+      return 'Der Eingang konnte nicht bestätigt werden. Du kannst mir auch eine E-Mail schreiben.';
+    }
+    function openFeedback(key=path, label='Zur ganzen Seite', negative=false) {
+      if (modal.open) return;
+      target = key;
+      modal.querySelector('h2')!.textContent = label;
+      modal.querySelector('#frage')!.textContent = negative ? 'Was hat dir gefehlt? (freiwillig)' : 'Fehler gefunden oder etwas unklar?';
+      modal.querySelector<HTMLAnchorElement>('#feedback-mail')!.href = 'mailto:kontakt@windkraft-nottuln.de?subject='+encodeURIComponent('Hinweis: https://windkraft-nottuln.de'+key);
+      status.textContent = preview && negative ? 'Vorschau: Deine Stimme wurde nicht gesendet.' : '';
+      form.hidden = false;
+      form.reset();
+      input.value = drafts.get(key) ?? '';
+      modal.showModal();
+    }
+    modal.querySelector('#schliessen')!.addEventListener('click',()=>modal.close());
+    modal.addEventListener('close',()=>{
+      if (input.value) drafts.set(target,input.value); else drafts.delete(target);
+    });
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if (submit.disabled) return;
+      const pfad = target;
+      submit.disabled = true;
+      status.textContent = 'Wird gesendet …';
+      const error = await send({pfad,...Object.fromEntries(new FormData(form))});
+      submit.disabled = false;
+      if (!error) drafts.delete(pfad);
+      if (pfad !== target) return;
+      status.textContent = error || 'Danke! Dein Hinweis ist angekommen.';
+      if (!error) { form.reset(); form.hidden = true; }
+    });
+    function controls(key:string, label?:string) {
+      const group = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const hint = group.querySelector<HTMLButtonElement>('[data-hint]')!;
+      if (label) {
+        group.classList.add('abschnitt-tools');
+        group.querySelectorAll('button > span').forEach(el => el.remove());
+        hint.addEventListener('click',()=>openFeedback(key,label));
+      } else hint.remove();
+      const votes = group.querySelectorAll<HTMLButtonElement>('[data-vote]');
+      function mark(value: string|null) {
+        votes.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.vote === value)));
+      }
+      const storageKey = 'wind-stimme:'+key;
+      const today = () => new Date().toISOString().slice(0,10);
+      try {
+        const [date, vote] = (localStorage.getItem(storageKey) ?? '').split(':');
+        if (date === today()) mark(vote); else if (date) localStorage.removeItem(storageKey);
+      } catch { /* Ohne Browserspeicher weiter. */ }
+      votes.forEach(button => {
+        if (label) button.setAttribute('aria-label', button.title+': '+label);
+        else button.removeAttribute('aria-label');
+        button.addEventListener('click', async () => {
+          const zu = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.vote!;
+          votes.forEach(b => b.disabled = true);
+          const error = await send({pfad:key,zu});
+          votes.forEach(b => b.disabled = false);
+          if (error && !preview) return message(error);
+          mark(zu);
+          if (!preview) {
+            try {
+              if (zu) localStorage.setItem(storageKey,today()+':'+zu); else localStorage.removeItem(storageKey);
+            } catch { /* Die Stimme wurde auch ohne Browserspeicher gezählt. */ }
+          }
+          if (zu === 'runter') openFeedback(key,label,true);
+          else message(error || (zu ? 'Danke für deine Rückmeldung!' : 'Stimme zurückgenommen.'));
+        });
+      });
+      return group;
+    }
+    footer.querySelector('.feedback-row')!.append(controls(path));
+    footer.querySelector('#hinweis')!.addEventListener('click',()=>openFeedback());
+    footer.hidden = false;
+    document.querySelectorAll<HTMLElement>('main [data-abschnitt]').forEach(heading=>{
+      const label = heading.textContent!.trim();
+      // Die Namen der drei Bedienelemente gehören nicht zum vorgelesenen Titel.
+      if (!heading.hasAttribute('aria-label') && !heading.hasAttribute('aria-labelledby')) heading.setAttribute('aria-label', label);
+      heading.append(controls(path+'#'+heading.dataset.abschnitt, label));
+    });
+  }
+</script>
+<style is:global>
+  main [data-abschnitt] a.titel-link{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
+  main [data-abschnitt] a.titel-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:.07em}
+  .stimmen{display:inline-flex;align-items:center;gap:.85rem;vertical-align:middle;line-height:1}
+  .stimmen.abschnitt-tools{gap:.48rem;margin-inline-start:.55rem;white-space:nowrap;letter-spacing:normal}
+  .stimmen button,#rueckmeldung button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:transparent;color:var(--color-text);border:1px solid var(--color-border);border-radius:99px;min-height:44px;padding:.5rem 1rem;font:600 1rem var(--font-body)}
+  main .stimmen button{width:2.1rem;min-height:2.1rem;height:2.1rem;padding:0;color:var(--color-text-muted)}
+  .stimmen button:is(:hover,:focus-visible),#rueckmeldung button:hover{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-light)}
+  .stimmen button[aria-pressed=true],#rueckmeldung button[type=submit]{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-white)}
+  .stimmen svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  main .abschnitt-tools svg{width:16px;height:16px}
+  .stimmen [data-vote=runter] svg{transform:rotate(180deg)}
+  #seitenfeedback{width:var(--measure);margin:2rem auto 5rem;padding:1.25rem;border:1px solid var(--color-border);border-radius:14px}
+  .feedback-row{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+  #seitenfeedback p{margin-block:.75rem .4rem}
+  #hinweis{color:var(--color-primary);border:0;background:none;font:inherit;text-decoration:underline;text-underline-offset:.18em;padding:0}
+  #stimmstatus:not(:empty){position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);z-index:2000;width:max-content;max-width:90vw;background:var(--color-primary-dark);color:var(--color-white);padding:.6rem 1rem;border-radius:.7rem;box-shadow:var(--shadow-md);pointer-events:none}
+  #rueckmeldung{margin:auto;padding:clamp(1rem,4vw,2rem);border:1px solid var(--color-border);border-radius:1rem;background:var(--color-white);color:var(--color-text);width:min(31rem,100% - 1.5rem);max-height:90dvh;overflow:auto;line-height:1.45}
+  #rueckmeldung::backdrop{background:#062333a8}
+  #rueckmeldung h2{font-size:1.5rem;margin-right:2rem;overflow-wrap:anywhere}
+  #rueckmeldung #schliessen{position:absolute;top:.5rem;right:.5rem;font-size:1.45rem;padding:.2rem;width:44px}
+  #rueckmeldung :is(label:not([hidden]),small){display:block;margin-block:1rem}
+  #rueckmeldung :is(input,textarea){width:100%;padding:.55rem;border-radius:.4rem;border:1px solid var(--color-text-muted);font:inherit;color:inherit;background:var(--color-bg)}
+  #rueckmeldung [role=status]{display:block;margin-top:.4rem}
+  @media print{.stimmen,#seitenfeedback,#rueckmeldung,#stimmstatus{display:none!important}}
+</style>

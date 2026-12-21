@@ -1,0 +1,145 @@
+---
+import Default from '../../layouts/Default.astro';
+import Chapters from '../../components/Chapters.astro';
+import { sources } from '../../data/updates';
+---
+<Default title="Strom, Schall und Klimabilanz selbst nachrechnen | Windkraft Nottuln" description="Drei interaktive Beispiele: Was ein Stromüberschuss aussagt, wie sich Schall im freien Feld ausbreitet und wie der Strommix die Klimabilanz verändert.">
+  <article class="reader lab">
+    <h1>Was ändert sich, wenn …?</h1>
+    <p class="lead">Was passiert, wenn der Wind zur falschen Zeit weht? Wie viel leiser wird eine Quelle in doppelter Entfernung? Probier es mit drei einfachen Modellen aus.</p>
+    <Chapters items={[["strom","Leistung und Strommenge"],["schall","Schall und Entfernung"],["bilanz","Strom und Klimabilanz"]]} />
+    <section id="strom">
+      <h2>Genug Strom und trotzdem Zukauf?</h2>
+      <p>Stell dir einen kleinen Ort ohne Stromspeicher vor. Er braucht jede Stunde 3 Megawattstunden (MWh). Das Windrad liefert in zwei Stunden genau die benötigten 6 MWh. Was passiert, wenn der Wind nur in der ersten Stunde weht?</p>
+      <figure>
+        <figcaption>Mittlere Leistung je Stunde, ohne Netzverluste</figcaption>
+        <div class="controls" hidden>
+          <label for="first">Leistung in der ersten Stunde <b id="mw">6 MW</b></label>
+          <input type="range" id="first" min="0" max="6" step="0.5" value="6" />
+          <div class="presets"><button data-set="3">Gleichmäßiger Wind</button><button data-set="6">Wind nur zu Beginn</button></div>
+        </div>
+        {['Erste Stunde','Zweite Stunde'].map((title,i)=><div class="interval">
+          <strong>{title}</strong>
+          <div class="row"><span>Windrad</span><div class="track" aria-hidden="true"><i style={`width:${i?0:100}%`}></i></div><b data-wind>{i?0:6} MW</b></div>
+          <div class="row"><span>Bedarf</span><div class="track" aria-hidden="true"><i class="demand" style="width:50%"></i></div><b>3 MW</b></div>
+        </div>)}
+        <output for="first" id="trade">3 MWh gehen ins Netz, 3 MWh muss der Ort zu einer anderen Zeit beziehen.</output>
+        <details><summary>Werte als Tabelle</summary>
+          <table><caption>Mittlere Leistung pro Stunde</caption>
+            <thead><tr><th scope="col">Stunde</th><th scope="col">Windrad</th><th scope="col">Bedarf</th></tr></thead>
+            <tbody>{[6,0].map((mw,i)=><tr><th scope="row">{i+1}.</th><td data-supply>{mw} MW</td><td>3 MW</td></tr>)}</tbody>
+          </table>
+        </details>
+      </figure>
+      <p>Leistung in Megawatt (MW) mal Zeit in Stunden ergibt Energie in Megawattstunden. Im Modell gleicht das Netz Unterschiede zwischen Erzeugung und Verbrauch aus. Eine Jahresbilanz sagt ebenso wenig wie die Zweistundensumme, ob beides jederzeit zusammenpasst.</p>
+      <details class="calculation"><summary>Wie groß müsste ein Speicher sein?</summary>
+        <p>Im Beispiel „Wind nur zu Beginn“ sind in der ersten Stunde 3 MW übrig. Um damit die zweite Stunde zu überbrücken, müsste der Speicher 3 MW aufnehmen und später wieder abgeben können. Dazu braucht er 3 MWh freien, nutzbaren Speicherplatz. Die Rechnung vernachlässigt Verluste. Mit Verlusten reicht der Überschuss nicht für die ganze zweite Stunde.</p>
+        <p>Warum beide Einheiten wichtig sind, zeigt eine <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Speicher/start.html">Registerauswertung der Bundesnetzagentur vom 15. Oktober 2025</a>. Für Großbatterien in Betrieb nennt sie rund 2,4 GW Bruttoleistung und 3,2 GWh nutzbare Kapazität. Das sind damalige Bestandsdaten für Deutschland, nicht die Summe der Anschlussanfragen oder die verfügbare Reserve in Nottuln.</p>
+      </details>
+      <nav class="jump-list" aria-label="Weitere Rechenbeispiele"><a href="/anlagen/#rechenbeispiel">Jahresertrag berechnen</a><a href="/technik/#hoehe">Rotoren im Maßstab vergleichen</a></nav>
+    </section>
+    <section id="schall">
+      <h2>Was macht die doppelte Entfernung aus?</h2>
+      <p>Wenn du den Abstand von 500 auf 1.000 Meter verdoppelst, sinkt der Schallpegel in diesem Modell um rund 6 dB. Was passiert, wenn du den Abstand noch einmal verdoppelst?</p>
+      <figure>
+        <figcaption>Eine einzelne Schallquelle, die von einem Punkt aus in alle Richtungen gleich stark abstrahlt.</figcaption>
+        <svg viewBox="0 0 360 112" aria-hidden="true" class="scene">
+          <g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 78H338M22 74v9m79-9v9m79-9v9m79-9v9m79-9v9"/><path d="M12 43h5l8-6v24l-8-6h-5zM29 43q6 6 0 12m5-16q10 10 0 20"/></g>
+          <path d="M101 25V78" stroke="var(--orange)" stroke-dasharray="4 3" stroke-width="2"/>
+          <path id="span" d="M22 69H180" stroke="var(--blue)" stroke-width="3"/>
+          <g id="listener" transform="translate(180,0)" fill="var(--blue)"><circle cy="43" r="5"/><path d="M-7 61v-6a7 7 0 0 1 14 0v6z"/></g>
+          <g fill="currentColor" text-anchor="middle" font-size="13"><text x="101" y="16">Vergleich</text><text x="22" y="101">0</text><text x="101" y="101">500 m</text><text x="180" y="101">1.000 m</text><text x="338" y="101">2.000 m</text></g>
+        </svg>
+        <div class="controls" hidden>
+          <label for="distance">Zweiter Messpunkt <b id="metres">1.000 m</b></label>
+          <input type="range" min="250" max="2000" step="50" value="1000" id="distance"/>
+        </div>
+        <output for="distance" id="difference">Bei 1.000 m liegt der Pegel um 6,0 dB niedriger als bei 500 m.</output>
+        <details><summary>Die Rechnung dahinter</summary><p>Unterschied in Dezibel = 20 × log₁₀ (500 m ÷ neue Entfernung). Der Logarithmus macht aus jeder Verdopplung der Entfernung denselben Unterschied von rund −6 dB. Das ist keine Halbierung der empfundenen Lautstärke.</p></details>
+      </figure>
+      <p>Das <a href="https://www.sfu.ca/sonic-studio-webdav/handbook/Inverse-Square_Law.html" lang="de">Akustik-Handbuch der Simon Fraser University (englisch)</a> beschränkt die Rechnung auf eine Punktquelle ohne Reflexionen oder störende Hintergrundgeräusche. Das Modell kennt weder Gelände und Wetter noch weitere Anlagen. Es liefert keinen absoluten Wert am Haus und keinen Mindestabstand.</p>
+      <a href="/gesetze/#laerm">Wie wird der Schall am Wohnhaus beurteilt?</a>
+    </section>
+    <section id="bilanz">
+      <h2>Mehr Strom als Verbrauch: Was steht in der Klimabilanz?</h2>
+      <p>Ein Ort verbraucht im Jahr 100 MWh Strom und erzeugt selbst 150 MWh. Warum stehen trotz des Überschusses noch Emissionen in seiner Bilanz?</p>
+      <figure>
+        <figcaption>Beispiel mit angenommenen Werten für den Ort und den deutschen Strommix</figcaption>
+        <div class="controls" hidden>
+          <label for="local">Örtliche Erzeugung <b id="generation">150 MWh</b></label><input id="local" type="range" min="0" max="200" step="5" value="150"/>
+          <label for="factor">Angenommener Bundesmix <b id="mix">400 g CO₂e/kWh</b></label><input id="factor" type="range" min="0" max="600" step="10" value="400"/>
+        </div>
+        <div class="ledger"><div>Strom vor Ort<b id="net">50 MWh Überschuss</b></div><div>Emissionen aus Strom<b id="emissions">40 t CO₂e</b></div></div>
+        <output for="local factor" id="equation">150 − 100 = 50 MWh. 100.000 kWh × 400 g CO₂e/kWh = 40 t CO₂e.</output>
+      </figure>
+      <p>Für die Emissionen zählt hier, wie viel Strom der Ort verbraucht und wie viel Treibhausgas pro Kilowattstunde im deutschen Strommix anfällt. Erzeugt der Ort mehr Strom, steigt sein Überschuss. Bleiben Verbrauch und Strommix gleich, ändert sich an den berechneten Emissionen nichts. CO₂e steht für CO₂-Äquivalente, eine gemeinsame Einheit für Treibhausgase.</p>
+      <p>Das ist ein Ausschnitt aus der Logik von <a href="https://www.umweltbundesamt.de/themen/klima-energie/klimaschutz-energiepolitik-in-deutschland/kommunaler-klimaschutz/bisko-zentraler-standard-fuer-kommunale">BISKO, wie das Umweltbundesamt sie beschreibt</a>. Die Rechnung bildet weder eine vollständige Gemeindebilanz noch die Wirkung zusätzlicher Erzeugung auf den bundesweiten Strommix ab. Wärme und Verkehr fehlen hier ganz.</p>
+      <h3>Und in Nottuln?</h3>
+      <p>Die <a href={sources.strategy+'#page=11'}>Ratspräsentation von 2021</a> nennt für 2019 einen Endenergiebedarf von 639.844 Megawattstunden. Davon entfielen laut <a href={sources.strategy+'#page=14'}>Folie 14</a> 57.634 Megawattstunden auf Strom. Das waren rund 9 Prozent. Wer den Strombedarf deckt, hat damit noch nicht den gesamten Energiebedarf gedeckt.</p>
+      <p><a href="/faktenchecks/klimabilanz/">Was heißt das für Nottulns Klimaziel?</a> · <a href="/faktenchecks/einsparungen/">Wie die 105.019 Tonnen in der Präsentation von 2024 zustande kommen</a></p>
+    </section>
+  </article>
+</Default>
+<style>
+  .lab{--blue:#1463ac;--orange:#a04d00;font-variant-numeric:tabular-nums}
+  @media(prefers-color-scheme:dark){.lab{--blue:#499be6;--orange:#df8039}}
+  figure{border-block:2px solid var(--color-primary);padding:1.2rem 0;margin:1.6rem 0 1rem}
+  figcaption{font-size:1rem;color:var(--color-text-muted);line-height:1.4;margin-bottom:1rem}
+  label,.presets,.ledger{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+  label b,.row b{white-space:nowrap}input{width:100%;height:44px;accent-color:var(--color-primary);cursor:pointer}
+  .presets{justify-content:flex-start}button{border:1px solid var(--color-primary);border-radius:1.5rem;color:var(--color-primary-dark);background:var(--color-white);font-size:1rem;min-height:44px;padding:.3rem .9rem}button:hover{background:var(--color-primary-light)}
+  .interval{margin:1rem 0}.row{display:grid;grid-template-columns:4.2rem 1fr 4rem;gap:.5rem;align-items:center;font-size:1rem}.row b{text-align:right}
+  .track{border-left:1px solid var(--color-text-muted);background:var(--color-bg)}i{display:block;height:16px;background:var(--blue);border-radius:0 4px 4px 0}.demand{background:repeating-linear-gradient(120deg,var(--orange) 0 5px,var(--color-white) 5px 7px)}
+  output{display:block;margin-top:1rem;background:var(--color-primary-light);padding:1rem 1.2rem;border-radius:.65rem;color:var(--color-primary-dark);font-weight:600;line-height:1.45}
+  .scene{display:block;max-width:560px;width:100%;margin:1rem auto}.ledger{gap:1rem}.ledger div{font-size:1rem}.ledger b{display:block;font-size:1.27rem}summary{font-weight:600;padding-top:.85rem;color:var(--color-primary)}
+  table{width:100%;margin-top:1rem;border-collapse:collapse;font-size:1rem}caption{text-align:left;margin-bottom:.6rem}td,th{padding:.4rem .25rem;border-bottom:1px solid var(--color-border);text-align:right}th:first-child{text-align:left}
+  @media(forced-colors:active){i{border:2px solid CanvasText}.demand{border-style:dashed}.scene{--blue:CanvasText;--orange:CanvasText}}
+</style>
+<script>
+  import { exchange, levelChange, balance } from '../../data/examples';
+  const number = new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+  const fmt=(n:number)=>number.format(n);
+  const control=(name:string)=>document.querySelector<HTMLInputElement>('#'+name)!;
+  const first=control('first'), distance=control('distance'), local=control('local'), factor=control('factor');
+  function display(el:HTMLInputElement,id:string,unit:string){
+    const text=`${fmt(el.valueAsNumber)} ${unit}`;
+    document.getElementById(id)!.textContent=text;
+    el.setAttribute('aria-valuetext',text);
+  }
+  function updatePower(){
+    const result=exchange(first.valueAsNumber);
+    display(first,'mw','MW');
+    document.querySelectorAll<HTMLElement>('[data-wind]').forEach((label,i)=>{
+      label.textContent=fmt(result.supply[i])+' MW';
+      const interval=label.closest('.interval')!;
+      label.closest('.row')!.querySelector('i')!.style.width=result.supply[i]/6*100+'%';
+      document.querySelectorAll('[data-supply]')[i].textContent=label.textContent;
+      const delta=result.supply[i]-3;
+      interval.querySelectorAll<HTMLElement>('.row').forEach(row=>{
+        row.title=delta===0?'Bedarf gedeckt':`${fmt(Math.abs(delta))} MWh ${delta>0?'Überschuss':'Zukauf'} in dieser Stunde`;
+      });
+    });
+    document.getElementById('trade')!.textContent=result.imported?`${fmt(result.exported)} MWh gehen ins Netz, ${fmt(result.imported)} MWh muss der Ort zu einer anderen Zeit beziehen.`:'Erzeugung und Bedarf stimmen in beiden Stunden überein. Kein Zukauf und kein Überschuss.';
+  }
+  function updateSound(){
+    const metres=distance.valueAsNumber, change=levelChange(metres), x=22+316*metres/2000;
+    display(distance,'metres','m');
+    document.getElementById('listener')!.setAttribute('transform',`translate(${x},0)`);
+    document.getElementById('span')!.setAttribute('d',`M22 69H${x}`);
+    const db=Math.abs(change).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+    document.getElementById('difference')!.textContent=change===0?'Beide Punkte liegen bei 500 m. Der Unterschied beträgt 0 dB.':`Bei ${fmt(metres)} m liegt der Pegel um ${db} dB ${change<0?'niedriger':'höher'} als bei 500 m.`;
+  }
+  function updateBalance(){
+    display(local,'generation','MWh');display(factor,'mix','g CO₂e/kWh');
+    const {net,tonnes}=balance(local.valueAsNumber,factor.valueAsNumber);
+    document.getElementById('net')!.textContent=net?`${fmt(Math.abs(net))} MWh ${net>0?'Überschuss':'Defizit'}`:'Ausgeglichen';
+    document.getElementById('emissions')!.textContent=fmt(tonnes)+' t CO₂e';
+    document.getElementById('equation')!.textContent=`${local.value} − 100 = ${fmt(net)} MWh. 100.000 kWh × ${factor.value} g CO₂e/kWh = ${fmt(tonnes)} t CO₂e.`;
+  }
+  first.addEventListener('input',updatePower);
+  document.querySelectorAll<HTMLButtonElement>('[data-set]').forEach(button=>button.addEventListener('click',()=>{first.value=button.dataset.set!;updatePower()}));
+  distance.addEventListener('input',updateSound);
+  for(const slider of [local,factor])slider.addEventListener('input',updateBalance);
+  updatePower();updateSound();updateBalance();
+  document.querySelectorAll<HTMLElement>('.lab .controls').forEach(el=>el.hidden=false);
+</script>

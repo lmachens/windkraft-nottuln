@@ -1,11 +1,11 @@
 ---
+import Chapters from '../../components/Chapters.astro';
 import Default from '../../layouts/Default.astro';
-import '../../styles/hauswert.css';
 
 const meta = {
-  title: 'Bürgerbeteiligung am Windpark – Modelle, Eigenschaften, Rechtsrahmen',
+  title: 'Finanzielle Beteiligung am Windpark | Windkraft Nottuln',
   description: 'Was Bürger über die Beteiligung am Windpark Nottuln wissen sollten: Eigenschaften des Nachrangdarlehens, alternative Modelle (Genossenschaft, KG-Anteil, zertifizierter Bürgerwind), BürgEnG NRW, § 6 EEG, § 29/§ 33 GewStG.',
-  ogDescription: 'Bürgerbeteiligung am Windpark Nottuln: Modelle, rechtliche Eigenschaften, BürgEnG NRW – sachlich mit Quellen belegt.',
+  ogDescription: 'Geld in einen Windpark investieren: Modelle, Rechte und Risiken. Was ist für Nottuln angekündigt und welche Zahlungen können Gemeinden erhalten?',
 };
 ---
 
@@ -14,748 +14,261 @@ const meta = {
   description={meta.description}
   ogDescription={meta.ogDescription}
 >
-  <section class="hero">
-    <div class="container">
-      <h1>Bürgerbeteiligung am Windpark</h1>
-      <p class="hero__subtitle">
-        Was angeboten wird, was die Modelle rechtlich und wirtschaftlich bedeuten – mit Quellen belegt.
-      </p>
-      <div class="hero__badge">
-        <svg viewBox="0 0 24 24" stroke-width="2">
-          <path d="M9 12l2 2 4-4"/>
-          <circle cx="12" cy="12" r="10"/>
-        </svg>
-        <span>Rechtsgrundlage: BürgEnG NRW · § 6 EEG · § 29 GewStG</span>
+  <article class="reader investment">
+    <h1>Finanzielle Beteiligung am Windpark</h1>
+    <p class="lead">Wer einem Windpark Geld leiht, wird dadurch nicht Miteigentümer. Bei einem Nachrangdarlehen kann das angelegte Geld ganz verloren gehen.</p>
+    <p>Um bei der Planung mitzureden, musst du kein Geld anlegen. <a href="/betroffenheit/#mitreden">Unterlagen, Stellungnahmen und Einwendungen</a></p>
+    <Chapters items={[["angebot","Angebote in Nottuln"],["eigenschaften","Nachrang und Risiko"],["modelle","Modelle im Vergleich"],["rechtsrahmen","Rechtsrahmen"],["wirtschaft","Erträge und Wirtschaft"],["status","Zeitplan"],["quellen","Quellen"]]} />
+    <section class="content-section" id="angebot">
+      <h2>Welche Angebote gibt es für Nottuln?</h2>
+      <p>Für Stockum nennen die <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln">Stadtwerke Münster</a> ein Nachrangdarlehen oder eine Genossenschaft als Möglichkeiten. Das ist noch kein konkretes Angebot.</p>
+
+      <div class="detail-box">
+        <h3>Erstes Projekt: Bürgerwind Roruper Berg (Zeichnungsphase beendet)</h3>
+        <p>Vom 9. bis 31. März 2026 konnten Nottulnerinnen und Nottulner über die Plattform <a href="https://beteiligung.nottuln.de/roruperberg" target="_blank" rel="noopener">beteiligung.nottuln.de/roruperberg</a> in den Windpark Roruper Berg investieren. Emissionsvolumen 1 Million Euro. <strong>Die Zeichnungsphase ist beendet</strong>; ein laufendes Angebot gibt es aktuell nicht.</p>
+        <ul>
+          <li><strong>Standort:</strong> Standortgemeinde Nottuln (PLZ 48301); die Betreibergesellschaft hat ihren Sitz in Billerbeck</li>
+          <li><strong>Anlagen:</strong> drei Windenergieanlagen (1× Nordex N149, 2× Nordex N175), Energieertrag rechnerisch ca. 52 Mio. kWh/Jahr (≈ 13.000 Haushalte)</li>
+          <li><strong>Rechtsform:</strong> Nachrangdarlehen mit qualifiziertem Rangrücktritt</li>
+          <li><strong>Konditionen:</strong> 500 – 25.000 EUR pro Person, 5 % Zinsen p.a., Laufzeit bis 31.03.2036</li>
+          <li><strong>Emittent:</strong> Bürgerwind Roruper Berg GmbH &amp; Co. KG, Sitz Billerbeck</li>
+          <li><strong>Plattform:</strong> betrieben durch die eueco GmbH im Auftrag der kommunalen Nottuln.Wind GmbH (Gesellschaftsvertrag unterzeichnet am 12.02.2026, Ratsbeschluss 26:4; Geschäftsführer: Kämmerer Dominik Bomholt; 100 % Tochter der Gemeinde)</li>
+          <li><strong>Dokumentation:</strong> Vermögensanlagen-Informationsblatt (VIB) nach § 13 VermAnlG</li>
+        </ul>
+        <p>Weitere Projekte können laut Gemeinde künftig über dieselbe Plattform zeichenbar werden. Interessierte können sich für Folge-Projekte vormerken (Kontakt: <a href="mailto:buergerwind@nottuln.de">buergerwind@nottuln.de</a>).</p>
+        <p class="source">Quellen: <a href="https://beteiligung.nottuln.de/roruperberg" target="_blank" rel="noopener">beteiligung.nottuln.de/roruperberg</a>, <a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln" target="_blank" rel="noopener">Gemeinde Nottuln – Windenergie</a></p>
       </div>
-    </div>
-  </section>
 
-  <!-- 1. Was in Nottuln aktuell angeboten wird -->
-  <section class="content-section" id="angebot">
-    <div class="container">
-      <div class="content-container">
-        <h2>Was in Nottuln aktuell angeboten wird</h2>
-
-        <div class="detail-box">
-          <h3>Erstes Projekt: Bürgerwind Roruper Berg (Zeichnungsphase beendet)</h3>
-          <p>Vom 9. bis 31. März 2026 konnten Nottulnerinnen und Nottulner über die Plattform <a href="https://beteiligung.nottuln.de/roruperberg" target="_blank" rel="noopener">beteiligung.nottuln.de/roruperberg</a> in den Windpark Roruper Berg investieren. Emissionsvolumen 1 Million Euro. <strong>Die Zeichnungsphase ist beendet</strong>; ein laufendes Angebot gibt es aktuell nicht.</p>
-          <ul>
-            <li><strong>Standort:</strong> Standortgemeinde Nottuln (PLZ 48301); die Betreibergesellschaft hat ihren Sitz in Billerbeck</li>
-            <li><strong>Anlagen:</strong> drei Windenergieanlagen (1× Nordex N149, 2× Nordex N175), Energieertrag rechnerisch ca. 52 Mio. kWh/Jahr (≈ 13.000 Haushalte)</li>
-            <li><strong>Rechtsform:</strong> Nachrangdarlehen mit qualifiziertem Rangrücktritt</li>
-            <li><strong>Konditionen:</strong> 500 – 25.000 EUR pro Person, 5 % Zinsen p.a., Laufzeit bis 31.03.2036</li>
-            <li><strong>Emittent:</strong> Bürgerwind Roruper Berg GmbH &amp; Co. KG, Sitz Billerbeck (Amtsgericht Coesfeld HRA 9937). Mitgesellschafterin: <em>Gesellschaft des Kreises Coesfeld zur Förderung regenerativer Energien GmbH</em></li>
-            <li><strong>Plattform:</strong> betrieben durch die eueco GmbH im Auftrag der kommunalen Nottuln.Wind GmbH (Gesellschaftsvertrag unterzeichnet am 12.02.2026, Ratsbeschluss 26:4; Geschäftsführer: Kämmerer Dominik Bomholt; 100 % Tochter der Gemeinde)</li>
-            <li><strong>Dokumentation:</strong> Vermögensanlagen-Informationsblatt (VIB) nach § 13 VermAnlG</li>
-          </ul>
-          <p>Weitere Projekte können laut Gemeinde künftig über dieselbe Plattform zeichenbar werden. Interessierte können sich für Folge-Projekte vormerken (Kontakt: <a href="mailto:buergerwind@nottuln.de">buergerwind@nottuln.de</a>).</p>
-          <p class="source">Quellen: <a href="https://beteiligung.nottuln.de/roruperberg" target="_blank" rel="noopener">beteiligung.nottuln.de/roruperberg</a>, <a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln" target="_blank" rel="noopener">Gemeinde Nottuln – Windenergie</a>, <a href="https://www.northdata.de/B%C3%BCrgerwind%20Roruper%20Berg%20GmbH%20&%20Co%C2%B7%20KG,%20Billerbeck/Amtsgericht%20Coesfeld%20HRA%209937" target="_blank" rel="noopener">Handelsregister Coesfeld HRA 9937</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Noch offen: Stockum-Projekt der Stadtwerke Münster</h3>
-          <p>Das Stockum-Projekt ist noch im Vorbescheid-Stadium (Vorbescheide vom Kreis Coesfeld 29.01.2025), BImSchG-Antrag in 2026, Inbetriebnahme frühestens 2028. Ursprünglich waren 8 Anlagen geplant; nach Artenschutz-Prüfung (WEA 6, Nov. 2025) und Schallschutz-Vorgaben (WEA 5 „Zippenberg", Mai 2026) sind aktuell <strong>6 Anlagen</strong> geplant. <strong>Welches Beteiligungs-Modell die Stadtwerke Münster anbieten werden, steht noch nicht fest.</strong></p>
-          <blockquote>
-            <p>„Möglich ist in Nottuln unter anderem eine finanzielle Beteiligung der Bürgerinnen und Bürger über ein <strong>Nachrangdarlehen oder eine Genossenschaft</strong>."</p>
-            <p class="source">– Stadtwerke Münster, Projektseite zum Windpark Nottuln</p>
-          </blockquote>
-          <p>Stadtwerke Münster sind zu 100 % im Eigentum der Stadt Münster (per Bürgerentscheid 2002 mit 65,4 % bestätigt).</p>
-          <p class="source">Quellen: <a href="https://www.stadtwerke-muenster.de/unternehmen/muenster-wird-gruen/energiewende/windenergie/nottuln" target="_blank" rel="noopener">stadtwerke-muenster.de zu Nottuln</a>, <a href="https://de.wikipedia.org/wiki/Stadtwerke_M%C3%BCnster" target="_blank" rel="noopener">Wikipedia / Bürgerentscheid 2002</a></p>
-        </div>
+      <div class="detail-box">
+        <h3>Noch offen: Stockum-Projekt der Stadtwerke Münster</h3>
+        <p>Stand 16.12.2026: Die Stadtwerke Münster planen nach eigener Angabe sechs Anlagen, rechnen mit der Einreichung des Genehmigungsantrags 2026 und mit Bau und Betrieb frühestens 2028, jeweils unter Genehmigungsvorbehalt. Ob der Antrag beim Kreis eingegangen ist, ist hier nicht belegt. Die Anlagenzahl wird in den Quellen unterschiedlich genannt (Betreiber: sechs; die Gemeindeseite nennt im Fließtext sieben); maßgeblich ist der Antrag. Das Beteiligungsmodell steht laut Betreiber noch nicht fest. </p>
+        <blockquote>
+          <p>„Möglich ist in Nottuln unter anderem eine finanzielle Beteiligung der Bürgerinnen und Bürger über ein <strong>Nachrangdarlehen oder eine Genossenschaft</strong>."</p>
+          <p class="source">– Stadtwerke Münster, Projektseite zum Windpark Nottuln</p>
+        </blockquote>
+                  <p class="source">Quellen: <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln" target="_blank" rel="noopener">stadtwerke-muenster.de zu Nottuln</a>, <a href="https://www.nottuln.de/leben-in-nottuln/klimaschutz-energie-umwelt/windenergie-nottuln" target="_blank" rel="noopener">Gemeinde Nottuln: Windenergie</a></p>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="content-section" id="eigenschaften">
+      <h2>Was ein Nachrangdarlehen rechtlich und wirtschaftlich ist</h2>
+      <p><strong>Wer Geld verleiht, wird dadurch Gläubiger, nicht Gesellschafter.</strong> Ein Darlehen gibt dir einen Anspruch auf Rückzahlung und auf die vereinbarten Zinsen. Es gibt dir für sich genommen keine Stimme bei Gesellschafterbeschlüssen. Welche Informationen du erhältst, hängt auch vom Vertrag ab. <a href="https://www.gesetze-im-internet.de/bgb/__488.html">§ 488 BGB</a> regelt die Grundpflichten. <a href="https://www.gesetze-im-internet.de/vermanlg/__1.html">§ 1 Abs. 2 Nr. 4 VermAnlG</a> nennt Nachrangdarlehen unter den dort genannten Voraussetzungen als Vermögensanlagen.</p>
+      <p>Beides kann zusammenkommen: In <a href="/dokumentation/faktencheck-prof-schulte.html#claim16">Jesenwang</a> konnten Mitglieder ihrer Genossenschaft zusätzlich Geld leihen. Die Mitgliedschaft und das Darlehen gaben ihnen unterschiedliche Rechte.</p>
 
-  <!-- 2. Eigenschaften des Nachrangdarlehens -->
-  <section class="content-section" id="eigenschaften">
-    <div class="container">
-      <div class="content-container">
-        <h2>Was ein Nachrangdarlehen rechtlich und wirtschaftlich ist</h2>
-        <p>Nachrangdarlehen sind eine eigene Anlageklasse mit klar definierten Eigenschaften. Wer zeichnet, sollte die Mechanik kennen.</p>
-
-        <div class="detail-box">
-          <h3>Rechtliche Stellung des Zeichners</h3>
-          <p>Ein Nachrangdarlehen ist eine Vermögensanlage nach <strong>§ 1 Abs. 2 Nr. 4 VermAnlG</strong>. Der Zeichner gewährt der Emittentin ein Darlehen mit qualifiziertem Rangrücktritt – er ist <strong>Gläubiger, nicht Gesellschafter</strong>.</p>
-          <ul>
-            <li>Kein Stimmrecht über Geschäftsführung, Investitionen oder Ausschüttungen</li>
-            <li>Kein Mitspracherecht bei strategischen Entscheidungen</li>
-            <li>Kein Auskunftsrecht über die VermAnlG-Pflichten hinaus</li>
-          </ul>
-          <p>Rechtlich ist das Mezzanine-Kapital, nicht Eigenkapital im aktien- oder gesellschaftsrechtlichen Sinne.</p>
-          <p class="source">Quellen: <a href="https://www.gesetze-im-internet.de/vermanlg/__1.html" target="_blank" rel="noopener">§ 1 VermAnlG</a>, <a href="https://www.kapitalmarktrecht.online/2019/11/02/einfuehrung-in-das-recht-der-vermoegensanlagen/" target="_blank" rel="noopener">Einführung Vermögensanlagen-Recht</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Rangrücktritt und Risiko</h3>
-          <p>Der qualifizierte Rangrücktritt heißt: Im Insolvenzfall der Emittentin werden Nachrangdarlehen <strong>nach allen anderen Gläubigern</strong> bedient. In der Praxis bedeutet das fast immer den vollständigen Verlust des eingesetzten Kapitals. Bei der Insolvenz der Green City AG 2022 etwa erhielten Nachrangdarlehensgeber nichts.</p>
-          <p>Die gesetzlich vorgeschriebene Risikowarnung („Erwerb dieser Vermögensanlage ist mit erheblichen Risiken verbunden und kann zum vollständigen Verlust des eingesetzten Vermögens führen") gilt für jede Vermögensanlage nach VermAnlG – nicht spezifisch für Windkraft.</p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Anlegerschutz nach VermAnlG</h3>
-          <p>Vor dem Erwerb erhält jeder Zeichner ein <strong>Vermögensanlagen-Informationsblatt (VIB)</strong> nach § 13 VermAnlG – ein maximal dreiseitiges Dokument mit den wesentlichen Risiken, der Laufzeit, dem Zins, der Verwendung der Mittel und den Konditionen der Rückzahlung.</p>
-          <p class="source">Quelle: <a href="https://www.gesetze-im-internet.de/vermanlg/__13.html" target="_blank" rel="noopener">§ 13 VermAnlG</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Laufzeit im Verhältnis zur Anlagen-Wirtschaftlichkeit</h3>
-          <p>Das Roruper-Berg-Darlehen hat eine Laufzeit bis 31.03.2036 (ca. 10 Jahre). Windenergieanlagen werden steuerlich über <strong>16 Jahre</strong> abgeschrieben (BMF-AfA-Tabelle), die EEG-Förderung läuft <strong>20 Jahre</strong> ab Inbetriebnahme (§ 25 EEG).</p>
-          <ul>
-            <li>Anfangsjahre: Abschreibungen und Tilgung; der ausgewiesene Gewinn ist niedrig oder negativ</li>
-            <li>Jahre 16–20: Anlage steuerlich abgeschrieben, EEG-Vergütung läuft weiter; höhere Cashflows</li>
-            <li>Nach Jahr 20: Repowering oder Weiterbetrieb außerhalb der festen EEG-Vergütung</li>
-          </ul>
-          <p>Anleger im Nachrangdarlehen sind nach ca. 10 Jahren ausgezahlt – die Phasen mit höheren Cashflows liegen nach dem Ende ihrer Laufzeit.</p>
-          <p class="source">Quellen: <a href="https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/Weitere_Steuerthemen/Betriebspruefung/AfA-Tabellen/Ergaenzende-AfA-Tabellen/AfA-Tabelle_AV.html" target="_blank" rel="noopener">BMF AfA-Tabelle AV (16 Jahre)</a>, <a href="https://www.buzer.de/25_EEG_2023.htm" target="_blank" rel="noopener">§ 25 EEG 2023 (20 Jahre)</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Verhältnis zum Repowering</h3>
-          <p>Nach Ablauf der EEG-Förderdauer von 20 Jahren werden Anlagen oft <strong>repowert</strong> (Ersatz durch leistungsstärkere Modelle). Da das Nachrangdarlehen nach ca. 10 Jahren bereits getilgt ist, hat der Zeichner zum Zeitpunkt des Repowerings keinen vertraglichen Anspruch auf erneute Beteiligung.</p>
-          <p>Bei einer direkten Kommanditeinlage (KG-Anteil) sind Gesellschafter dagegen grundsätzlich auch beim Repowering noch beteiligt.</p>
-          <p class="source">Quelle: <a href="https://www.fachagentur-wind-solar.de/wind/repowering" target="_blank" rel="noopener">Fachagentur Wind und Solar zum Repowering</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Konditionen Roruper Berg im Konkreten</h3>
-          <p>Beim Roruper-Berg-Projekt waren die Konditionen 500–25.000 EUR pro Person, 5 % p. a., Laufzeit bis 31.03.2036. Über 10 Jahre summieren sich die Zinsen vor Steuern auf etwa 50 % der gezeichneten Summe (Beispiel: 5.000 EUR → ca. 2.500 EUR Zinsen). Der Zinssatz von 5 % ist im BürgEnG NRW als Standard für die Ersatzbeteiligung nicht festgeschrieben, sondern projektabhängig.</p>
-        </div>
+      <div class="detail-box">
+        <h3>Rangrücktritt und Risiko</h3>
+        <p>Im Insolvenzfall kommen die im Rang vorgehenden Gläubiger zuerst zum Zug. Welche Ansprüche zurücktreten und wann Zahlungen ausbleiben können, steht in der Rangrücktrittsklausel.</p>
+        <p>Der Warnhinweis nach <a href="https://www.gesetze-im-internet.de/vermanlg/__13.html">§ 13 Abs. 4 VermAnlG</a> lautet: „Der Erwerb dieser Vermögensanlage ist mit erheblichen Risiken verbunden und kann zum vollständigen Verlust des eingesetzten Vermögens führen.“ Er beziffert nicht, wie wahrscheinlich ein Ausfall im Einzelfall ist.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- 4. Welche Modelle es gibt -->
-  <section class="content-section" id="modelle">
-    <div class="container">
-      <div class="content-container">
-        <h2>Welche Modelle es gibt</h2>
-        <p>Das BürgEnG NRW lässt verschiedene Beteiligungs-Formen ausdrücklich zu. In Nottuln/Stockum sind aktuell zwei davon im Gespräch (Nachrangdarlehen, Genossenschaft); ein drittes Modell wird im Nachbar-Kreis Steinfurt seit Jahren praktiziert.</p>
+      <div class="detail-box">
+        <h3>Anlegerschutz nach VermAnlG</h3>
+        <p>Wo § 13 VermAnlG ein <strong>Vermögensanlagen-Informationsblatt (VIB)</strong> verlangt, muss der Anbieter es vor Beginn des öffentlichen Angebots erstellen und bei der BaFin hinterlegen. Es darf höchstens drei DIN-A4-Seiten umfassen. Muss stattdessen ein europäisches Basisinformationsblatt veröffentlicht werden, entfällt diese VIB-Pflicht.</p>
+        <p class="source">Quelle: <a href="https://www.gesetze-im-internet.de/vermanlg/__13.html" target="_blank" rel="noopener">§ 13 VermAnlG</a></p>
+      </div>
 
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th>Modell</th>
-              <th>Wer ist Anleger?</th>
-              <th>Mitsprache</th>
-              <th>Risiko</th>
-              <th>Wo praktiziert</th>
+      <div class="detail-box">
+        <h3 id="laufzeit">Warum ist von zehn, 16 und 20 Jahren die Rede?</h3>
+        <p>Der Vertrag legt fest, wann die Rückzahlung fällig ist. <strong>Das garantiert nicht, dass das Geld zu diesem Termin oder überhaupt zurückkommt.</strong> Auch bei einem festen Zinssatz können Zinsen und Rückzahlung ausfallen.</p>
+        <p>Ein Darlehen mit festem Zins gibt dir keinen Anteil an späteren Gewinnen. Für das Windrad und dein Geld laufen unterschiedliche Fristen:</p>
+        <ul>
+          <li><strong>Zehn Jahre</strong> beträgt die vereinbarte Laufzeit im <a href="#risiko-darlehen">Darlehensbeispiel aus Südlohn</a>. Das ist die Zeit, für die das Geld verliehen wird.</li>
+          <li><strong>16 Jahre</strong> setzt das Bundesfinanzministerium in der <a href="https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/Weitere_Steuerthemen/Betriebspruefung/AfA-Tabellen/Ergaenzende-AfA-Tabellen/AfA-Tabelle_AV.html">AfA-Tabelle, Nr. 3.1.5</a> für Windkraftanlagen an. Das ist ein Richtwert für die <a href="https://www.gesetze-im-internet.de/estg/__7.html">steuerliche Abschreibung</a>. Dabei werden die Anschaffungs- oder Herstellungskosten auf mehrere Jahre verteilt.</li>
+          <li><strong>20 Jahre</strong> sind nach <a href="https://www.gesetze-im-internet.de/eeg_2014/__25.html">§ 25 EEG</a> die Regeldauer etwa für die Marktprämie. Für Beginn und Ende zählt die gesetzliche Regelung, nicht das Datum des Darlehensvertrags.</li>
+        </ul>
+        <p>Angenommen, der Windpark macht im elften Jahr hohe Gewinne. Ist dein Darlehen dann vollständig zurückgezahlt, bekommst du davon als früherer Kreditgeber keinen Anteil. Umgekehrt lässt sich aus der Abschreibungsdauer nicht ablesen, in welchem Jahr der Park erstmals Gewinn macht.</p>
+        <p class="source">Grundregel zur Fälligkeit: <a href="https://www.gesetze-im-internet.de/bgb/__488.html">§ 488 Abs. 1 BGB</a>. Für den Nachrang kommt es auf die Vertragsklauseln an.</p>
+      </div>
+
+      <div class="detail-box">
+        <h3>Verhältnis zum Repowering</h3>
+        <p>Wer Geld für die heutige Anlage verleiht, erwirbt damit nicht automatisch einen Anteil an einer späteren Ersatzanlage. Ob eine Beteiligung beim <a href="/gesetze/#repowering">Repowering</a> möglich ist, hängt vom jeweiligen Vertrag und der künftigen Projektgesellschaft ab.</p>
+        <p class="source">Quelle: <a href="https://www.fachagentur-wind-solar.de/wind/repowering" target="_blank" rel="noopener">Fachagentur Wind und Solar zum Repowering</a></p>
+      </div>
+
+      <div class="detail-box">
+        <h3>Konditionen Roruper Berg im Konkreten</h3>
+        <p>Beim Roruper-Berg-Projekt waren die Konditionen 500–25.000 EUR pro Person, 5 % p. a., Laufzeit bis 31.03.2036. Rechenbeispiel vor Steuern: Werden auf 5.000 Euro zehn volle Jahre lang jeweils 5 Prozent Zinsen gezahlt, ergibt das ohne Zinseszins 10 × 250 Euro = 2.500 Euro. Das setzt voraus, dass keine Zahlung ausfällt. Das BürgEnG NRW schreibt für die Ersatzbeteiligung keinen festen Zinssatz vor, sondern einen Mindestzins in Höhe der KfW-Festlegung im Programm "Erneuerbare Energien Standard" (§8 Abs. 3); der Zins in einer Beteiligungsvereinbarung ist frei verhandelbar.</p>
+      </div>
+    </section>
+    <section class="content-section" id="modelle">
+      <h2>Welche Modelle es gibt</h2>
+      <p>Für die Mitsprache zählt, ob du Geld verleihst, einer Genossenschaft beitrittst oder selbst Gesellschafter wirst.</p>
+
+      <div class="table-scroll">
+        <table class="comparison-table" role="table" aria-label="Beteiligungsmodelle im Vergleich">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Modell</th>
+              <th scope="col" role="columnheader">Deine Rolle</th>
+              <th scope="col" role="columnheader">Mitsprache</th>
+              <th scope="col" role="columnheader">Risiko</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>Nachrangdarlehen</strong></td>
-              <td>Gläubiger</td>
-              <td>keine</td>
-              <td>Totalverlust möglich (Rangrücktritt)</td>
-              <td>beteiligung.nottuln.de (Roruper Berg); BürgEnG-Ersatzbeteiligung</td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Nachrangdarlehen</th>
+              <td role="cell"><span aria-hidden="true">Deine Rolle: </span>Gläubiger</td>
+              <td role="cell"><span aria-hidden="true">Mitsprache: </span>Kein Stimmrecht aus dem Darlehen</td>
+              <td role="cell"><span aria-hidden="true">Risiko: </span>Zinsen und Rückzahlung können vollständig ausfallen.</td>
             </tr>
-            <tr>
-              <td><strong>Genossenschaft</strong></td>
-              <td>Mitglied (eG)</td>
-              <td>1 Mitglied = 1 Stimme</td>
-              <td>Begrenzt auf Geschäftsanteil</td>
-              <td>Stockum: laut Stadtwerken Münster als Option möglich</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Genossenschaft</th>
+              <td role="cell"><span aria-hidden="true">Deine Rolle: </span>Mitglied</td>
+              <td role="cell"><span aria-hidden="true">Mitsprache: </span>Grundsätzlich eine Stimme pro Mitglied. <a href="https://www.gesetze-im-internet.de/geng/__43.html">§ 43 GenG</a> lässt Ausnahmen zu.</td>
+              <td role="cell"><span aria-hidden="true">Risiko: </span>Verlust des Guthabens möglich. Ob Nachschüsse hinzukommen können, regelt die <a href="https://www.gesetze-im-internet.de/geng/__6.html">Satzung</a>.</td>
             </tr>
-            <tr>
-              <td><strong>Kommanditist (GmbH &amp; Co. KG)</strong></td>
-              <td>Gesellschafter</td>
-              <td>nach Anteil</td>
-              <td>auf Kommanditeinlage begrenzt</td>
-              <td>Bürgerwind Altenrheine, Greven, Wilmsberg (Kreis Steinfurt)</td>
-            </tr>
-            <tr>
-              <td><strong>Zertifizierter Bürgerwind</strong></td>
-              <td>je nach Konzept</td>
-              <td>je nach Konzept</td>
-              <td>je nach Konzept</td>
-              <td>Kreis Steinfurt: 40-Kriterien-Modell, Siegel 5 J. gültig</td>
+            <tr role="row">
+              <th scope="row" role="rowheader">Kommanditanteil</th>
+              <td role="cell"><span aria-hidden="true">Deine Rolle: </span>Gesellschafter einer KG</td>
+              <td role="cell"><span aria-hidden="true">Mitsprache: </span>Beschlüsse nach Gesetz und Gesellschaftsvertrag, <a href="https://www.gesetze-im-internet.de/hgb/__166.html">Informationsrechte</a></td>
+              <td role="cell"><span aria-hidden="true">Risiko: </span>Die Einlage kann verloren gehen. Für die Haftung gegenüber Gläubigern zählt die Haftsumme.</td>
             </tr>
           </tbody>
         </table>
-
-        <p class="source">Quellen: <a href="https://www.lee-nrw.de/blog/das-buergerenergiegesetz-nrw-weitere-pflichten-fuer-windenergieanlagen/" target="_blank" rel="noopener">LEE NRW zum BürgEnG</a>, <a href="https://www.energieland2050.de/zertifizierung/" target="_blank" rel="noopener">energieland2050.de – Zertifizierung Bürgerwind Steinfurt</a></p>
       </div>
-    </div>
-  </section>
+      <p>Was das Wort „Anteil“ in einer Werbung bedeuten kann, zeigt das <a href="/dokumentation/faktencheck-prof-schulte.html#claim28">Beispiel der Stadtwerke Münster in Lemgo</a>. Dort ging es um ein Darlehen.</p>
 
-  <!-- 5. Rechtsrahmen -->
-  <section class="content-section" id="rechtsrahmen">
-    <div class="container">
-      <div class="content-container">
-        <h2>Rechtsrahmen in NRW</h2>
+      <p><strong>Kann ich mehr verlieren als meinen Einsatz?</strong> Ich hatte das Risiko bei Genossenschaften pauschal auf den Geschäftsanteil begrenzt. Das war falsch. Die Satzung kann Nachschüsse ausschließen, begrenzen oder unbeschränkt vorsehen. Sind sie nicht ausgeschlossen, kann im Insolvenzfall unter den Voraussetzungen von <a href="https://www.gesetze-im-internet.de/geng/__105.html">§ 105 GenG</a> zusätzliches Geld fällig werden.</p>
+      <p>Bei einer KG muss man zwischen Einlage und Haftsumme unterscheiden. Die Haftung eines Kommanditisten gegenüber Gläubigern ist grundsätzlich auf die Haftsumme begrenzt und entfällt, soweit die vereinbarte Einlage geleistet ist. Wird die Einlage zurückgezahlt, kann die Haftung wieder aufleben (<a href="https://www.gesetze-im-internet.de/hgb/__171.html">§ 171</a> und <a href="https://www.gesetze-im-internet.de/hgb/__172.html">§ 172 Abs. 4 HGB</a>).</p>
+      <p>Auch meine Angabe zur Mitsprache „nach Anteil“ war zu pauschal. Grundsätzlich müssen alle stimmberechtigten Gesellschafter zustimmen. Der Gesellschaftsvertrag kann andere Regeln vorsehen (<a href="https://www.gesetze-im-internet.de/hgb/__161.html">§ 161 Abs. 2</a>, <a href="https://www.gesetze-im-internet.de/hgb/__108.html">§ 108</a> und <a href="https://www.gesetze-im-internet.de/hgb/__109.html">§ 109 HGB</a>).</p>
+      <p><strong>Und „zertifizierter Bürgerwind“?</strong> Das ist keine eigene Rechtsform. Im Kreis Steinfurt gibt es ein <a href="https://www.energieland2050.de/zertifizierung/">Siegel mit 40 Kriterien und fünf Jahren Laufzeit</a>. Welche Rechte du im konkreten Projekt hast, hängt von der Beteiligungsform ab.</p>
+    </section>
+    <section class="content-section" id="rechtsrahmen">
+      <h2>Rechtsrahmen in NRW</h2>
 
-        <div class="detail-box">
-          <h3>Bürgerenergiegesetz NRW (seit 28.12.2023)</h3>
-          <p>Das BürgEnG verpflichtet Betreiber neuer Windenergieanlagen, mit der Standortgemeinde innerhalb <strong>eines Jahres nach BImSchG-Genehmigung</strong> eine Beteiligungsvereinbarung zu schließen.</p>
-          <p><strong>Stufe 1 – Verhandelte Beteiligung (Regelfall):</strong> Betreiber und Gemeinde einigen sich auf ein Modell. Zugelassen sind u. a. Beteiligung an der Projektgesellschaft, WEA-Kauf, Anlageprodukte (z. B. Nachrangdarlehen), vergünstigte Stromtarife.</p>
-          <p><strong>Stufe 2 – Ersatzbeteiligung:</strong> Kommt keine Einigung zustande, gilt automatisch: 0,2 ct/kWh an die Gemeinde über 20 Jahre <em>und</em> Nachrangdarlehen über 10 Jahre für Bürger im Umkreis (500–25.000 EUR pro Person).</p>
-          <p><strong>Stufe 3 – Ausgleichsabgabe:</strong> Wer auch die Ersatzbeteiligung verweigert, zahlt eine Strafabgabe von 0,8 ct/kWh – das Vierfache.</p>
-          <p>Für die bestehenden WEA in Nottuln gilt das BürgEnG nicht (vor 2023 genehmigt). Für die laut Gemeinde 17 geplanten neuen WEA (Anträge ab 2026) greift es.</p>
-          <p class="source">Quellen: <a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">Wirtschaftsministerium NRW</a>, <a href="https://www.lee-nrw.de/blog/das-buergerenergiegesetz-nrw-weitere-pflichten-fuer-windenergieanlagen/" target="_blank" rel="noopener">LEE NRW</a>, <a href="https://www.energy4climate.nrw/fileadmin/Energiewirtschaft/Windenergie/buergerenergiegesetz_nrw_einfach_erklaert.pdf" target="_blank" rel="noopener">Energy4Climate NRW (PDF)</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>§ 6 EEG 2023 – freiwillige Gemeindebeteiligung</h3>
-          <p>Bundesweit können Betreiber von Wind- und Solaranlagen ab 1 MW Leistung den Gemeinden im 2.500-m-Radius bis zu 0,2 ct/kWh anbieten. Die Zahlung ist <strong>freiwillig</strong> – das BürgEnG NRW verschärft das landesrechtlich zur Pflicht.</p>
-          <p class="source">Quelle: <a href="https://www.buzer.de/6_EEG_2023.htm" target="_blank" rel="noopener">§ 6 EEG 2023</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>§ 29 GewStG – Standard-Zerlegung</h3>
-          <p>Bei Windenergieanlagen werden Gewerbesteuern grundsätzlich nach § 29 Abs. 1 Nr. 2 GewStG zerlegt: <strong>90 % nach installierter Leistung</strong> an die Standortgemeinde, 10 % nach Lohnsumme an den Sitz des Betreibers. Diese Regel gilt seit dem Fondsstandortgesetz (01.01.2021) und soll Standortgemeinden bevorteilen, weil am Anlagen-Standort selbst fast keine Arbeitsplätze entstehen.</p>
-          <p><strong>Aber:</strong> Bei integrierten Unternehmen mit mehreren Geschäftsbereichen (z. B. einem Stadtwerk mit ÖPNV, Wasser, Strom) wird zunächst der Gewerbeertrag des Gesamtkonzerns ermittelt. Gewinne aus dem Windpark können dabei mit Verlusten aus anderen Bereichen verrechnet werden. Bleibt unter dem Strich wenig zu zerlegen, hilft auch der beste Aufteilungsmaßstab nicht.</p>
-          <p class="source">Quelle: <a href="https://www.gesetze-im-internet.de/gewstg/__29.html" target="_blank" rel="noopener">§ 29 GewStG</a></p>
-        </div>
-
-        <div class="detail-box">
-          <h3>§ 33 GewStG – Abweichende Zerlegung in Sonderfällen</h3>
-          <p>Wenn die Standard-Zerlegung „offensichtlich zu einem unbilligen Ergebnis" führt, erlaubt § 33 GewStG eine abweichende Vereinbarung zwischen allen beteiligten Gemeinden – mit einem Maßstab, der die tatsächlichen Verhältnisse besser abbildet.</p>
-          <p>Die Stadtwerke Münster haben dieses Verfahren bei ihrem <strong>Windpark Südlohn-Venn</strong> angewendet (vier WEA, Standortgemeinde Südlohn erhält den überwiegenden Gewerbesteuer-Anteil). Sie geben an, das Verfahren auch in künftigen Projekten anzuwenden – konkret auch für Nottuln.</p>
-          <p><strong>Wichtig:</strong> Die Zerlegung wird für jedes Veranlagungsjahr neu festgesetzt – die Vereinbarung ist also kein dauerhaftes Versprechen. Außerdem hängt die Wirkung am positiven Gewerbeertrag des Betreibers insgesamt: ohne Gewinn keine Gewerbesteuer, egal wie sie verteilt wird.</p>
-          <p class="source">Quellen: <a href="https://www.gesetze-im-internet.de/gewstg/__33.html" target="_blank" rel="noopener">§ 33 GewStG</a>, <a href="https://www.stadtwerke-muenster.de/unternehmen/muenster-wird-gruen/energiewende/windenergie/nottuln" target="_blank" rel="noopener">Stadtwerke Münster zum Stockum-Projekt</a></p>
-        </div>
+      <div class="detail-box">
+        <h3>Bürgerenergiegesetz NRW (seit 28.12.2023, geändert Mai 2026)</h3>
+        <p>Das BürgEnG verpflichtet Vorhabenträger neuer Windenergieanlagen, den Standortgemeinden ein Angebot zur finanziellen Beteiligung von Einwohnern und Gemeinden zu machen. Die Beteiligungsvereinbarung ist der Behörde nach der Neufassung (<a href="https://recht.nrw.de/gvnrw/2026-s305/" target="_blank" rel="noopener">GV. NRW. 2026 S. 305</a>, in Kraft seit 22.05.2026) <strong>spätestens bis zur Inbetriebnahme der ersten Anlage</strong> nachzuweisen; früher galt ein Jahr nach der Genehmigung.</p>
+        <p><strong>Stufe 1 – Verhandelte Beteiligung (Regelfall, §7):</strong> Vorhabenträger und Gemeinde einigen sich auf ein Modell. Möglich sind u. a. Beteiligung an der Projektgesellschaft, Anlagenkauf, Anlageprodukte (z. B. Nachrangdarlehen), vergünstigte Stromtarife, pauschale Zahlungen, Stiftungen und Vereine.</p>
+        <p><strong>Stufe 2 - Ersatzbeteiligung (<a href="https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng#ss-8-ersatzbeteiligung">§ 8</a>):</strong> Fehlt dieser Nachweis, muss der Vorhabenträger spätestens sechs Monate nach Inbetriebnahme der ersten Anlage eine Ersatzbeteiligung anbieten. Für die beteiligungsberechtigten Gemeinden sind das jährlich 0,2 ct/kWh über 20 Jahre ab Inbetriebnahme. Dieses Angebot kann zugleich das Angebot nach § 6 EEG sein. Die Beträge zählen dann nicht doppelt.</p>
+        <p>Den beteiligungsberechtigten Personen muss er ein Nachrangdarlehen anbieten (Beteiligungsvolumen mindestens 90.000 Euro je MW, Mindestanlagesumme höchstens 500 Euro, Zeichnung bis 25.000 Euro je Person, zehn Jahre). Du bist nach § 5 beteiligungsberechtigt, wenn du bei Erteilung der immissionsschutzrechtlichen Genehmigung seit mindestens drei Monaten deinen Haupt- oder Nebenwohnsitz in einer beteiligungsberechtigten Gemeinde hast. Für den Kreis der Gemeinden gilt der 2.500-Meter-Umkreis nach § 6 Abs. 2 EEG. Maßgeblich ist also nicht die Entfernung deiner Wohnung zur Anlage.</p>
+        <p>Für Anlagen <em>außerhalb</em> von Windenergiegebieten kommt bei der Ersatzbeteiligung ein weiteres Angebot über 0,1 ct/kWh für die tatsächliche Einspeisung hinzu, jährlich für 20 Jahre ab Inbetriebnahme (§ 8 Abs. 1a). Es gibt <a href="/gesetze/#buergenG">Ausnahmen für bestimmtes Repowering und bereits am 1. Januar 2026 genehmigte Anlagen</a>.</p>
+        <p><strong>Stufe 3 - Ausgleichsabgabe (§ 9):</strong> Solange der Vorhabenträger die Pflichten aus § 8 Abs. 1 und 2 nicht vollständig erfüllt, kann die Behörde auf Antrag der beteiligungsberechtigten Gemeinde eine Ausgleichsabgabe von 0,8 ct/kWh für die tatsächliche Einspeisung festsetzen, längstens 20 Jahre ab Inbetriebnahme der ersten Anlage.</p>
+        <p>Das Gesetz gilt nicht für Anlagen, die bis zum 27. Dezember 2023 genehmigt waren oder für die <em>vor</em> diesem Tag vollständige Antragsunterlagen eingereicht wurden (§ 13). Auch Anlagen von Bürgerenergiegesellschaften im Sinne des EEG sind ausgenommen (§ 2 Abs. 5). Ob die Regeln greifen, hängt vom jeweiligen Vorhaben ab.</p>
+        <p class="source">Quellen: <a href="https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng">BürgEnG NRW (Stand 22.05.2026)</a>, <a href="https://recht.nrw.de/lrgv/gesetz/28122023-gesetz-ueber-die-beteiligung-von-buergerinnen-und-buergern-sowie-gemeinden-der/" target="_blank" rel="noopener">BürgEnG NRW (Fassung 2023)</a>, <a href="https://recht.nrw.de/gvnrw/2026-s305/" target="_blank" rel="noopener">Änderungsgesetz 2026</a>, <a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">Wirtschaftsministerium NRW</a></p>
       </div>
-    </div>
-  </section>
 
-  <!-- 6. Status -->
-  <section class="content-section" id="status">
-    <div class="container">
-      <div class="content-container">
-        <h2>Status & Zeitplan</h2>
-
-        <div class="detail-box">
-          <h3>Nottuln.Wind GmbH</h3>
-          <p>Gesellschaftsvertrag unterzeichnet am <strong>12. Februar 2026</strong> (Ratsbeschluss 26:4). 100 %-Tochter der Gemeinde Nottuln. Geschäftsführer: Kämmerer Dominik Bomholt. Aufgabe: Verwaltung von Beteiligungsmöglichkeiten an WEA, Bereitstellung der digitalen Plattform.</p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Bürgerwind Roruper Berg</h3>
-          <p>Zeichnungsphase 9.–31. März 2026, Emissionsvolumen 1 Mio. EUR, <strong>abgeschlossen</strong>. Drei Anlagen (1× Nordex N149, 2× Nordex N175) im Gemeindegebiet Nottuln, Betreibersitz Billerbeck. Laufzeit des Nachrangdarlehens bis 31.03.2036.</p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Stockum (Stadtwerke Münster)</h3>
-          <p>Vorbescheide vom Kreis Coesfeld am 29.01.2025. Aktuell 6 Anlagen geplant (ursprünglich 8, nach Artenschutz- und Schallschutz-Prüfungen reduziert). BImSchG-Antrag in 2026, Inbetriebnahme frühestens 2028.</p>
-          <p>Das Beteiligungs-Modell steht laut Stadtwerken Münster noch nicht fest („Nachrangdarlehen oder eine Genossenschaft"). Nach BürgEnG NRW haben Gemeinde und Betreiber dafür ein Jahr nach BImSchG-Genehmigung Zeit, eine Beteiligungsvereinbarung zu schließen.</p>
-        </div>
-
-        <div class="detail-box">
-          <h3>Folge-Projekte</h3>
-          <p>Laut Gemeinde sind weitere Projekte über die Plattform beteiligung.nottuln.de möglich. Vormerkungen für künftige Zeichnungen unter <a href="mailto:buergerwind@nottuln.de">buergerwind@nottuln.de</a>.</p>
-        </div>
+      <div class="detail-box">
+        <h3>§ 6 EEG – freiwillige Gemeindebeteiligung</h3>
+        <p>Nach §6 EEG „sollen“ Betreiber betroffene Gemeinden finanziell beteiligen und „dürfen“ ihnen Beträge ohne Gegenleistung anbieten. Bei Windenergieanlagen mit mehr als 1.000 kW sind es bis zu 0,2 ct/kWh für Gemeinden, deren Gebiet im 2.500-m-Umkreis um die Turmmitte liegt (bei Freiflächenanlagen gilt eine eigene Regel). Zahlung setzt eine Vereinbarung voraus; eine automatische Abgabe pro Anlage gibt es nicht. Wo das BürgEnG NRW gilt, macht es das <em>Angebot</em> einer Beteiligung zur Pflicht, nicht die Annahme durch die Gemeinde. Schon die verhandelte Beteiligungsvereinbarung kann eine Vereinbarung nach § 6 EEG enthalten (§ 7 Abs. 2 BürgEnG).</p>
+        <p class="source">Quelle: <a href="https://www.gesetze-im-internet.de/eeg_2014/__6.html" target="_blank" rel="noopener">§ 6 EEG</a></p>
       </div>
-    </div>
-  </section>
 
-  <!-- Sidebar Navigation (Desktop, fixed) -->
-  <aside class="sidebar-nav" aria-label="Seitennavigation">
-    <div class="sidebar-nav__label">Kapitel</div>
-    <ul class="sidebar-nav__list">
-      <li class="sidebar-nav__item">
-        <a href="#angebot" class="sidebar-nav__link" data-section="angebot">
-          <span class="sidebar-nav__number">1</span>
-          <span class="sidebar-nav__text">Angebot</span>
-        </a>
-      </li>
-      <li class="sidebar-nav__item">
-        <a href="#eigenschaften" class="sidebar-nav__link" data-section="eigenschaften">
-          <span class="sidebar-nav__number">2</span>
-          <span class="sidebar-nav__text">Eigenschaften</span>
-        </a>
-      </li>
-      <li class="sidebar-nav__item">
-        <a href="#modelle" class="sidebar-nav__link" data-section="modelle">
-          <span class="sidebar-nav__number">3</span>
-          <span class="sidebar-nav__text">Modelle</span>
-        </a>
-      </li>
-      <li class="sidebar-nav__item">
-        <a href="#rechtsrahmen" class="sidebar-nav__link" data-section="rechtsrahmen">
-          <span class="sidebar-nav__number">4</span>
-          <span class="sidebar-nav__text">Rechtsrahmen</span>
-        </a>
-      </li>
-      <li class="sidebar-nav__item">
-        <a href="#status" class="sidebar-nav__link" data-section="status">
-          <span class="sidebar-nav__number">5</span>
-          <span class="sidebar-nav__text">Status</span>
-        </a>
-      </li>
-    </ul>
-    <div class="sidebar-nav__progress">Lesefortschritt
-      <div class="sidebar-nav__progress-bar">
-        <div class="sidebar-nav__progress-fill"></div>
+      <div class="detail-box">
+        <h3>§ 29 GewStG – Standard-Zerlegung</h3>
+        <p>Nach § 29 Abs. 1 Nr. 2 Buchst. a GewStG wird der Steuermessbetrag bei Betrieben, die <em>ausschließlich</em> Anlagen zur Erzeugung aus Windenergie und solarer Strahlungsenergie betreiben, zu einem Zehntel nach dem Lohnsummen-Verhältnis und zu neun Zehnteln nach der installierten Leistung in den einzelnen Betriebsstätten zerlegt. Die Vorschrift regelt die Aufteilung zwischen den Gemeinden; sie sagt nichts darüber, ob und wie viel Gewerbesteuer überhaupt anfällt.</p>
+        <p><strong>Voraussetzungen:</strong> Die 90/10-Aufteilung gilt nach dem Wortlaut nur, wenn der Betrieb ausschließlich solche Anlagen betreibt. Betreibt dasselbe Unternehmen auch andere Geschäfte (z. B. ein Stadtwerk mit weiteren Sparten), gilt nach dem Wortlaut dieser besondere Maßstab nicht; wie die Stadtwerke Münster das Projekt organisieren, ist hier nicht belegt. Bei einem Gesamtunternehmen können Gewinne zudem mit Verlusten anderer Bereiche verrechnet werden. Bleibt wenig oder nichts an Gewerbeertrag, fällt auch wenig oder keine Gewerbesteuer an. Auch Pachteinnahmen für Landwirte lassen sich aus dem Gesetz nicht ableiten; sie hängen von den Verträgen ab.</p>
+        <p class="source">Quelle: <a href="https://www.gesetze-im-internet.de/gewstg/__29.html" target="_blank" rel="noopener">§ 29 GewStG</a></p>
       </div>
-    </div>
-  </aside>
 
-  <!-- Mobile Section Navigation -->
-  <nav class="mobile-section-nav" aria-label="Kapitelnavigation">
-    <a href="#angebot" class="mobile-section-nav__btn" data-section="angebot" title="Angebot">1</a>
-    <a href="#eigenschaften" class="mobile-section-nav__btn" data-section="eigenschaften" title="Eigenschaften">2</a>
-    <a href="#modelle" class="mobile-section-nav__btn" data-section="modelle" title="Modelle">3</a>
-    <a href="#rechtsrahmen" class="mobile-section-nav__btn" data-section="rechtsrahmen" title="Rechtsrahmen">4</a>
-    <a href="#status" class="mobile-section-nav__btn" data-section="status" title="Status">5</a>
-    <div class="mobile-section-nav__divider"></div>
-    <span class="mobile-section-nav__label">Angebot</span>
-  </nav>
-
-  <!-- 7. Quellen -->
-  <section class="content-section content-section--sources" id="quellen">
-    <div class="container">
-      <div class="content-container">
-        <h2>Alle Quellen im Überblick</h2>
-        <ul class="source-list">
-          <li><a href="https://beteiligung.nottuln.de" target="_blank" rel="noopener">beteiligung.nottuln.de</a> – Beteiligungsplattform der Nottuln.Wind GmbH</li>
-          <li><a href="https://www.stadtwerke-muenster.de/unternehmen/muenster-wird-gruen/energiewende/windenergie/nottuln" target="_blank" rel="noopener">Stadtwerke Münster zum Stockum-Projekt</a> (mit Originalzitat zu „Nachrangdarlehen oder Genossenschaft")</li>
-          <li><a href="https://www.northdata.de/B%C3%BCrgerwind%20Roruper%20Berg%20GmbH%20&%20Co%C2%B7%20KG,%20Billerbeck/Amtsgericht%20Coesfeld%20HRA%209937" target="_blank" rel="noopener">Handelsregister Coesfeld HRA 9937</a> – Bürgerwind Roruper Berg GmbH &amp; Co. KG</li>
-          <li><a href="https://cdu-nottuln.de/news/lokal/764/Finanzielle-Beteiligung-der-Buerger-ermoeglichen.html" target="_blank" rel="noopener">CDU Nottuln: Ratsbeschluss Nottuln.Wind GmbH</a></li>
-          <li><a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">BürgEnG NRW – Wirtschaftsministerium NRW</a></li>
-          <li><a href="https://www.lee-nrw.de/blog/das-buergerenergiegesetz-nrw-weitere-pflichten-fuer-windenergieanlagen/" target="_blank" rel="noopener">LEE NRW: Pflichten unter BürgEnG</a></li>
-          <li><a href="https://www.energy4climate.nrw/fileadmin/Energiewirtschaft/Windenergie/buergerenergiegesetz_nrw_einfach_erklaert.pdf" target="_blank" rel="noopener">Energy4Climate NRW: BürgEnG einfach erklärt (PDF)</a></li>
-          <li><a href="https://www.buzer.de/6_EEG_2023.htm" target="_blank" rel="noopener">§ 6 EEG 2023</a> · <a href="https://www.buzer.de/25_EEG_2023.htm" target="_blank" rel="noopener">§ 25 EEG 2023</a></li>
-          <li><a href="https://www.gesetze-im-internet.de/gewstg/__29.html" target="_blank" rel="noopener">§ 29 GewStG</a></li>
-          <li><a href="https://www.gesetze-im-internet.de/vermanlg/__1.html" target="_blank" rel="noopener">§ 1 VermAnlG</a> · <a href="https://www.gesetze-im-internet.de/vermanlg/__13.html" target="_blank" rel="noopener">§ 13 VermAnlG (VIB)</a></li>
-          <li><a href="https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/Weitere_Steuerthemen/Betriebspruefung/AfA-Tabellen/Ergaenzende-AfA-Tabellen/AfA-Tabelle_AV.html" target="_blank" rel="noopener">BMF-AfA-Tabelle (allgemeine Anlagegüter)</a></li>
-          <li><a href="https://www.fachagentur-wind-solar.de/wind/repowering" target="_blank" rel="noopener">Fachagentur Wind und Solar zum Repowering</a></li>
-          <li><a href="https://www.energieland2050.de/zertifizierung/" target="_blank" rel="noopener">energieland2050.de – Zertifizierter Bürgerwind Kreis Steinfurt</a></li>
-          <li><a href="https://de.wikipedia.org/wiki/Stadtwerke_M%C3%BCnster" target="_blank" rel="noopener">Wikipedia: Stadtwerke Münster (100 % Stadt Münster)</a></li>
-          <li><a href="https://www.kapitalmarktrecht.online/2019/11/02/einfuehrung-in-das-recht-der-vermoegensanlagen/" target="_blank" rel="noopener">Einführung in das Recht der Vermögensanlagen</a></li>
-        </ul>
+      <div class="detail-box">
+        <h3>§ 33 GewStG – Abweichende Zerlegung in Sonderfällen</h3>
+        <p>§ 33 Abs. 1 betrifft den Fall, dass die reguläre Zerlegung zu einem offenbar unbilligen Ergebnis führt. Davon getrennt regelt Absatz 2: „Einigen sich die Gemeinden mit dem Steuerschuldner über die Zerlegung, so ist der Steuermessbetrag nach Maßgabe der Einigung zu zerlegen.“</p>
+        <p>Die Stadtwerke Münster nennen auf ihrer Projektseite einen Anteil von 90 Prozent für Nottuln. Diese Angabe belegt weder eine konkrete Einigung nach § 33 noch die Höhe einer späteren Steuerzahlung.</p>
+        <p class="source">Quellen: <a href="https://www.gesetze-im-internet.de/gewstg/__33.html" target="_blank" rel="noopener">§ 33 GewStG</a>, <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln" target="_blank" rel="noopener">Stadtwerke Münster zum Stockum-Projekt</a></p>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="content-section" id="wirtschaft">
+      <h2>Wie viel Strom und Geld bleibt vor Ort?</h2>
+      <p class="stamp">Beispiel Südlohn-Eschlohn, ergänzt am 18. Dezember 2026</p>
+      <p>Ich nehme ein Beispiel aus der Nachbarschaft, das die Stadtwerke Münster selbst gebaut haben: den Windpark Südlohn-Eschlohn (Lohner Heide/Brink). Alle Ertragszahlen sind Angaben des Betreibers, keine Messwerte. Die zitierten Projektmitteilungen belegen keine tatsächlichen Gewerbesteuerzahlungen.</p>
+
+      <div class="detail-box" id="ertrag">
+        <h3>Wie kommt ein Jahresertrag zustande?</h3>
+        <p>Die <a href="https://buergerbeteiligung.stadtwerke-muenster.de/suedlohn">Beteiligungsseite der Stadtwerke</a> nennt für drei Anlagen mit je bis zu 246 Metern Gesamthöhe einen Ertrag von 44,142 Mio. kWh pro Jahr (Betreiberprognose). Pro Anlage sind das rechnerisch rund 14,7 Millionen kWh. Die Anlagen gingen laut <a href="https://www.stadtwerke-muenster.de/unternehmen/presse/Pressemitteilungen/_2025/stadtwerke-muenster-halten-kurs-beim-windenergieausbau">Stadtwerke-Mitteilung vom 2. Juni 2026</a> im Mai 2026 in Betrieb und sollen „mehr als 10.000 Haushalte“ versorgen. Die dort zugrunde gelegte Haushaltsannahme steht in der Mitteilung nicht.</p>
+        <p>Wie stark das Haushaltsbild von der Annahme abhängt, zeigt eine ältere Angabe derselben Stadtwerke zu einem anderen Südlohner Projekt im Venn (vier Anlagen, <a href="https://www.stadtwerke-muenster.de/unternehmen/presse/Pressemitteilungen/2023/windenergie-aus-der-deutsch-niederlaendischen-grenzregion">Mitteilung vom 27.11.2023</a>): rund 59,6 Millionen kWh, damit sollten sich 17.000 Haushalte versorgen lassen, gerechnet mit 3.500 kWh Verbrauch im Jahr. Ob das Projekt im Venn gebaut wird, ist hier nicht belegt. Wende ich dieselben 3.500 kWh auf Eschlohn an, ergeben 44,142 Millionen kWh rechnerisch rund 12.600 Haushalte. Das ist meine Rechnung, keine Angabe der Stadtwerke. Wie sich Leistung, Volllaststunden und Haushaltsverbrauch auswirken, lässt sich im <a href="/anlagen/#rechenbeispiel">Rechenbeispiel</a> ändern.</p>
+        <p><strong>Und Stockum?</strong> Die <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln">Stadtwerke</a> schreiben, die sechs Anlagen könnten jährlich so viel Strom erzeugen, wie rund 30.000 Haushalte verbrauchen. Kilowattstunden und Haushaltsannahme nennen sie dort nicht. Setze ich wie beim Venn-Projekt 3.500 kWh je Haushalt an, ergibt das 105 Millionen kWh im Jahr, im Mittel 17,5 Millionen je Anlage. Zum Vergleich: Für Eschlohn sind je Anlage 14,7 Millionen kWh prognostiziert. Bei einem angenommenen Verbrauch von 3.000 statt 3.500 kWh je Haushalt ergäben sich für Stockum insgesamt 90 Millionen kWh im Jahr, also 15 Millionen je Anlage. Der Vergleich zeigt, wie viel die Haushaltsannahme ausmacht. Er ersetzt keine Ertragsprognose.</p>
+      </div>
+
+      <div class="detail-box" id="standortguete">
+        <h3>Was heißt Standortgüte?</h3>
+        <p>Das EEG vergleicht den Ertrag am Standort mit einem Referenzertrag. Der Referenzstandort hat nach <a href="https://www.gesetze-im-internet.de/eeg_2014/anlage_2.html">Anlage 2 Nr. 4</a> eine mittlere Jahreswindgeschwindigkeit von 6,45 Metern pro Sekunde in 100 Metern Höhe. Der <a href="https://www.gesetze-im-internet.de/eeg_2014/__36h.html">Gütefaktor</a> ist das Verhältnis des Standortertrags zum Referenzertrag in Prozent. Aus ihm folgt ein Korrekturfaktor für den anzulegenden Wert in der Vergütung.</p>
+        <div class="table-scroll" role="region" aria-label="Gütefaktor und Korrekturfaktor nach § 36h EEG" tabindex="0">
+          <table>
+            <caption>Auswahl aus § 36h Abs. 1 EEG. Zwischen den benachbarten Stützwerten des Gesetzes wird linear gerechnet, nicht zwischen den hier ausgewählten Spalten.</caption>
+            <thead><tr><th scope="col">Gütefaktor</th><th scope="col">60 %</th><th scope="col">80 %</th><th scope="col">100 %</th><th scope="col">120 %</th><th scope="col">150 %</th></tr></thead>
+            <tbody><tr><th scope="row">Korrekturfaktor</th><td>1,42</td><td>1,16</td><td>1,00</td><td>0,89</td><td>0,79</td></tr></tbody>
+          </table>
+        </div>
+        <p>Bei gleichem Zuschlagswert ergibt ein niedrigerer Gütefaktor innerhalb der Tabelle einen höheren anzulegenden Wert. Unter 60 Prozent bleibt der Faktor außerhalb der Südregion bei 1,42. In der Südregion reicht die Staffel bis 50 Prozent (1,55). Oberhalb von 150 Prozent gilt 0,79. Das gleicht Unterschiede teilweise aus. Es sagt nichts darüber, wie viel Wind an einem bestimmten Standort tatsächlich weht. Für die Stockumer Planung leite ich daraus keinen Gütefaktor ab. Für andere Anlagen sind <a href="/anlagen/#ertrag">Registerwerte aus dem Export vom Januar 2026</a> verfügbar. Welche Regel gilt, hängt auch vom Zuschlag und den Übergangsbestimmungen ab. Wer Erträge prognostiziert, braucht ein Windgutachten nach den anerkannten Regeln der Technik (§ 36h Abs. 4).</p>
+      </div>
+
+      <div class="detail-box" id="kommune">
+        <h3>Was bekommt die Gemeinde?</h3>
+        <p>Zu Eschlohn nennen die Stadtwerke in ihrer <a href="https://www.stadtwerke-muenster.de/unternehmen/presse/Pressemitteilungen/2024/mitmachen-und-von-der-energiewende-profitieren">Mitteilung vom 30.08.2024</a> 0,2 Cent je erzeugter Kilowattstunde für Gemeinden im Umkreis von 2.500 Metern. Für Südlohn, Gescher, Stadtlohn und Velen erwarten sie jeweils einen fünfstelligen Betrag im Jahr. Mit der Prognose von 44,142 Millionen kWh ergibt 0,002 Euro mal 44.142.000 kWh insgesamt 88.284 Euro im Jahr. Wie sich das auf die Gemeinden verteilt, steht dort nicht. Das ist meine Rechnung, sie gilt nur, wenn die Prognose eintrifft.</p>
+        <p>Zur Gewerbesteuer berichtet die <a href="https://www.muensterlandzeitung.de/themenseiten-mlz/suedlohn-windenergie-projekt-stadtlohn-gescher-velen-stadtwerke-muenster-w934316-9001313387/">Münsterland Zeitung am 10.09.2024</a>, 90 Prozent der Gewerbesteuer flössen in den Haushalt der Gemeinde Südlohn. Zum früheren Vennprojekt hatten die Stadtwerke 2023 geschrieben: „Südlohn erhält außerdem einen Großteil der Gewerbesteuereinnahmen, sollten die Windenergieanlagen in Betrieb gehen.“ Beide Texte erschienen vor der für Eschlohn gemeldeten Inbetriebnahme. Sie belegen keine Zahlung. Ein Anteil am Steuermessbetrag ist zudem nicht automatisch derselbe Anteil an den Einnahmen, weil Gemeinden verschiedene Hebesätze anwenden können. Mehr zur Verteilung bei <a href="#rechtsrahmen">§ 29 und § 33 GewStG</a>.</p>
+        <p><strong>Was hieße das für Stockum?</strong> Die <a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln">Stadtwerke</a> schreiben: „Allein für Nottuln wäre das pro Jahr ein sechsstelliger Betrag.“ Bei 0,2 Cent pro Kilowattstunde bringt jede Million berücksichtigter Kilowattstunden 2.000 Euro für alle betroffenen Gemeinden zusammen. Wenn die <a href="#ertrag">beispielhaft errechneten 105 Millionen kWh</a> vollständig zählen, wären das 210.000 Euro im Jahr. Bei 90 Millionen kWh wären es 180.000 Euro. Für einen sechsstelligen Betrag müsste Nottuln im ersten Beispiel knapp die Hälfte oder mehr erhalten, im zweiten mehr als die Hälfte.</p>
+        <p>Das Angebot nach <a href="https://www.gesetze-im-internet.de/eeg_2014/__6.html">§ 6 Abs. 2 EEG</a> für Anlagen an Land über einem Megawatt ist freiwillig. Entscheidet sich der Betreiber dafür, muss er allen betroffenen Gemeinden ein Angebot machen. Es zählen die tatsächliche Einspeisung und die <a href="https://www.gesetze-im-internet.de/eeg_2014/anlage_2.html">in Anlage 2 Nr. 7.2 definierte fiktive Strommenge</a>. Für die Verteilung sind die Flächenanteile im Umkreis von 2.500 Metern um die Turmmitte <em>jeder einzelnen Anlage</em> maßgeblich. Aus der Zahl der Haushalte allein lässt sich der Anteil für Nottuln deshalb nicht bestimmen.</p>
+        <p><strong>Was ist schon angekommen?</strong> Die Gemeinde berichtet in der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70071&type=do#page=3">Vorlage 074/2022/3 (S. 3)</a> über Verträge und Zahlungen nach § 6 EEG. Der Rat beauftragte die Verwaltung am 17. September 2024, mit 4.000 Euro daraus die Bürgerförderung fortzusetzen. Das war ein Teil der Mittel, keine Gesamtsumme und kein ausgewiesener Betrag aus Stockum. <a href="/gesetze/#eeg6">Woher kommen die 10.000 Euro vom März 2025?</a> <a href="/vor-ort/#haushalt">Was steht im Haushalt 2027?</a></p>
+      </div>
+
+      <div class="detail-box" id="risiko-darlehen">
+        <h3>Was brachte die Bürgerbeteiligung in Südlohn, und was ist das Risiko?</h3>
+        <p>Die Stadtwerke boten ein Nachrangdarlehen an: <strong>5,25 Prozent im Jahr, zehn Jahre Laufzeit, 4 Millionen Euro Gesamtvolumen, 500 bis 25.000 Euro je Anteil</strong>, zuerst für Menschen aus Südlohn, Gescher, Stadtlohn und Velen. Laut <a href="https://buergerbeteiligung.stadtwerke-muenster.de/suedlohn">Beteiligungsseite</a> sind alle Anteile gezeichnet. Dieselbe Seite weist auf erhebliche Risiken bis zum Totalverlust hin.</p>
+        <p>Rechenbeispiel vor Steuern: 5.000 Euro bringen bei 5,25 Prozent 262,50 Euro im Jahr, in zehn Jahren 2.625 Euro ohne Zinseszins. Das setzt voraus, dass alle Zahlungen kommen. Für den Nachrang gilt, was oben unter <a href="#eigenschaften">Rangrücktritt und Risiko</a> steht. Ein fester Zins ist kein Anteil am Gewinn des Windparks.</p>
+        <p>Wem Windparks gehören, entscheidet mit darüber, wie viel Geld in der Region bleibt. Eine Studie für das Bundeswirtschaftsministerium nennt dafür für 2019 etwa 46 Prozent der Windleistung in Hand von Eigentümern, die als regional ansässig gelten. Das ist ein bundesweiter Durchschnitt, kein Wert für Nottuln. Mehr dazu auf der Seite <a href="/energie/#geld">Energie in Zahlen</a>.</p>
+      </div>
+    </section>
+    <section class="content-section" id="status">
+      <h2>Status & Zeitplan</h2>
+
+      <div class="detail-box">
+        <h3>Nottuln.Wind GmbH</h3>
+        <p>Gesellschaftsvertrag unterzeichnet am <strong>12. Februar 2026</strong> (Ratsbeschluss 26:4). 100 %-Tochter der Gemeinde Nottuln. Geschäftsführer: Kämmerer Dominik Bomholt. Aufgabe: Verwaltung von Beteiligungsmöglichkeiten an WEA, Bereitstellung der digitalen Plattform.</p>
+      </div>
+
+      <div class="detail-box">
+        <h3>Bürgerwind Roruper Berg</h3>
+        <p>Zeichnungsphase 9.–31. März 2026, Emissionsvolumen 1 Mio. EUR, <strong>abgeschlossen</strong>. Drei Anlagen (1× Nordex N149, 2× Nordex N175) im Gemeindegebiet Nottuln, Betreibersitz Billerbeck. Laufzeit des Nachrangdarlehens bis 31.03.2036.</p>
+      </div>
+
+      <div class="detail-box">
+        <h3>Stockum (Stadtwerke Münster)</h3>
+        <p>Die Stadtwerke Münster planen sechs Anlagen und rechnen mit der Einreichung des Antrags 2026. Bei erteilter Genehmigung wären Bau und Betrieb laut Stadtwerken frühestens 2028 möglich (<a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln" target="_blank" rel="noopener">Stadtwerke Münster</a>, Stand 16.12.2026). Ein Antragseingang beim Kreis ist hier nicht belegt.</p>
+        <p>Das Beteiligungs-Modell steht laut Stadtwerken Münster noch nicht fest („Nachrangdarlehen oder eine Genossenschaft"). Nach der seit Mai 2026 geltenden Fassung des BürgEnG NRW ist die Beteiligungsvereinbarung der Behörde spätestens bis zur Inbetriebnahme der ersten Anlage nachzuweisen.</p>
+      </div>
+
+      <div class="detail-box">
+        <h3>Folge-Projekte</h3>
+        <p>Laut Gemeinde sind weitere Projekte über die Plattform beteiligung.nottuln.de möglich. Vormerkungen für künftige Zeichnungen unter <a href="mailto:buergerwind@nottuln.de">buergerwind@nottuln.de</a>.</p>
+      </div>
+    </section>
+    <section class="content-section content-section--sources" id="quellen">
+      <h2>Alle Quellen im Überblick</h2>
+      <ul class="source-list">
+        <li><a href="https://beteiligung.nottuln.de" target="_blank" rel="noopener">beteiligung.nottuln.de</a> – Beteiligungsplattform der Nottuln.Wind GmbH</li>
+        <li><a href="https://www.stadtwerke-muenster.de/unternehmen/muensters-zukunft/energiewende/windenergie/nottuln" target="_blank" rel="noopener">Stadtwerke Münster zum Stockum-Projekt</a> (mit Originalzitat zu „Nachrangdarlehen oder Genossenschaft")</li>
+        <li><a href="https://cdu-nottuln.de/news/lokal/764/Finanzielle-Beteiligung-der-Buerger-ermoeglichen.html" target="_blank" rel="noopener">CDU Nottuln: Ratsbeschluss Nottuln.Wind GmbH</a></li>
+        <li><a href="https://www.wirtschaft.nrw/buergerenergiegesetz-nrw" target="_blank" rel="noopener">BürgEnG NRW – Wirtschaftsministerium NRW</a></li>
+        <li><a href="https://www.lee-nrw.de/blog/das-buergerenergiegesetz-nrw-weitere-pflichten-fuer-windenergieanlagen/" target="_blank" rel="noopener">LEE NRW: Pflichten unter BürgEnG</a></li>
+        <li><a href="https://www.buzer.de/6_EEG_2023.htm" target="_blank" rel="noopener">§ 6 EEG 2023</a> · <a href="https://www.buzer.de/25_EEG_2023.htm" target="_blank" rel="noopener">§ 25 EEG 2023</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/gewstg/__29.html" target="_blank" rel="noopener">§ 29 GewStG</a></li>
+        <li><a href="https://buergerbeteiligung.stadtwerke-muenster.de/suedlohn" target="_blank" rel="noopener">Stadtwerke Münster: Beteiligung Südlohn-Eschlohn</a> · <a href="https://www.stadtwerke-muenster.de/unternehmen/presse/Pressemitteilungen/2024/mitmachen-und-von-der-energiewende-profitieren" target="_blank" rel="noopener">Mitteilung 30.08.2024</a> · <a href="https://www.stadtwerke-muenster.de/unternehmen/presse/Pressemitteilungen/_2025/stadtwerke-muenster-halten-kurs-beim-windenergieausbau" target="_blank" rel="noopener">Mitteilung 02.06.2026</a> · <a href="https://www.stadtwerke-muenster.de/unternehmen/presse/Pressemitteilungen/2023/windenergie-aus-der-deutsch-niederlaendischen-grenzregion" target="_blank" rel="noopener">Mitteilung 27.11.2023</a></li>
+        <li><a href="https://www.muensterlandzeitung.de/themenseiten-mlz/suedlohn-windenergie-projekt-stadtlohn-gescher-velen-stadtwerke-muenster-w934316-9001313387/" target="_blank" rel="noopener">Münsterland Zeitung, 10.09.2024</a> (Lokalpresse, Gewerbesteueranteil Südlohn)</li>
+        <li><a href="https://www.gesetze-im-internet.de/eeg_2014/__36h.html" target="_blank" rel="noopener">§ 36h EEG</a> · <a href="https://www.gesetze-im-internet.de/eeg_2014/anlage_2.html" target="_blank" rel="noopener">Anlage 2 EEG (Referenzertrag)</a></li>
+        <li><a href="/energie/#geld">Energie in Zahlen</a> mit der Studie zur regionalen Wertschöpfung</li>
+        <li><a href="https://www.gesetze-im-internet.de/vermanlg/__1.html" target="_blank" rel="noopener">§ 1 VermAnlG</a> · <a href="https://www.gesetze-im-internet.de/vermanlg/__13.html" target="_blank" rel="noopener">§ 13 VermAnlG (VIB)</a></li>
+        <li><a href="https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/Weitere_Steuerthemen/Betriebspruefung/AfA-Tabellen/Ergaenzende-AfA-Tabellen/AfA-Tabelle_AV.html" target="_blank" rel="noopener">BMF-AfA-Tabelle (allgemeine Anlagegüter)</a></li>
+        <li><a href="https://www.fachagentur-wind-solar.de/wind/repowering" target="_blank" rel="noopener">Fachagentur Wind und Solar zum Repowering</a></li>
+        <li><a href="https://www.energieland2050.de/zertifizierung/" target="_blank" rel="noopener">energieland2050.de – Zertifizierter Bürgerwind Kreis Steinfurt</a></li>
+        <li><a href="https://www.kapitalmarktrecht.online/2019/11/02/einfuehrung-in-das-recht-der-vermoegensanlagen/" target="_blank" rel="noopener">Einführung in das Recht der Vermögensanlagen</a></li>
+      </ul>
+    </section>
+  </article>
 </Default>
-
 <style>
-  /* === Listen: editorial marker statt browser-default === */
-  .detail-box ul,
-  .note-box ul {
-    list-style: none;
-    padding-left: 0;
-    margin: 0.75rem 0 0;
+  .detail-box + .detail-box{border-top:1px solid var(--color-border);padding-top:.4rem;margin-top:1.75rem}
+  .source-list{overflow-wrap:anywhere}
+  .comparison-table td span{display:none}
+  .reader .comparison-table tbody th{background:var(--color-bg);color:var(--color-primary-dark)}
+  @media(max-width:800px){
+    .reader .table-scroll .comparison-table{display:block;width:100%;min-width:0}
+    .comparison-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .comparison-table tbody,.comparison-table tr{display:block}
+    .comparison-table tr+tr{margin-top:1.35rem}
+    .reader .table-scroll .comparison-table :is(th,td){display:block;border:0;padding:.3rem 0;overflow-wrap:anywhere;font-size:1.075rem}
+    .reader .comparison-table tbody th[scope]{border-top:2px solid var(--color-primary);background:none;padding-top:.7rem;font-size:1.2rem}
+    .comparison-table td span{display:inline;font-weight:600;color:var(--color-primary-dark)}
   }
-
-  .detail-box ul li,
-  .note-box ul li {
-    position: relative;
-    padding-left: 1.4rem;
-    margin-bottom: 0.55rem;
-    line-height: 1.6;
-  }
-
-  .detail-box ul li:last-child,
-  .note-box ul li:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Schmaler horizontaler Strich (em-dash-Charakter) in primary,
-     vertikal zur ersten Textzeile ausgerichtet */
-  .detail-box ul li::before,
-  .note-box ul li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.7em;
-    width: 0.625rem;
-    height: 2px;
-    background: var(--color-primary);
-    border-radius: 1px;
-    transition: width 0.2s ease;
-  }
-
-  /* Strich wird beim Hover kurz länger - subtile interaction */
-  .detail-box ul li:hover::before,
-  .note-box ul li:hover::before {
-    width: 0.875rem;
-  }
-
-  /* === Quellen-Liste: dezenter, dichter, optimiert für viele Links === */
-  .source-list {
-    list-style: none;
-    padding-left: 0;
-    margin: var(--space-sm) 0 0;
-    columns: 1;
-    column-gap: var(--space-lg);
-  }
-
-  @media (min-width: 720px) {
-    .source-list {
-      columns: 2;
-    }
-  }
-
-  .source-list li {
-    position: relative;
-    padding-left: 1rem;
-    margin-bottom: 0.45rem;
-    line-height: 1.5;
-    font-size: 0.9375rem;
-    break-inside: avoid;
-  }
-
-  .source-list li::before {
-    content: '›';
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--color-primary);
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .source-list a {
-    color: var(--color-text);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--color-border);
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .source-list a:hover {
-    color: var(--color-primary);
-    border-bottom-color: var(--color-primary);
-  }
-
-  .content-section--sources {
-    background: var(--color-primary-light);
-    margin-top: var(--space-lg);
-    padding-top: var(--space-lg);
-    padding-bottom: var(--space-lg);
-  }
-
-  /* === Vergleichstabelle: klare Borders, brand-Akzente === */
-  .comparison-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: var(--space-md) 0;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    font-size: 0.9375rem;
-  }
-
-  .comparison-table th,
-  .comparison-table td {
-    padding: 0.85rem 1rem;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .comparison-table th {
-    background: var(--color-primary-dark);
-    color: rgba(255, 255, 255, 0.95);
-    font-weight: 500;
-    font-size: 0.75rem;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .comparison-table th {
-      background: #0d2a30;
-    }
-  }
-
-  .comparison-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .comparison-table tr:hover td {
-    background: rgba(125, 168, 123, 0.06);
-  }
-
-  /* === Source-Hinweis am Ende einer detail-box === */
-  .detail-box .source,
-  .note-box .source {
-    display: block;
-    font-size: 0.8125rem;
-    color: var(--color-text-muted);
-    margin-top: 0.85rem;
-    padding-top: 0.6rem;
-    border-top: 1px dashed var(--color-border);
-    line-height: 1.6;
-  }
-
-  /* === blockquote im Stockum-Zitat === */
-  .detail-box blockquote {
-    position: relative;
-    margin: 0.85rem 0;
-    padding: 0.9rem 1.1rem 0.9rem 1.4rem;
-    background: var(--color-primary-light);
-    border-left: 3px solid var(--color-primary);
-    border-radius: 0 var(--border-radius) var(--border-radius) 0;
-    font-family: var(--font-display);
-    font-style: italic;
-    color: var(--color-text);
-    line-height: 1.6;
-    font-size: 0.9375rem;
-  }
-
-  .detail-box blockquote p {
-    margin-bottom: 0.4rem;
-  }
-  .detail-box blockquote p:last-child {
-    margin-bottom: 0;
-  }
-  .detail-box blockquote .source {
-    border-top: none;
-    padding-top: 0;
-    margin-top: 0.4rem;
-    font-style: normal;
-    font-family: var(--font-body);
-  }
-
-  /* === Sidebar-Nav (Desktop) === */
-  .sidebar-nav {
-    position: fixed;
-    left: calc((100vw - var(--max-width)) / 2 - 200px);
-    top: 50%;
-    transform: translateY(-50%);
-    width: 180px;
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    padding: var(--space-sm);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  }
-  .sidebar-nav.visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  /* Nur einblenden, wenn neben dem Container Platz fuer sie ist
-     (Container 1280 + 2x ~200 = 1680). Sonst Mobile-Nav unten. */
-  @media (max-width: 1700px) {
-    .sidebar-nav {
-      display: none;
-    }
-  }
-  .sidebar-nav__label {
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-text-muted);
-    font-weight: 700;
-    padding: 0 0.3rem 0.6rem;
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: 0.4rem;
-  }
-  .sidebar-nav__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .sidebar-nav__item {
-    margin: 0;
-  }
-  .sidebar-nav__link {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.4rem;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    border-left: 2px solid transparent;
-    transition: all 0.15s ease;
-    line-height: 1.3;
-  }
-  .sidebar-nav__link:hover {
-    color: var(--color-text);
-    background: var(--color-primary-light);
-    text-decoration: none;
-  }
-  .sidebar-nav__link.active {
-    color: var(--color-primary);
-    font-weight: 600;
-    border-left-color: var(--color-primary);
-    background: var(--color-primary-light);
-  }
-  .sidebar-nav__number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.4rem;
-    height: 1.4rem;
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    color: var(--color-primary);
-    flex-shrink: 0;
-  }
-  .sidebar-nav__link.active .sidebar-nav__number {
-    background: var(--color-primary);
-    color: var(--color-white);
-    border-color: var(--color-primary);
-  }
-  .sidebar-nav__progress {
-    margin-top: 0.7rem;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--color-border);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-  }
-  .sidebar-nav__progress-bar {
-    margin-top: 0.4rem;
-    width: 100%;
-    height: 3px;
-    background: var(--color-border);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .sidebar-nav__progress-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-    transition: width 0.15s linear;
-  }
-
-  /* === Mobile Section Nav (unten schwebend) === */
-  .mobile-section-nav {
-    display: none;
-    position: fixed;
-    bottom: var(--space-md);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    padding: 0.35rem 0.5rem;
-    z-index: 1000;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
-    align-items: center;
-    gap: 0.2rem;
-    max-width: calc(100vw - 2 * var(--space-md));
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .mobile-section-nav.visible {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  @media (max-width: 1700px) {
-    .mobile-section-nav {
-      display: inline-flex;
-    }
-  }
-  @media (max-width: 520px) {
-    .mobile-section-nav__label {
-      display: none;
-    }
-  }
-  .mobile-section-nav__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.85rem;
-    height: 1.85rem;
-    border-radius: 50%;
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    transition: all 0.15s ease;
-  }
-  .mobile-section-nav__btn:hover {
-    color: var(--color-text);
-    background: var(--color-primary-light);
-    text-decoration: none;
-  }
-  .mobile-section-nav__btn.active {
-    background: var(--color-primary);
-    color: var(--color-white);
-  }
-  .mobile-section-nav__divider {
-    width: 1px;
-    height: 1.25rem;
-    background: var(--color-border);
-    margin: 0 0.3rem;
-  }
-  .mobile-section-nav__label {
-    font-size: 0.8125rem;
-    color: var(--color-text-muted);
-    padding: 0 0.5rem 0 0.2rem;
-    white-space: nowrap;
-  }
+  .detail-box blockquote .source{margin-bottom:0}
 </style>
-
-<script>
-  (function () {
-    const sections = ['angebot', 'eigenschaften', 'modelle', 'rechtsrahmen', 'status'];
-    const sectionNames: Record<string, string> = {
-      angebot: 'Angebot',
-      eigenschaften: 'Eigenschaften',
-      modelle: 'Modelle',
-      rechtsrahmen: 'Rechtsrahmen',
-      status: 'Status',
-    };
-
-    const sidebarNav = document.querySelector<HTMLElement>('.sidebar-nav');
-    const sidebarLinks = document.querySelectorAll<HTMLAnchorElement>('.sidebar-nav__link');
-    const mobileButtons = document.querySelectorAll<HTMLAnchorElement>('.mobile-section-nav__btn');
-    const mobileNav = document.querySelector<HTMLElement>('.mobile-section-nav');
-    const mobileLabel = document.querySelector<HTMLElement>('.mobile-section-nav__label');
-    const progressFill = document.querySelector<HTMLElement>('.sidebar-nav__progress-fill');
-
-    function updateActiveSection() {
-      const scrollPos = window.scrollY + 150;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = docHeight > 0 ? Math.min((window.scrollY / docHeight) * 100, 100) : 0;
-
-      if (progressFill) progressFill.style.width = scrollPercent + '%';
-
-      const showNav = window.scrollY > 350;
-      if (sidebarNav) sidebarNav.classList.toggle('visible', showNav);
-      if (mobileNav) mobileNav.classList.toggle('visible', showNav);
-
-      let activeSection = sections[0];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) activeSection = id;
-      }
-
-      sidebarLinks.forEach((link) => {
-        link.classList.toggle('active', link.dataset.section === activeSection);
-      });
-      mobileButtons.forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.section === activeSection);
-      });
-      if (mobileLabel) mobileLabel.textContent = sectionNames[activeSection];
-    }
-
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      window.requestAnimationFrame(() => {
-        updateActiveSection();
-        ticking = false;
-      });
-      ticking = true;
-    });
-
-    updateActiveSection();
-
-    // Smooth-Scroll fuer Anker
-    document.querySelectorAll<HTMLAnchorElement>('.sidebar-nav__link, .mobile-section-nav__btn').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href || !href.startsWith('#')) return;
-        const target = document.getElementById(href.slice(1));
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  })();
-</script>

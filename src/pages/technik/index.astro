@@ -1,0 +1,212 @@
+---
+import Default from '../../layouts/Default.astro';
+import Chapters from '../../components/Chapters.astro';
+import { rotors } from '../../data/rotors';
+import LandExample from '../../components/LandExample.astro';
+import { sources } from '../../data/updates';
+const [fixed,...choices] = rotors;
+const m = (n:number) => `${n.toLocaleString('de-DE',{maximumFractionDigits:3})} m`;
+const lca = 'https://www.vestas.com/content/dam/vestas-com/global/en/sustainability/reports-and-ratings/lcas/LCA%20of%20Electricity%20Production%20from%20an%20onshore%20EnVentus%20V162-6.2.pdf.coredownload.inline.pdf';
+---
+<Default title="Wie hoch ist ein Windrad? Rotor, Generator und Öl | Windkraft Nottuln" description="Zwei Windräder im gleichen Maßstab vergleichen. Wie Generatoren funktionieren, wo Öl steckt und wie sich alte Rotorblätter verwerten lassen.">
+  <article class="reader">
+    <p class="stamp">Stand: 17. Dezember 2026 · Flächenmodell, Schallvergleich und Unfall in Weeze ergänzt am 18. Dezember, Anlagenvergleich und Leistungskurve am 19. Dezember, CO₂-Vergleich am 21. Dezember 2026</p>
+    <h1>Wie hoch reicht die Blattspitze?</h1>
+    <p class="lead">Ein größerer Rotor kann sich näher am Boden drehen und trotzdem weniger hoch reichen. Entscheidend ist, wo seine Mitte sitzt: die Nabe.</p>
+    <Chapters items={[["hoehe","Höhenvergleich"],["generationen","Alte und neue Anlagen"],["leistung","Leistung bei wenig Wind"],["generator","Generator"],["rohstoffe","Seltene Erden"],["schall","Schall und Serrations"],["oel","Öl im Windrad"],["flaeche","Fläche und Boden"],["lebenszyklus","Lebenszyklus"],["rueckbau","Rückbau und Kosten"],["recycling","Rotorblatt-Recycling"]]} />
+    <section id="hoehe">
+      <h2>Welches Windrad reicht höher?</h2>
+      <p>Das rechte Windrad hat die längeren Blätter. Ändere seine Nabenhöhe und vergleiche, wie hoch die Blattspitze kommt. Links bleibt die Nabe auf 160 Metern.</p>
+      <figure>
+        <fieldset>
+          <legend>Nabenhöhe rechts</legend>
+          {choices.map(r=><label><input type="radio" name="hub" value={r.hub} checked={r.hub===112} />{m(r.hub)}</label>)}
+        </fieldset>
+        {choices.map(r=><div class="pair" data-hub={r.hub}>
+          <svg viewBox="0 0 426 308" aria-hidden="true">
+            { [0,50,100,150,200,250].map(h=><g transform={`translate(0 ${294-h})`}>
+              <text x="45" y="5" text-anchor="end">{m(h)}</text>
+              <path d="M52 0H422" stroke="currentColor" stroke-opacity={h===0?1:0.19} />
+            </g>)}
+            {[fixed,r].map((t,i)=><g transform={`translate(${i?327:137} ${294-t.hub})`}>
+              <title>{t.model}: {m(t.bottom)} bis {m(t.top)}</title>
+              <circle r={t.diameter/2} fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-dasharray="3 3"/>
+              <path d={`M-2 0H2L5 ${t.hub}H-5Z`} fill="currentColor" />
+              {[0,120,240].map(a=><path transform={`rotate(${a}) scale(${t.diameter/200})`} fill="currentColor" d="M-2 0Q-7-28 0-100Q3-89 4-28L2 0Z" />)}
+              <circle r="5" fill="currentColor" stroke="var(--color-white)" stroke-width="1.5" />
+              <text y={-t.diameter/2-9} text-anchor="middle" class="peak">{m(t.top)}</text>
+            </g>)}
+          </svg>
+          <div class="labels">
+            {[fixed,r].map(t=><div><strong>{t.model}</strong><br/>Nabe {m(t.hub)}<br/>Rotor Ø {m(t.diameter)}<br/>Unten {m(t.bottom)}<br/>Oben {m(t.top)}</div>)}
+          </div>
+          <p>Die rechte Spitze reicht {m(Math.abs(r.top-fixed.top))} {r.top>fixed.top?'höher':'weniger hoch'} als die linke.</p>
+        </div>)}
+        <figcaption>Beide Modelle im selben Höhenmaßstab, mit senkrechtem Rotorkreis.</figcaption>
+      </figure>
+      <h3>Woher kommen die Zahlen?</h3>
+      <p>Der Radius ist der halbe Rotordurchmesser. Beim rechten Windrad sind das 175 : 2 = 87,5 Meter. Liegt die Nabe auf 112 Metern, erreicht die Spitze oben 112 + 87,5 = 199,5 Meter und unten 112 − 87,5 = 24,5 Meter. Das sind zwei verschiedene Zeitpunkte einer Umdrehung.</p>
+      <details><summary>Alle Höhen als Tabelle</summary>
+        <table><caption>Modellwerte in Metern über dem Boden</caption>
+          <thead><tr><th scope="col">Modell</th><th scope="col">Nabe</th><th scope="col">Unten</th><th scope="col">Oben</th></tr></thead>
+          <tbody>{rotors.map(t=><tr><th scope="row">{t.model}</th>{[t.hub,t.bottom,t.top].map(v=><td>{v.toLocaleString('de-DE')}</td>)}</tr>)}</tbody>
+        </table>
+      </details>
+      <p>Ausgewählte Varianten aus den ENERCON-Datenblättern vom August 2025: <a href={sources.e138}>E-138 EP3 E3 (PDF, S. 2)</a> mit 138,25 Metern Durchmesser und <a href={sources.e175}>E-175 EP5 E2 (PDF, S. 4)</a> mit 175 Metern. Die Nachkommastellen ergeben sich aus der Rechnung. Neigung der Rotorachse und Biegung der Blätter sind nicht berücksichtigt.</p>
+      <p>Die beiden Varianten mit 112 und 162 Metern Nabenhöhe findest du auch <a href="#generationen">in den Planungen für Nottuln</a>. <a href="/anlagen/">Zur Anlagenkarte</a></p>
+    </section>
+    <section id="generationen">
+      <h2>Wie unterscheiden sich die geplanten Windräder von denen aus der Fledermausstudie?</h2>
+      <p>2022 war das Jahr der Suche, nicht das Baujahr. Die beiden Windräder in Groß-Rietz, an denen das Team <a href="/#fledermaeuse">37 tote Fledermäuse</a> fand, standen dort seit 2001. Ihr Rotor hatte 66 Meter Durchmesser. Bei zwei Planungen in Nottuln sind es 175 Meter. Damit überstreichen die Blätter eine rund siebenmal so große Kreisfläche.</p>
+      <table>
+        <caption>Wie hoch über dem Boden bewegt sich die Blattspitze?</caption>
+        <thead><tr><th scope="col">Standort und Typ</th><th scope="col">Tiefster und höchster Punkt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Groß-Rietz, E-66 (2001)</th><td>53 bis 119 m</td></tr>
+          <tr><th scope="row">Ullersdorf, N117/2400 (seit 2014)</th><td>82,5 bis 199,5 m</td></tr>
+          <tr><th scope="row"><a href={sources.nottuln175}>Nottuln, E-175 EP5 E2</a> (geplant)</th><td>24,5 bis 199,5 m</td></tr>
+          <tr><th scope="row"><a href={sources.darup175}>Darup, E-175 EP5 E2</a> (geplant)</th><td>74,5 bis 249,5 m</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Oben gleich hoch, unten 58 Meter Unterschied:</strong> In Ullersdorf und beim ersten Nottulner Entwurf reicht die Spitze bis 199,5 Meter. Eine Fledermaus in 50 Metern Höhe flöge in Ullersdorf unter dem Rotor hindurch. Beim Nottulner Entwurf läge sie auf Höhe der Blätter. Bei der Daruper Variante flöge sie wieder darunter.</p>
+      <p>Ob sich der Rotor dann dreht, hängt auch von der Steuerung ab. In Groß-Rietz gab es keine Abschaltzeiten für Fledermäuse. In Ullersdorf gab es sie, und bei der Suche fand das Team kein totes Tier. Standort und Bauart waren ebenfalls verschieden. Aus der siebenfachen Fläche lässt sich kein siebenfaches Kollisionsrisiko ableiten. <a href="/forschung/#fledermaeuse">Was sich nach einer Umstellung des Betriebs änderte</a></p>
+      <details class="calculation"><summary>Wie sind die Höhen und Flächen berechnet?</summary>
+        <p><a href={sources.batSearch}>Scholz und andere (2023, Abschnitt 2.1)</a> nennen für Groß-Rietz 86 Meter Nabenhöhe und 66 Meter Rotordurchmesser, für Ullersdorf 141 und 117 Meter. Im Marktstammdatenregister stehen für die beiden Nottulner Beispiele 112 und 162 Meter Nabenhöhe bei jeweils 175 Metern Durchmesser (Abruf 16. Dezember 2026, jeweils unter „Details zum Einheitentyp Windkraft“).</p>
+        <p>Zur Nabenhöhe addiere oder subtrahiere ich den halben Durchmesser. Für das Verhältnis der Kreisflächen rechne ich (175 : 66)² = 7,03. Das ist die Fläche, durch die sich die Blätter drehen, nicht die Fläche der Blätter selbst oder der Platzbedarf am Boden.</p>
+      </details>
+      <p><strong>Und Stockum?</strong> Die beiden Registereinträge sind keine Typenliste der sechs Stadtwerke-Anlagen. <a href="/stockum/#anlagentyp">Was für Stockum zur Höhe bekannt ist</a></p>
+      <h3 id="leistung">Liefert ein neues Windrad so viel Strom wie 14 alte?</h3>
+      <p>In Darup ist seit 1998 eine <a href={sources.darup1998}>E40 mit 500 Kilowatt</a> in Betrieb. Für die <a href={sources.darup175}>geplante E-175 in Darup</a> sind 7.000 Kilowatt eingetragen. Das ist die 14-fache Leistung. Wie viel Strom in einem Jahr zusammenkommt, hängt davon ab, wie viele Stunden die Anlage mit welcher Leistung läuft.</p>
+      <p>Wie stark der Wind dabei zählt, zeigt die <a href={sources.nordexCurve+'#page=6'}>berechnete Leistungskurve einer Nordex N163/6.X (PDF, S. 4 und 6)</a>. Im Modus 1 bei einer Luftdichte von 1,225 kg/m³ liefert das Modell bei 4 m/s Wind 274 Kilowatt, bei 8 m/s schon 2.916 Kilowatt. Bei 14 und bei 16 m/s sind es jeweils 6.800 Kilowatt. Mehr Wind bringt dann keine zusätzliche Leistung.</p>
+      <p>Für die sechs Windräder in Stockum bräuchte man die Kurven der vorgesehenen Typen, die Windverhältnisse auf Nabenhöhe und die Zeiten, in denen die Anlagen langsamer laufen oder stehen. <a href="/stockum/#versprechen">Wie kommen die Stadtwerke auf 30.000 Haushalte?</a></p>
+    </section>
+    <section id="generator">
+      <h2>Ohne Getriebe, also ohne Permanentmagnete?</h2>
+      <p>Nein. Der Wind dreht den Rotor, der Rotor treibt den Generator an. Der Generator wandelt die Drehbewegung in elektrische Energie um. Ein Getriebe dazwischen kann die Drehzahl erhöhen. Beim <a href="https://www.energy.gov/cmei/systems/how-do-wind-turbines-work">Direktantrieb</a> entfällt dieser Zwischenschritt.</p>
+      <p>Wie das Magnetfeld im Generator entsteht, ist eine andere Frage. Schon die beiden Modelle oben unterscheiden sich darin:</p>
+      <ul>
+        <li><a href={sources.e138}>E-138 EP3 E3</a>: Direktantrieb mit fremderregtem Ringgenerator. Strom erzeugt das Erregerfeld.</li>
+        <li><a href={sources.e175}>E-175 EP5 E2</a>: ebenfalls Direktantrieb. Hier erzeugen Permanentmagnete das Feld. <a href="https://www.enercon.de/de/windenergieanlagen/technologie">ENERCON beschreibt beide Bauarten.</a></li>
+        <li>Auch die umgekehrte Kombination gibt es: Die <a href="https://www.vestas.com/en/products/enventus-platform/v162-6-2-mw">Vestas V162-6.2 MW</a> hat ein zweistufiges Planetengetriebe und einen <a href={lca+'#page=12'}>Generator mit Permanentmagneten (Herstellerbilanz, PDF, S. 12 und 26)</a>.</li>
+      </ul>
+      <p class="note"><strong>Korrektur:</strong> Im <a href="/dokumentation/faktencheck-schulte-vortrag-nottuln.html#claim3">Faktencheck zum Vortrag in Nottuln</a> habe ich Permanentmagnete bei ENERCON pauschal ausgeschlossen. Das war falsch.</p>
+    </section>
+    <section id="rohstoffe">
+      <h2>Wie viel davon sind seltene Erden?</h2>
+      <p>Ein Neodym-Eisen-Bor-Magnet enthält auch Eisen und Bor. Ein Kilogramm Magnet ist also kein Kilogramm seltene Erden. Und nicht alle seltenen Erden einer Anlage müssen im Generator stecken: <a href={lca+'#page=32'}>Vestas führt in der Bilanz auch den Turm auf (S. 32)</a>.</p>
+      <h3>Was bedeutet „aus China“?</h3>
+      <p>Die Internationale Energieagentur (IEA) unterscheidet den Abbau und die Weiterverarbeitung. Ihre <a href={sources.minerals}>Tabelle für 2025 (Bericht 2026, PDF, S. 363)</a> erfasst vier Elemente für Magnete: Neodym, Praseodym, Dysprosium und Terbium.</p>
+      <ul><li>Förderung: China 47 von weltweit 80 Tausend Tonnen, also rund 59 Prozent.</li><li>Raffinierung: China 75 von weltweit 89 Tausend Tonnen, also rund 84 Prozent.</li></ul>
+      <p>Die Anteile sind aus den gerundeten Tabellenwerten berechnet. Sie sagen nicht, aus welchem Land das Material eines bestimmten Windrads stammt. Dazu bräuchte man Nachweise aus seiner Lieferkette.</p>
+    </section>
+    <section id="schall">
+      <h2>Wie laut ist ein großes Windrad, und was bringen gezackte Blätter?</h2>
+      <p>Der Schallleistungspegel (LWA) beschreibt, wie viel Schall die Anlage selbst abgibt. Was am Haus ankommt, rechnet das Schallgutachten aus: mit Abstand, Gelände und Wetter. Die Richtwerte der TA Lärm stehen in der <a href="/faq/#abstand">Antwort zum Abstand</a>.</p>
+      <p>Das <a href={sources.nordexCurve+'#page=3'}>Nordex-Datenblatt zur N163/6.X</a> (F008_277_A12_DE, Rev. 01, 8. Juli 2021, S. 3) zeigt, wie stark der Betriebsmodus wirkt:</p>
+      <table><caption>Nordex N163/6.X: Der leistungsstärkste Modus (1) und der leiseste (16). Erwartungswerte des Herstellers, Messverfahren nach IEC 61400-11.</caption>
+        <thead><tr><th scope="col">Messgröße</th><th scope="col">Modus 1</th><th scope="col">Modus 16</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nennleistung</th><td>6.800 kW</td><td>3.380 kW</td></tr>
+          <tr><th scope="row">LWA ohne Serrations</th><td>108,4 dB(A)</td><td>99,5 dB(A)</td></tr>
+          <tr><th scope="row">LWA mit Serrations</th><td>106,4 dB(A)</td><td>97,5 dB(A)</td></tr>
+        </tbody>
+      </table>
+      <p>Das Datenblatt führt 16 Betriebsweisen. In jeder liegt der Wert mit Serrations (gezackte Hinterkante, englisch „serrated trailing edge“) genau 2,0 dB(A) unter dem Wert ohne. Der Wechsel von Modus 1 zu Modus 16 senkt den Schallleistungspegel bei gleicher Blattkante um 8,9 dB(A). Dabei sinkt die Nennleistung um 3.420 kW, also etwa auf die Hälfte. Das heißt nicht, dass sich der Jahresertrag halbiert. Dafür kommt es darauf an, wie oft der leisere Modus läuft und wie viel Strom bei dem jeweiligen Wind sonst möglich gewesen wäre. Ob nachts ein reduzierter Modus gilt, legt die Genehmigung fest.</p>
+      <p><strong>Wie wirken Serrations?</strong> Nach der technischen Beschreibung von Vestas (Dokument 0048-5257 VER 01, 4 Seiten) beeinflusst die gezackte Hinterkante die turbulente Grenzschicht an der Blatthinterkante und senkt dadurch die Schallabgabe. Sie sitzt im äußeren Drittel des Blatts. Das ist eine Herstellerangabe; einen dB-Wert nennt dieses Dokument nicht. Die 2,0 dB(A) oben stammen aus dem Nordex-Datenblatt und gelten nur für diese Anlage.</p>
+      <p><strong>Sind größere Anlagen insgesamt lauter?</strong> Die US-Studie von Hoen et al. (2023, <em>Applied Energy</em> 338) erwartet, dass einzelne künftige Anlagen mit höheren Schallpegeln arbeiten. Wegen weniger Anlagen und größerer Abstände zu Häusern sinke aber der mittlere Pegel in den Gemeinden deutlich. Das ist eine Modellrechnung für die USA, keine Aussage über Nottuln.</p>
+    </section>
+    <section id="oel">
+      <h2>Wozu braucht ein Windrad mit Direktantrieb Getriebeöl?</h2>
+      <p>Um die Rotorblätter zu verstellen, hat die E-175 EP5 E2 drei kleine Getriebe in der Nabe. ENERCON gibt pro Getriebe zwölf Liter Öl an. Zusammen sind das <strong>36 Liter für die Blattverstellung</strong>, nicht für die ganze Anlage. Weitere Getriebe richten die Gondel zum Wind aus.</p>
+      <p>Für den Transformator nennt ENERCON 2.186 Liter Isolierflüssigkeit auf Esterbasis. Die Auffangwanne darunter fasst 2.545 Liter, also 359 Liter mehr als die Füllmenge. Die Füllmenge sagt weder aus, wie viel Flüssigkeit pro Jahr verbraucht wird, noch wie viel bei einer Leckage in die Umwelt gelangt.</p>
+      <p><strong>Wie wird das rechtlich eingestuft?</strong> Öle und Kühlmittel sind wassergefährdende Stoffe nach der Anlagenverordnung (AwSV). Das Länder-Merkblatt <a href="https://www.umwelt.niedersachsen.de/download/198345">BLAK UmwS zu Windenergieanlagen</a> (Stand 16. Mai 2023) ordnet die Anlagen meist der Gefährdungsstufe A zu (S. 2). Pitch- und Azimutgetriebe nennt es mit Wassergefährdungsklasse 1 oder 2 und bis 30 Litern je Getriebe, Kühlflüssigkeit mit bis 900 Litern (meist Glykol-Wasser, Klasse 1), Hydrauliköle meist Klasse 1 mit bis 700 Litern (S. 16 bis 18). Rückhalteeinrichtungen sind grundsätzlich für das gesamte austretende Volumen auszulegen. Die genauen Mengen einer geplanten Anlage stehen erst in deren Antragsunterlagen.</p>
+      <p><a href={sources.fluids}>ENERCON, Wassergefährdende Stoffe (PDF)</a>, Fassung vom 18. Juli 2024, S. 6 bis 8, 13 und 19. Die Unterlage stammt aus einem Verfahren im Kreis Paderborn, nicht aus Stockum.</p>
+      <p>Als in Weeze-Wemb ein Windrad umknickte, wurde laut <a href={sources.weeze}>WDR vom 24. Oktober 2026</a> geprüft, ob Flüssigkeiten ausgetreten waren. Die Angaben zur E-175 oben gelten nicht als Mengenangaben für diesen Unfall. <a href="/faktenchecks/havarien/">Was die Berichte aus Weeze und von einem Rotorblattbruch bei Stadthagen belegen</a>.</p>
+      <a href="/dokumentation/faktencheck-prof-schulte.html#claim9">Zum Faktencheck über Mineralöl im Wald</a>
+    </section>
+    <section id="flaeche">
+      <h2>Wie viel Acker verschwindet unter einem Windrad?</h2>
+      <p>Die Fläche im Plan ist nicht die Fläche aus Beton. In <a href="/vor-ort/#buxtrup">Buxtrup</a> umfasst der Entwurf 1,2 Hektar. Auf den Teilen, die die Anlage, Wege, Kran und mögliche Speicher nicht beanspruchen, soll Landwirtschaft weiter möglich sein. Das steht in der <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=70058&type=do#page=10">Begründung zum Entwurf (PDF, S. 10)</a>.</p>
+      <LandExample />
+      <details class="calculation"><summary>Woher kommen die früher genannten 97 Prozent?</summary>
+        <p>Das <a href={sources.land}>Kompetenzzentrum Naturschutz und Energiewende</a> verteilt in einem Modell fünf Anlagen mit je 133 Metern Rotordurchmesser auf gut 83 Hektar. Auf eine Anlage entfallen rund 16,5 Hektar einschließlich der Abstände zu den anderen Türmen.</p>
+        <p>Das Beispiel rechnet mit 350 bis 600 Quadratmetern Fundamentbereich, etwa 1.500 Quadratmetern Kranstellfläche und 2.500 Quadratmetern Zuwegung. Zusammen sind das 4.350 bis 4.600 Quadratmeter oder knapp ein halber Hektar, teils geschottert. In der Bauphase kommen zeitweise Lager- und Montageflächen hinzu.</p>
+        <p>Rund 97 Prozent bleiben in diesem Modell im Betrieb unversiegelt. Meine frühere Angabe „97% weiter nutzbar“ ging zu weit. Unversiegelt heißt nicht uneingeschränkt nutzbar. Die Quote lässt sich auch nicht auf die anders abgegrenzten 1,2 Hektar in Buxtrup übertragen.</p>
+      </details>
+      <p><a href="/forschung/#wald">Wie viel Fläche im Wald baumfrei bleibt</a>, ist wieder eine andere Frage.</p>
+    </section>
+    <section id="lebenszyklus">
+      <h2>Was zählt zur Umweltbilanz eines Windrads?</h2>
+      <p>Ein Windrad ohne Brennstoff braucht trotzdem Rohstoffe. Für einen Vergleich mit einem Kohlekraftwerk kommt es darauf an, wie viel Strom beide über ihre Lebensdauer liefern. Das Umweltbundesamt nennt für Wind an Land einschließlich Herstellung und Rückbau <a href={sources.avoidance.replace('#page=56','#page=55')}>16,71 Gramm CO₂ je Kilowattstunde (Tabelle 13)</a>. Schon die Verbrennung in modernen Braunkohleblöcken mit 43 Prozent Nettowirkungsgrad verursacht rund <a href="https://www.umweltbundesamt.de/system/files/medien/1410/publikationen/171207_uba_hg_braunsteinkohle_bf.pdf#page=33">940 Gramm (PDF-S. 33)</a>. <a href="/faktenchecks/braunkohle/">Was beim Infoabend in Nottuln behauptet wurde</a>. Eine andere Frage ist, <a href="/faq/#vermeidung">welche Erzeugung ein neues Windrad tatsächlich verdrängt</a>.</p>
+      <p>Der Kran auf der Baustelle gehört ebenso dazu wie die Fahrt zur Wartung. In der <a href={lca+'#page=27'}>Herstellerbilanz der Vestas V162-6.2 MW (S. 27, 28 und 47)</a> gibt es vier Stationen. Die Links führen zu Beispielen aus verschiedenen Projekten.</p>
+      <ol class="cycle" role="list">
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><path d="M5 42V21l15-9v10l15-10v10l10-6 2-11h7l3 37H5ZM14 32h5m8 0h5m8 0h5"/></svg><strong>Herstellung</strong>Rohstoffe gewinnen, Bauteile fertigen und anliefern.<a href="#rohstoffe">Was steckt im Magneten?</a></li>
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><path d="M8 42h24m-17 0V12h9v30m-9-10 9-9-9-9M5 12h54L20 4 5 12Zm44 0v15c0 6 8 6 8 0"/></svg><strong>Aufbau</strong>Wege anlegen und die Anlage mit dem Kran errichten.<a href="/forschung/#wald">Wie viel Platz braucht das?</a></li>
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><circle cx="32" cy="21" r="3"/><path d="M32 18 29 3q7 1 5 15m1 4 15 7q-6 5-16-5m-5-2-14 10q0-7 14-12m2 5-2 18h6l-2-18M8 43h48"/></svg><strong>Betrieb</strong>Strom erzeugen, die Anlage warten und Teile ersetzen.<a href="#oel">Wo braucht sie Öl?</a></li>
+        <li><svg aria-hidden="true" viewBox="0 0 64 48"><path d="M7 10q15-6 48 9-25-3-48-2Zm24 11v6H15v8m16-8h16v8M10 31l5 5 5-5m22 0 5 5 5-5M6 42h18m14 0h18"/></svg><strong>Rückbau</strong>Die Anlage zerlegen, Material verwerten oder entsorgen.<a href="#recycling">Wohin mit dem Blatt?</a></li>
+      </ol>
+      <p>Vestas nimmt in dieser Bilanz an, dass die Fläche nach dem Rückbau wieder in ihren ursprünglichen Zustand versetzt wird. Ob das an einem bestimmten Ort gelingt, lässt sich aus dieser Modellannahme nicht ablesen.</p>
+    </section>
+    <section id="rueckbau">
+      <h2>Wer sichert den Rückbau ab?</h2>
+      <p>Wer im Außenbereich ein Windrad nach <a href="https://www.gesetze-im-internet.de/bbaug/__35.html">§ 35 Absatz 1 Nr. 5 Baugesetzbuch</a> errichten will, muss sich nach Absatz 5 zum Rückbau und zur Beseitigung der Bodenversiegelungen verpflichten. Das gilt für den Fall, dass die zulässige Nutzung dauerhaft aufgegeben wird. Für eine zulässige Nutzungsänderung enthält der Absatz eigene Regeln.</p>
+      <p class="note"><strong>Korrektur:</strong> Auf meiner früheren Startseite stand, § 35 schreibe vor Baubeginn eine Bankbürgschaft vor. Das steht dort nicht. Die Behörde soll die Einhaltung der Pflicht durch eine Baulast oder auf andere Weise sicherstellen. Eine Baulast hält eine Verpflichtung fest. Sie stellt selbst kein Geld bereit.</p>
+      <h3>Was passiert, wenn der Betreiber nicht mehr zahlen kann?</h3>
+      <p>Eine Behörde kann auch neben einer Baulast eine finanzielle Sicherheit verlangen. Genau um das Risiko fehlender Mittel ging es im <a href="https://www.bverwg.de/171012U4C5.11.0">Urteil des Bundesverwaltungsgerichts vom 17. Oktober 2012, 4 C 5.11, Randnummern 14 und 15</a>.</p>
+      <p>Der <a href={sources.security}>NRW-Windenergie-Erlass vom 8. Mai 2018, Nr. 5.2.2.4</a> nennt die Bankbürgschaft als Regelfall. Danach muss die Sicherheit spätestens bei Baubeginn vorliegen und den vollständigen Rückbau einschließlich des Fundaments abdecken. Wenn nichts Gegenteiliges nachgewiesen wird, nennt der Erlass als Ansatz <strong>6,5 Prozent der gesamten Investitionskosten</strong>. Je nach Konstruktion kann der Betrag höher oder niedriger ausfallen.</p>
+      <p>Die Investitionskosten sind die Bezugsgröße für die Sicherheit. Wie viel der Abriss später tatsächlich kostet, ist eine andere Frage. Für Stockum würde ich deshalb im Genehmigungsbescheid nachsehen: Welche Arbeiten umfasst die Sicherheit, wie hoch ist sie und wann wird der Betrag überprüft? Aus der <a href="/stockum/#vorbescheid">Beschreibung des Vorbescheids</a> lässt sich das nicht ablesen.</p>
+      <p><a href="/faktenchecks/rueckbau/">Woher die 88 Prozent für den Fundamentabriss kommen</a> · <a href="/dokumentation/faktencheck-prof-schulte.html#claim27">Die Frage nach ungedeckten Kosten bei einer Insolvenz</a></p>
+    </section>
+    <section id="recycling">
+      <h2>Was wird aus einem ausgedienten Rotorblatt?</h2>
+      <p>Stahl aus dem Turm lässt sich einschmelzen. Beim Rotorblatt sind Glasfasern und Harz fest miteinander verbunden. Wie viel Stahl eine Anlage enthält, sagt deshalb wenig darüber aus, was mit den Blättern passiert.</p>
+      <h3>Ein Blatt, zwei Wege im Zementwerk</h3>
+      <p>Das folgende Beispiel zeigt, wie ein Zementwerk zerkleinertes Material aus glasfaserverstärktem Kunststoff (GFK) nutzen kann. Es zeigt keine Mengenanteile.</p>
+      <div class="kiln">
+        <p><strong>Harz</strong>Das Harz verbrennt im Ofen und liefert Wärme. Es ersetzt einen Teil des Brennstoffs.</p>
+        <p><strong>Glasfasern</strong>Mineralische Bestandteile gelangen in den Zementklinker, ein Vorprodukt von Zement. Sie ersetzen Rohstoffe wie Quarzsand.</p>
+      </div>
+      <p>Beides ist Verwertung. <strong>Die Nutzung als Brennstoff zählt nicht als Recycling.</strong> Für Recycling muss Material für einen neuen oder den ursprünglichen Zweck aufbereitet werden. Aus den Glasfasern werden in diesem Verfahren keine neuen Rotorblätter.</p>
+      <p>Nachzulesen in <a href={sources.recycling}>§ 3 Absatz 25 Kreislaufwirtschaftsgesetz</a> und im <a href={sources.tab}>Bericht des Büros für Technikfolgen-Abschätzung beim Deutschen Bundestag (Januar 2026, PDF, S. 5)</a>. Der Bericht bezeichnet das Verfahren als industriell erprobt, aber nicht flächendeckend etabliert. <a href="https://www.holcim.de/sites/germany/files/documents/geocycle_flyer_rotor_k_6.pdf#page=5">Geocycle beschreibt das Beispiel Lägerdorf aus Unternehmenssicht (PDF, S. 3 bis 5)</a>.</p>
+      <h3>Was ist aus dem recycelbaren Blatt geworden?</h3>
+      <p>Für den Nordsee-Windpark Kaskasi <a href="https://www.rwe.com/en/press/rwe-renewables/2021-09-07-rwe-tests-worlds-first-recyclable-wind-turbine-blade-at-its-offshore-wind-farm-kaskasi/">kündigte RWE 2021</a> neue Rotorblätter von Siemens Gamesa an. <a href="https://www.rwe.com/en/press/rwe-renewables/2022-08-01-first-turbine-commissioned-at-rwes-kaskasi-wind-farm/">Am 1. August 2022 meldete der Betreiber</a>, dass die erste Anlage mit diesen Blättern Strom lieferte. Ich hatte die Ankündigung mit dem Einsatz verwechselt.</p>
+      <p>Beim RecyclableBlade soll sich das verwendete Harz später von den übrigen Bestandteilen trennen lassen. Das beschreibt die Konstruktion. Wie viel Material nach dem Betrieb tatsächlich zurückgewonnen wird, ist damit nicht gemessen.</p>
+      <p>Auch die <a href="https://windeurope.org/about-wind/circularity/">Selbstverpflichtung des Branchenverbands WindEurope</a> ist keine gemessene Recyclingquote. Der Verband zählt zur angestrebten vollständigen Verwertung auch Wiederverwendung und andere Verwertungswege. Er fordert, das Deponieverbot für ausgediente Blätter gesetzlich zu verankern.</p>
+      <h3>Kann man die Bestandteile vorher trennen?</h3>
+      <p>Beim Forschungsprojekt <a href={sources.rewert}>ReWert</a> sollen Wärmebilder zeigen, wo im Blatt unterschiedliche Materialien aneinandergrenzen. An diesen Stellen soll eine Maschine das Blatt gezielt zerschneiden. So wollen die Beteiligten unter anderem Glasfasern, Schaumstoffe und Balsaholz getrennt zurückgewinnen.</p>
+      <p>Das Fraunhofer IWES nennt als Laufzeit Juli 2026 bis Juni 2029. Es geht um die Entwicklung einer Pilotanlage. Wie viel Material aus alten Blättern heute bundesweit auf diese Weise zurückgewonnen wird, sagt die Projektbeschreibung nicht.</p>
+      <p class="note"><strong>Meine frühere Antwort:</strong> Ich hatte eine Zahl zur Recyclingfähigkeit der gesamten Anlage einer Frage zur Entsorgung der Blätter gegenübergestellt. Das war kein passender Vergleich. <a href="/dokumentation/faktencheck-prof-schulte.html#claim21">Zum Faktencheck und zum Fall in Tschechien</a>.</p>
+      <a href="/forschung/#abrieb">Was löst sich schon während des Betriebs vom Blatt?</a>
+    </section>
+  </article>
+</Default>
+<style>
+  .reader .cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem;list-style:none;padding:0;margin:1.5rem 0;font-size:1.03rem;line-height:1.45}
+  .cycle li{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0;padding:0;position:relative}
+  .cycle li svg{margin:0;color:var(--color-primary-dark);stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;width:4rem;height:3rem}
+  .cycle li:not(:last-child)::after{content:'';position:absolute;top:1.6rem;left:4.65rem;right:0;border-top:2px dotted var(--color-primary)}
+  .cycle strong{font-size:1.14rem}.cycle a{margin-top:auto;padding-top:.4rem}
+  @media(max-width:760px){.reader .cycle{grid-template-columns:1fr}.cycle li{padding-left:4.25rem;gap:.15rem}.cycle svg{position:absolute;left:0;top:.2rem;width:3.35rem}.cycle li:not(:last-child)::after{top:3.5rem;bottom:-.75rem;left:1.65rem;right:auto;border-top:0;border-left:2px dotted var(--color-primary)}}
+  .kiln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+  .kiln p{margin:0;padding:1rem 1.25rem;background:var(--color-primary-light);border-top:3px solid var(--color-primary)}
+  .kiln strong{display:block;font-size:1.3rem;margin-bottom:.3rem}
+  figure{background:var(--color-white);border:1px solid var(--color-border);border-radius:1rem;padding:clamp(.65rem,2vw,1.35rem);font-size:1.04rem;line-height:1.43}
+  fieldset{border:0;min-width:0;text-align:center}legend{width:100%;font-weight:700;margin-bottom:.45rem}
+  label{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .7rem;min-height:44px;background:var(--color-bg);border-radius:.5rem;cursor:pointer;margin:.1rem}
+  input{accent-color:var(--color-primary);width:1rem;height:1rem}label:has(:checked){background:var(--color-primary-light);box-shadow:inset 0 0 0 2px var(--color-primary)}label:focus-within{outline:2px solid currentColor;outline-offset:2px}
+  .pair{display:none}.pair:first-of-type{display:block}
+  @supports selector(:has(*)){
+    figure .pair:first-of-type{display:none}
+    figure:has([value="112"]:checked) [data-hub="112"],figure:has([value="162"]:checked) [data-hub="162"],figure:has([value="175"]:checked) [data-hub="175"]{display:block}
+  }
+  @supports not selector(:has(*)){fieldset{display:none}}
+  figure{--rotor:#00815c}@media(prefers-color-scheme:dark){figure{--rotor:#30ae84}}
+  svg{display:block;width:100%;margin:.6rem auto 0;color:var(--rotor)}text{fill:var(--color-text);font-size:13px}.peak{font-size:15px;font-weight:700}
+  .labels{display:grid;grid-template-columns:1fr 1fr;padding-left:9%;font-size:1rem;text-align:center;font-variant-numeric:tabular-nums}
+  .pair p{text-align:center;background:var(--color-primary-light);padding:.6rem;border-radius:.5rem;font-weight:600}
+  figcaption,caption{color:var(--color-text-muted)}summary{font-weight:600;color:var(--color-primary);padding-block:.5rem}
+  #schall :is(th,td){overflow-wrap:normal;hyphens:manual}
+  @media(max-width:400px){#schall table{font-size:.92rem}}
+  table{width:100%;font-size:1rem;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--color-border);padding:.35rem .25rem}th:first-child{text-align:left}
+  @media(max-width:480px){figure{font-size:1rem}label{padding:.32rem;gap:.2rem}.labels{padding-left:0;font-size:.94rem}text{font-size:15px}.peak{font-size:17px}}
+</style>

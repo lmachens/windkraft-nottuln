@@ -1,0 +1,24 @@
+<figure class="sight" data-no-terms>
+  <svg viewBox="0 0 480 178" role="img" aria-label="Zwei Häuser in gleichem Abstand vom Turm. Links ist der Blick auf die Rotorspitze frei, rechts steht ein Hügel im Weg.">
+    <rect width="480" height="178" rx="10" fill="#e1f3f5"/>
+    <circle cx="75" cy="43" r="21" fill="#ffda7a"/>
+    <path d="M0 87Q62 60 162 95T360 91T480 92V160H0Z" fill="#acd4c4"/>
+    <path d="M0 127Q80 108 150 126T320 112L480 132V162H0Z" fill="#79ac94"/>
+    <path d="M236 146L239 61H241L244 146Z" fill="#214c57"/>
+    <g transform="translate(240 61)" fill="#214c57">
+      {[0,120,240].map(a=><path transform={`rotate(${a})`} d="M0 1L-3 -13L0 -49L3 -13Z"/>)}<circle r="4"/>
+    </g>
+    {[0,1].map(i=><g transform={i?'translate(480 0) scale(-1 1)':'translate(0 0)'}>
+      <path d="M10 145V104L33 89L56 104V145Z" fill="#fff7da"/><path d="M4 108L33 84L62 108H53L33 93L13 108Z" fill="#954c32"/>
+      <rect x="18" y="119" width="12" height="26" fill="#285867"/><rect x="39" y="115" width="12" height="14" fill="#174453"/>
+      <path d="M45 122L240 12" stroke="#fff" stroke-width="4"/><path d="M45 122L240 12" stroke="#653a15" stroke-width="2" stroke-dasharray="6 4"/>
+    </g>)}
+    <path d="M245 145Q273 138 299 79C324 26 347 21 370 65S405 133 424 145Z" fill="#417863"/>
+    <path d="M0 145H480V178H0Z" fill="#235447"/>
+    <path d="M45 155V169M45 162H435M240 155V169M435 155V169M139 157L133 167M146 157L140 167M334 157L328 167M341 157L335 167" fill="none" stroke="#fff" stroke-width="2" />
+  </svg>
+  <figcaption>Beide Häuser sind gleich weit vom Windrad entfernt. Ob du es vom Fenster aus siehst, hängt auch vom Gelände ab. Der Hügel ist ein Beispiel, kein Geländeprofil von Stockum.</figcaption>
+</figure>
+<style>
+  figure{margin-block:1.4rem}svg{display:block;width:100%;forced-color-adjust:none}figcaption{font-size:1rem;line-height:1.45;color:var(--color-text-muted);margin-top:.65rem}
+</style>

@@ -2,17 +2,18 @@
 export interface Props {
   id?: string;
   title?: string;
-  bewertung?: 'rot' | 'gelb' | 'grau';
+  bewertung?: 'rot' | 'gelb' | 'grau' | 'gruen' | 'orange';
   bewertungLabel?: string;
 }
 
 const { id, title, bewertung, bewertungLabel } = Astro.props;
 ---
 
-<div class="claim-card" id={id}>
+<div class="claim-card" id={id} tabindex={id ? -1 : undefined}>
   {title && <h3>{title}</h3>}
   {bewertung && bewertungLabel && (
     <span class={`bewertung bewertung-${bewertung}`}>{bewertungLabel}</span>
   )}
   <slot />
+  {id && <a class="back-to-brief" data-pagefind-ignore href={`#kurz-${id}`}>↑ Zur Kurzantwort</a>}
 </div>

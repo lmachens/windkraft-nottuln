@@ -1,0 +1,248 @@
+{
+ "punkte": {
+  "A": {
+   "1000": {
+    "gebaeude": 0,
+    "klassensumme": 0,
+    "gruppen": {
+     "bis 1948": 0,
+     "1949 bis 1978": 0,
+     "1979 bis 1994": 0,
+     "1995 bis 2022": 0
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 0,
+     "gebaeudeMax": 62
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 7
+    }
+   },
+   "2000": {
+    "gebaeude": 1545,
+    "klassensumme": 1435,
+    "gruppen": {
+     "bis 1948": 41,
+     "1949 bis 1978": 415,
+     "1979 bis 1994": 535,
+     "1995 bis 2022": 444
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 1230,
+     "gebaeudeMax": 1775
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 1645
+    }
+   }
+  },
+  "B": {
+   "1000": {
+    "gebaeude": 10,
+    "klassensumme": 10,
+    "gruppen": {
+     "bis 1948": 0,
+     "1949 bis 1978": 0,
+     "1979 bis 1994": 0,
+     "1995 bis 2022": 10
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 0,
+     "gebaeudeMax": 131
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 27
+    }
+   },
+   "2000": {
+    "gebaeude": 1715,
+    "klassensumme": 1624,
+    "gruppen": {
+     "bis 1948": 40,
+     "1949 bis 1978": 453,
+     "1979 bis 1994": 637,
+     "1995 bis 2022": 494
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 1498,
+     "gebaeudeMax": 1906
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 1809
+    }
+   }
+  },
+  "C": {
+   "1000": {
+    "gebaeude": 0,
+    "klassensumme": 0,
+    "gruppen": {
+     "bis 1948": 0,
+     "1949 bis 1978": 0,
+     "1979 bis 1994": 0,
+     "1995 bis 2022": 0
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 0,
+     "gebaeudeMax": 0
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 0
+    }
+   },
+   "2000": {
+    "gebaeude": 839,
+    "klassensumme": 764,
+    "gruppen": {
+     "bis 1948": 28,
+     "1949 bis 1978": 134,
+     "1979 bis 1994": 243,
+     "1995 bis 2022": 359
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 510,
+     "gebaeudeMax": 1129
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 982
+    }
+   }
+  },
+  "D": {
+   "1000": {
+    "gebaeude": 3,
+    "klassensumme": 3,
+    "gruppen": {
+     "bis 1948": 0,
+     "1949 bis 1978": 0,
+     "1979 bis 1994": 0,
+     "1995 bis 2022": 3
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 0,
+     "gebaeudeMax": 3
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 3
+    }
+   },
+   "2000": {
+    "gebaeude": 1184,
+    "klassensumme": 1161,
+    "gruppen": {
+     "bis 1948": 3,
+     "1949 bis 1978": 240,
+     "1979 bis 1994": 503,
+     "1995 bis 2022": 415
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 793,
+     "gebaeudeMax": 1469
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 1312
+    }
+   }
+  },
+  "E": {
+   "1000": {
+    "gebaeude": 8,
+    "klassensumme": 3,
+    "gruppen": {
+     "bis 1948": 0,
+     "1949 bis 1978": 0,
+     "1979 bis 1994": 0,
+     "1995 bis 2022": 3
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 8,
+     "gebaeudeMax": 8
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 8
+    }
+   },
+   "2000": {
+    "gebaeude": 642,
+    "klassensumme": 640,
+    "gruppen": {
+     "bis 1948": 6,
+     "1949 bis 1978": 27,
+     "1979 bis 1994": 419,
+     "1995 bis 2022": 188
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 371,
+     "gebaeudeMax": 941
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 746
+    }
+   }
+  },
+  "F": {
+   "1000": {
+    "gebaeude": 32,
+    "klassensumme": 24,
+    "gruppen": {
+     "bis 1948": 0,
+     "1949 bis 1978": 0,
+     "1979 bis 1994": 18,
+     "1995 bis 2022": 6
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 8,
+     "gebaeudeMax": 237
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 101
+    }
+   },
+   "2000": {
+    "gebaeude": 1409,
+    "klassensumme": 1282,
+    "gruppen": {
+     "bis 1948": 39,
+     "1949 bis 1978": 313,
+     "1979 bis 1994": 665,
+     "1995 bis 2022": 265
+    },
+    "verschiebung200m": {
+     "gebaeudeMin": 1076,
+     "gebaeudeMax": 1893
+    },
+    "zellenBeruehrenKreis": {
+     "gebaeude": 1607
+    }
+   }
+  }
+ },
+ "alle": {
+  "1000": {
+   "gebaeude": 39,
+   "klassensumme": 31,
+   "gruppen": {
+    "bis 1948": 0,
+    "1949 bis 1978": 0,
+    "1979 bis 1994": 18,
+    "1995 bis 2022": 13
+   }
+  },
+  "2000": {
+   "gebaeude": 2389,
+   "klassensumme": 2133,
+   "gruppen": {
+    "bis 1948": 88,
+    "1949 bis 1978": 625,
+    "1979 bis 1994": 836,
+    "1995 bis 2022": 584
+   }
+  }
+ },
+ "meta": {
+  "quelle": "Statistische Aemter des Bundes und der Laender, Zensus 2022, Gebaeude nach Baujahresklassen in Gitterzellen (100-m-Gitter, Stichtag 15.05.2022), Zensus2022_Baujahresklassen_100m-Gitter.csv",
+  "zipSha256": "049c899cb2a0a61f3e12a49414cc9d8563c91e1844d6b1edd8949da88cae22bf",
+  "lizenz": "dl-de/by-2-0",
+  "zellenImAusschnitt": 355
+ }
+}

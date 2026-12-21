@@ -1,0 +1,125 @@
+---
+import SideNav from './SideNav.astro';
+interface Props {
+  items: [string, string][];
+  claims?: {id:string; label:string}[];
+  wideContent?: boolean;
+}
+const {items,claims=[],wideContent=false} = Astro.props;
+---
+{!wideContent && <SideNav items={items} claims={claims} />}
+<div class="chapters" data-pagefind-ignore>
+  <div class="chapter-line">
+    <details>
+      <summary><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M0 3h3m3 0h14M0 9h3m3 0h14M0 15h3m3 0h14"/></svg>Inhalt<span class="where"></span></summary>
+      <nav aria-label="Kapitel">
+        {items.map(([id,label])=><a href={'#'+id}>{label}</a>)}
+        {claims.length>0 && <><strong>Einzelne Prüfpunkte</strong>{claims.map(({id,label})=><a data-claim href={'#'+id}>{label}</a>)}</>}
+      </nav>
+    </details>
+    <span class="position"></span>
+    <a class="to-top" href="#main-content" aria-label="Nach oben">↑</a>
+  </div>
+</div>
+<style>
+  .chapters{position:sticky;top:var(--mast-height);z-index:1010;background:var(--color-white);margin-block:1.6rem;box-shadow:0 1px var(--color-border),0 -1px var(--color-border);font:600 1.025rem/1.3 var(--font-body);color:var(--color-primary-dark)}
+  .chapter-line{display:flex;align-items:center;justify-content:space-between;gap:.45rem;max-width:var(--measure);margin:auto;position:relative}
+  :global(.reader) > .chapters .chapter-line{max-width:100%}
+  /* The sticky controls are already visible inside the space reserved for article jumps. */
+  .chapters[data-enhanced] :is(summary,.to-top){scroll-margin-top:calc(-1 * var(--chapter-offset))}
+  details{min-width:0;flex:1}summary{min-height:50px;display:flex;align-items:center;gap:.55rem;list-style:none;white-space:nowrap}summary::-webkit-details-marker{display:none}
+  summary svg{flex:none}summary::after{content:'';flex:none;width:.44rem;height:.44rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 .2rem .25rem 0}details[open] summary::after{transform:rotate(225deg);margin-top:.4rem}
+  .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;color:var(--color-text-muted)}.where:not(:empty){border-left:1px solid var(--color-border);padding-left:.6rem}
+  .position{white-space:nowrap;font-size:.92rem;color:var(--color-primary);font-variant-numeric:tabular-nums}
+  .to-top{display:grid;place-items:center;min-height:44px;min-width:44px;text-decoration:none;font-size:1.35rem}
+  nav{position:absolute;inset:100% 0 auto;overflow:auto;overscroll-behavior:contain;max-height:min(56dvh,28rem,100dvh - var(--mast-height) - 54px);background:var(--color-white);border:1px solid var(--color-border);border-radius:0 0 12px 12px;box-shadow:0 14px 22px #10394821;padding:.5rem}
+  nav a,nav strong{display:block;padding:.75rem;min-height:44px}nav a{text-decoration:none;border-radius:6px}nav a[aria-current],nav a:hover,nav a:focus-visible{background:var(--color-primary-light);text-decoration:underline}nav strong{color:var(--color-text-muted);border-top:1px solid var(--color-border)}
+  nav a.read::before{content:'✓ ';color:var(--color-primary)}
+  .chapters:not([data-enhanced]){position:relative;top:auto}
+  .chapters:not([data-enhanced]) .chapter-line{display:block}
+  .chapters:not([data-enhanced]) nav{position:static;max-height:none;box-shadow:none}
+  .chapters:not([data-enhanced]) .to-top{display:none}
+  @media(max-width:370px){summary svg{display:none}}
+  @media screen and (min-width:1260px) and (min-height:410px){:global(.reader > .side-nav) + .chapters{display:none}}
+  @media print{.chapters{display:none}}
+</style>
+<script>
+  for(const bar of document.querySelectorAll<HTMLElement>('.chapters')){
+    const mast=document.querySelector<HTMLElement>('.mast')!;
+    const side=bar.parentElement!.querySelector<HTMLElement>('.side-nav');
+    const list=side?.querySelector<HTMLElement>('.side-nav-list');
+    const sub=side?.querySelector<HTMLDetailsElement>('.side-nav-sub');
+    const counter=side?.querySelector<HTMLElement>('#claimCounter');
+    const details=bar.querySelector('details')!;
+    const summary=bar.querySelector('summary')!;
+    const label=bar.querySelector('.where')!;
+    const positions=bar.parentElement!.querySelectorAll('.position');
+    const anchors=Array.from(bar.querySelectorAll<HTMLAnchorElement>('nav a')).map(link=>({
+      link, target:document.getElementById(link.hash.slice(1))!,
+      rail:side?.querySelector<HTMLAnchorElement>(`a[href="${link.hash}"]`), claim:link.hasAttribute('data-claim'),
+    })).filter(a=>a.target);
+    // Claims appear between chapters in the document, not at the end as in the compact menu.
+    anchors.sort((a,b)=>a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+    const chapters=anchors.filter(a=>!a.claim), claims=anchors.filter(a=>a.claim);
+    const seen=new Set<string>();
+    if(counter)counter.hidden=false;
+    let last:typeof anchors[number]|undefined;
+    function reveal(container:HTMLElement,link:HTMLElement){
+      const area=container.getBoundingClientRect(),r=link.getBoundingClientRect();
+      if(r.height && (r.top<area.top || r.bottom>area.bottom)) container.scrollTop+=r.top-area.top-(area.height-r.height)/2;
+    }
+    let resized=false;
+    function sync(){
+      let current:typeof last;
+      // Near the footer a fragment may be unable to reach the usual reading line.
+      const atEnd=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+      let endTarget:typeof last;
+      const contentTop=mast.offsetHeight+bar.offsetHeight;
+      for(const a of anchors){
+        const rect=a.target.getBoundingClientRect();
+        if(rect.top<=contentTop+70) current=a;
+        if(atEnd && rect.top>contentTop && rect.top<innerHeight && a.link.hash===location.hash)endTarget=a;
+        // A rounded fragment position can leave the preceding card's border below the header.
+        if(a.claim && rect.top<innerHeight*.6 && rect.bottom>contentTop+5 && !seen.has(a.target.id)){
+          seen.add(a.target.id);
+          a.link.classList.add('read');a.rail?.classList.add('read');
+          if(counter)counter.querySelector('strong')!.textContent=String(seen.size);
+        }
+      }
+      if(atEnd)current=endTarget??anchors.at(-1);
+      if(current===last && !resized)return;
+      resized=false;
+      if(current!==last){
+        last?.link.removeAttribute('aria-current');last?.rail?.removeAttribute('aria-current');
+        current?.link.setAttribute('aria-current','location');current?.rail?.setAttribute('aria-current','location');
+        const group=current?.claim?claims:chapters;
+        label.textContent=current?.link.textContent?.replace(/^\d+\.\s*/,'')??'';
+        for(const pos of positions)pos.textContent=current?`${group.indexOf(current)+1}/${group.length}`:'';
+        if(sub && !sub.contains(document.activeElement))sub.open=!!current?.claim || current?.target.id==='faktencheck';
+        last=current;
+      }
+      if(list && current?.rail && !list.contains(document.activeElement))reveal(list,current.rail);
+    }
+    let frame=0;
+    function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
+    sync();window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',()=>{resized=true;schedule()});
+    window.addEventListener('hashchange',schedule);
+    window.addEventListener('pageshow',schedule);document.addEventListener('toggle',schedule,true);
+    details.addEventListener('toggle',()=>{if(details.open && last)reveal(details.querySelector('nav')!,last.link)});
+    for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+      if(details.open&&!details.contains(e.target as Node))details.open=false;
+    });
+    details.addEventListener('keydown',e=>{if(e.key==='Escape'){details.open=false;summary.focus();}});
+    for(const {link,target,rail} of anchors)for(const jump of [link,rail])jump?.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      details.open=false;
+      const answer=target instanceof HTMLDetailsElement ? target : target.querySelector<HTMLDetailsElement>(':scope.faq-item > details');
+      if(answer)answer.open=true;
+      const focus=answer?.querySelector<HTMLElement>(':scope > summary')??target;
+      if(!focus.hasAttribute('tabindex')&&focus===target)focus.tabIndex=-1;
+      focus.focus({preventScroll:true});
+    });
+    bar.dataset.enhanced='';
+  }
+</script>

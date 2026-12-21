@@ -1,0 +1,96 @@
+---
+const topics = [
+  ['gesundheit','Gesundheit','M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'],
+  ['natur','Artenschutz','M5 18C-2 4 14 7 21 3c0 12-4 19-16 15ZM3 21l12-11'],
+  ['energie','Strom und Klima','M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4'],
+  ['umwelt','Umwelt und Technik','M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 10 10 7l2-6v9m2 3 3.5.2 4 4.8-8-4M10 13l-1.6 3.2L2 17l8-4m1 3-.8 6h3.6L13 16'],
+  ['anlagen','Vor Ort','M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z'],
+  ['einnahmen','Geld und Beteiligung','M19 5a8.5 9.5 0 1 0 0 14M3 10h12M3 14h10'],
+  ['debatte','Faktenchecks','M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4 10-11'],
+  ['dossiers','Dossiers','M12 6C9 4 6 4 2 5v15q5-2 10 0 5-2 10 0V5q-5-1-10 1v14'],
+  ['ressourcen','Selbst nachlesen','M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z'],
+];
+---
+<nav class="home-nav" aria-label="Kapitel der Startseite" data-pagefind-ignore data-no-terms>
+  <div class="links">
+    {topics.map(([id,label,icon])=><a href={'#'+id} title={label} aria-label={label}>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
+      <span>{label}</span>
+    </a>)}
+  </div>
+  <details>
+    <summary aria-label="Alle Kapitel anzeigen"><span>Inhalt</span><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 3h3m3 0h14M0 9h3m3 0h14M0 15h3m3 0h14"/></svg></summary>
+    <div class="sheet">{topics.map(([id,label])=><a href={'#'+id}>{label}</a>)}<a href="#main-content">Nach oben ↑</a></div>
+  </details>
+</nav>
+<style>
+  .home-nav{position:fixed;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(.8rem + env(safe-area-inset-bottom));display:flex;align-items:center;background:var(--color-white);border:1px solid var(--color-border);border-radius:2rem;padding:4px;box-shadow:0 4px 20px #061f3440;width:max-content;max-width:calc(100% - 1rem);color:var(--color-primary-dark);font:600 1rem/1.3 var(--font-body);visibility:hidden}
+  .home-nav.visible,.home-nav:focus-within{visibility:visible}
+  .links,a,summary{display:flex;align-items:center}
+  .links a,summary{min-height:44px;width:clamp(34px,11vw,44px);justify-content:center;border-radius:50%}
+  .links span,.links a:nth-child(n+8),summary span,summary::-webkit-details-marker{display:none}
+  .links svg{flex:none;width:20px;height:20px}
+  a{color:inherit;text-decoration:none}
+  a:hover,summary:hover{background:var(--color-primary-light)}
+  .links a[aria-current]{background:var(--color-primary);color:var(--color-white)}
+  :focus-visible{outline-offset:0}
+  summary{list-style:none;color:var(--color-primary)}
+  .sheet{position:absolute;inset:auto 0 calc(100% + .55rem);background:var(--color-white);padding:.5rem;border:1px solid var(--color-border);box-shadow:var(--shadow-lg);border-radius:12px;max-height:calc(100dvh - var(--mast-height) - 6rem - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+  .sheet a{min-height:44px;padding:.55rem .8rem;border-radius:6px}
+  .sheet a[aria-current]{background:var(--color-primary-light);color:var(--color-primary);text-decoration:underline}
+  @media(min-width:530px){summary{width:auto;gap:.7rem;padding:0 .9rem;border-radius:2rem}summary span{display:block;white-space:nowrap;max-width:calc(100vw - 395px);overflow:hidden;text-overflow:ellipsis}}
+  @media(min-width:650px){summary span{max-width:calc(100vw - 485px)}}
+  @media(min-width:650px){.links a:nth-child(n+8){display:flex}}
+  @media(min-width:1610px) and (min-height:580px){
+    .home-nav{left:calc((100% - 1160px)/2 - 214px);top:calc(50% + var(--mast-height)/2);bottom:auto;transform:translateY(-50%);width:196px;border-radius:12px;box-shadow:var(--shadow-md);padding:.5rem;font-size:.95rem;max-height:calc(100dvh - var(--mast-height) - 2rem);overflow:auto}
+    .links{flex-direction:column;align-items:stretch;width:100%;margin-block:auto}
+    .links a{width:auto;justify-content:start;padding:.45rem;gap:.6rem;border-radius:7px}
+    .links span{display:inline}
+    details{display:none}
+  }
+  @media(max-width:1609px),(max-height:579px){
+    :global(html:has(.home-nav)){scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+    :global(body:has(.home-nav) .colophon){padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  }
+  @media print{.home-nav{display:none}}
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('.home-nav')!;
+  const menu = nav.querySelector('details')!;
+  const label = menu.querySelector('span')!;
+  const mast = document.querySelector<HTMLElement>('.mast')!;
+  const topics = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.links a'), link => ({
+    link, target:document.getElementById(link.hash.slice(1))!, item:menu.querySelector<HTMLAnchorElement>(`a[href="${link.hash}"]`)!,
+  }));
+  let active: typeof topics[number] | undefined;
+  let frame = 0;
+  function update(){
+    frame=0;
+    const line=mast.offsetHeight+70;
+    const current=topics.filter(t=>t.target.getBoundingClientRect().top<=line).at(-1);
+    nav.classList.toggle('visible', !!current);
+    if(active===current)return;
+    active?.link.removeAttribute('aria-current'); active?.item.removeAttribute('aria-current');
+    current?.link.setAttribute('aria-current','location'); current?.item.setAttribute('aria-current','location');
+    label.textContent=current?.link.title || 'Inhalt';
+    active=current;
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  update();
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  window.addEventListener('resize',schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  nav.addEventListener('click',e=>{
+    const link=(e.target as Element).closest('a');
+    if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    menu.open=false;
+    const target=document.getElementById(link.hash.slice(1))!;
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  });
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary')!.focus()}});
+  for(const name of ['click','focusin'])document.addEventListener(name,e=>{
+    if(menu.open&&!menu.contains(e.target as Node))menu.open=false;
+  });
+</script>

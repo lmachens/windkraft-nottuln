@@ -1,0 +1,56 @@
+---
+import Default from '../../layouts/Default.astro';
+import { formatDate, updates } from '../../data/updates';
+const kinds = ['Alle', ...new Set(updates.map(item => item.kind))];
+---
+<Default title="Was ist neu? | Windkraft Nottuln" description="Was sich gegenüber der veröffentlichten Website vom 10. September 2026 geändert hat: neue Faktenchecks, ergänzte Beiträge und Korrekturen mit Quellen.">
+  <article class="reader">
+    <h1>Was ist neu?</h1>
+    <p class="lead">Was ist gegenüber der veröffentlichten Website vom <time datetime="2026-09-10">10. September 2026</time> neu? Hier findest du neue Faktenchecks, Ergänzungen zu bestehenden Beiträgen und <a href="/methode/#korrekturen">Korrekturen früherer Aussagen</a>.</p>
+    <p>Zum Einstieg: <a href="/einstieg/">die Debatte in fünf Minuten</a>, <a href="/stockum/#versprechen">die Angaben der Stadtwerke</a> und <a href="/vor-ort/#klimaziel">die Klimarechnung der Gemeinde</a>. Wer eine frühere Aussage nachprüfen möchte, findet hier <a href="/neu/?thema=Korrektur">meine Korrekturen</a>.</p>
+    <div class="filters" hidden role="group" aria-label="Meldungen eingrenzen">
+      {kinds.map(kind=><button type="button" aria-pressed={kind==='Alle'}>{kind}</button>)}
+    </div>
+    <p class="stamp"><span role="status">{updates.length} Beiträge</span> · Die Daten zeigen, wann ich die Beiträge bearbeitet habe. Sie sind keine einzelnen Veröffentlichungstermine.</p>
+    {updates.map(item=><section id={item.id} data-kind={item.kind}>
+      <strong>{item.kind}</strong> · <time datetime={item.date}>{formatDate(item.date)}</time>
+      <h2><a href={'#'+item.id}>{item.title}</a></h2>
+      <p>{item.text}</p>
+      <div class="refs"><a href={item.href}>{item.action}</a><a href={item.source}>{item.cite}</a></div>
+    </section>)}
+  </article>
+</Default>
+<style>
+  .filters:not([hidden]),.refs{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;align-items:center;font-size:1.04rem}
+  .filters:not([hidden]){gap:.5rem}button{padding:.44rem 1rem;min-height:44px;background:var(--color-bg);color:var(--color-primary-dark);border:1px solid var(--color-border);border-radius:2rem;font-weight:600}
+  button[aria-pressed=true]{background:var(--color-primary-dark);color:var(--color-white)}button:hover{border-color:var(--color-primary)}
+  section strong{color:var(--color-primary);font-size:1rem}section h2{margin-top:.45rem;font-size:clamp(1.5rem,3vw,2rem)}h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}.refs a:first-child{font-weight:bold}
+</style>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = Array.from(filters.querySelectorAll('button'));
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-kind]'));
+  function select(kind: string) {
+    for (const button of buttons) button.setAttribute('aria-pressed',String(button.textContent===kind));
+    let count=0;
+    for(const entry of entries){entry.hidden=kind!=='Alle' && entry.dataset.kind!==kind; if(!entry.hidden) count++;}
+    document.querySelector('.stamp [role=status]')!.textContent=count===1?'1 Beitrag':`${count} Beiträge`;
+  }
+  function restore(){
+    const kind=new URL(location.href).searchParams.get('thema');
+    const target=entries.find(e=>'#'+e.id===location.hash);
+    select(kind && buttons.some(b=>b.textContent===kind) && (!target || target.dataset.kind===kind) ? kind : 'Alle');
+    if(target) target.scrollIntoView();
+  }
+  for(const button of buttons)button.addEventListener('click',()=>{
+    const kind=button.textContent!;
+    const url=new URL(location.href); url.hash='';
+    if(kind==='Alle')url.searchParams.delete('thema');else url.searchParams.set('thema',kind);
+    if (url.href!==location.href)history.pushState(null,'',url);
+    select(kind);
+  });
+  filters.hidden=false;
+  window.addEventListener('popstate',restore);
+  window.addEventListener('hashchange',restore);
+  restore();
+</script>

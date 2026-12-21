@@ -1,0 +1,76 @@
+---
+import { sources } from '../data/updates';
+// Radius 100 = 2,500 m. With the centre 40.4 units from the boundary,
+// the circular segment in B covers 24.9984 % of the circle.
+const locations = ['Weiter weg', 'Nahe der Grenze'];
+const total = 10_000_000 * .002;
+---
+<fieldset class="scene share" id="gemeindeanteil" data-no-terms>
+  <legend>Wann bekommt die Nachbargemeinde Geld?</legend>
+  <p>Ein Beispiel mit zwei erfundenen Gemeinden. Ein Windrad steht in A. Der Betreiber bietet für 10 Millionen anrechenbare Kilowattstunden im Jahr je 0,2 Cent an. Das sind <strong>20.000 Euro im Jahr</strong>. Was ändert sich, wenn der Turm näher an B steht?</p>
+  <div class="switch">
+    {locations.map((text,i)=><label><input type="radio" name="standort" value={i} checked={i===0}/>{text}</label>)}
+  </div>
+  <svg viewBox="0 0 480 262" role="img" aria-label="Schematische Karte. Der Kreis um den Turm liegt je nach Standort ganz in Gemeinde A oder zu etwa einem Viertel in Gemeinde B.">
+    <defs>
+      <clipPath id="anteil-kreis"><circle class="move" cx="130" cy="148" r="100"/></clipPath>
+      <pattern id="anteil-streifen" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <path d="M0 0V10" stroke="var(--color-white)" stroke-width="4"/>
+      </pattern>
+      <g id="anteil-flaechen">
+        <rect width="270.4" height="262" fill="var(--a)"><title>Gemeinde A: Hier steht der Turm bei beiden Varianten.</title></rect>
+        <rect x="270.4" width="210" height="262" fill="var(--b)"><title>Gemeinde B: Nur die Fläche innerhalb des Kreises zählt.</title></rect>
+        <rect x="270.4" width="210" height="262" pointer-events="none" fill="url(#anteil-streifen)"/>
+      </g>
+    </defs>
+    <rect width="480" height="262" fill="var(--color-white)"/>
+    <use href="#anteil-flaechen" opacity=".1"/>
+    <g clip-path="url(#anteil-kreis)"><use href="#anteil-flaechen"/></g>
+    <path d="M270.4 0V262" stroke="var(--color-white)" stroke-width="6"/>
+    <path d="M270.4 0V262" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <g class="move">
+      <circle cx="130" cy="148" r="100" fill="none" stroke="var(--color-white)" stroke-width="3"/>
+      <circle cx="130" cy="148" r="102" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M30 148H130M30 141v14" stroke="white" stroke-width="2.5"/>
+      <path d="M126 148L129 97H131L134 148Z" fill="white"/>
+      <g transform="translate(130 97) rotate(12)" fill="white">
+        {[0,120,240].map(angle=><path transform={`rotate(${angle})`} d="M-1 0Q-5-8 0-35Q3-32 1 0Z"/>)}<circle r="4"/>
+      </g>
+      <circle cx="130" cy="148" r="5" fill="#103948" stroke="white" stroke-width="2"/>
+      <rect x="42" y="153" width="76" height="27" rx="5" fill="#103948"/>
+      <text x="80" y="173" fill="white" font-size="20" text-anchor="middle" font-weight="700">2,5 km</text>
+    </g>
+    <g fill="currentColor" font-weight="700" font-size="23" text-anchor="middle">
+      <text x="135" y="30">Gemeinde A</text><text x="375" y="30">Gemeinde B</text>
+    </g>
+  </svg>
+  <div aria-live="polite" aria-atomic="true">
+    {locations.map((place,i)=><table>
+      <caption>{place}: {i ? 'Beide Gemeinden teilen sich die 20.000 Euro.' : 'Der ganze Kreis liegt in A.'}</caption>
+      <thead><tr><th>Gemeinde</th><th>Fläche im Kreis</th><th>Pro Jahr</th></tr></thead>
+      <tbody>{(i ? [75,25] : [100,0]).map((percent,j)=><tr>
+        <th scope="row"><span class:list={['mark',{striped:j===1}]}></span>{j?'B':'A'}</th>
+        <td>{i?'ca. ':''}{percent} %</td><td>{(total*percent/100).toLocaleString('de-DE')} €</td>
+      </tr>)}</tbody>
+    </table>)}
+  </div>
+  <small>Modell, keine Karte von Stockum. Flächenanteile und Beträge gerundet. Alle betroffenen Gemeinden nehmen das Angebot an. <a href={sources.eeg}>§ 6 Abs. 2 EEG</a></small>
+</fieldset>
+<style>
+  .share{--a:#007e5a;--b:#c57b22}
+  @media(prefers-color-scheme:dark){.share{--a:#00a888;--b:#d28e05}}
+  p{margin:.5rem 0 1rem}
+  .move{transform:translateX(0)}
+  .share:has([value="1"]:checked) .move{transform:translateX(100px)}
+  @media(prefers-reduced-motion:no-preference){.move{transition:transform .55s ease-in-out}}
+  table{width:100%;border-collapse:collapse;font-size:1rem;margin:.5rem 0;text-align:right;font-variant-numeric:tabular-nums}
+  caption{text-align:left;font-size:1.08rem;font-weight:650;margin-bottom:.3rem}
+  th,td{padding:.35rem 0;border-bottom:1px solid var(--color-border)}
+  th:first-child{text-align:left}th{font-weight:600}td{white-space:nowrap}td:last-child{font-weight:700}
+  .mark{display:inline-block;width:1em;height:1em;vertical-align:-.1em;background:var(--a);margin-right:.5em}
+  .striped{background:repeating-linear-gradient(40deg,var(--b) 0 4px,var(--color-white) 4px 6px)}
+  small{display:block;color:var(--color-text-muted);font-size:1rem}
+  @supports selector(:has(*)){
+    @media screen{.share:has([value="0"]:checked) table:last-child,.share:has([value="1"]:checked) table:first-child{display:none}}
+  }
+</style>

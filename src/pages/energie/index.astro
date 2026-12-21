@@ -1,0 +1,188 @@
+---
+import Chapters from '../../components/Chapters.astro';
+import Default from '../../layouts/Default.astro';
+import { sources } from '../../data/updates';
+
+const meta = {
+  title: 'Energie in Zahlen: Deutschland, Kreis Coesfeld, Speicher und Netze',
+  description: 'Fragen zu Strom, Klima und Wirtschaft mit Zahlen aus den Originalquellen: Deutschlands Anteil an den Treibhausgasen, Anteil erneuerbarer Energien, Vergleich mit anderen Ländern, Kreis Coesfeld, Stromimporte, Speicher, Netze und regionale Wertschöpfung.',
+};
+---
+
+<Default title={meta.title} description={meta.description}>
+  <article class="reader energy">
+    <h1>Energie in Zahlen</h1>
+    <p class="lead">Die Windräder in Nottuln erzeugten 2024 rund 16 Millionen Kilowattstunden Strom. Das entsprach etwa einem Viertel des Nettostromverbrauchs der Gemeinde. Wie viel davon zur gleichen Zeit vor Ort gebraucht wurde, zeigt die Jahresbilanz nicht.</p>
+    <p class="stamp">Stand: 18. Dezember 2026 · Anlagenvergleich ergänzt am 19. Dezember, fossile Importe am 21. Dezember 2026 · <a href="#muensterland">Direkt zu den Zahlen für Nottuln</a></p>
+    <Chapters items={[["klima","Deutschlands Anteil am Klima"],["anteil","Anteil erneuerbarer Energien"],["sonderweg","Vergleich mit anderen Ländern"],["kreis","Kreis Coesfeld"],["muensterland","Windstrom im Münsterland"],["importe","Stromimporte"],["fossil","Fossile Importe"],["speicher","Speicher und Netze"],["geld","Geld in der Region"],["quellen","Quellen"]]} />
+
+    <section class="content-section" id="klima">
+      <h2>Wie groß ist Deutschlands Anteil an den weltweiten Treibhausgasen?</h2>
+      <p><strong>Kurz:</strong> 2025 waren es nach der europäischen Emissionsdatenbank EDGAR rund 1,2 Prozent. Pro Kopf lag Deutschland über dem Weltdurchschnitt.</p>
+      <div class="table-scroll" role="region" aria-label="Treibhausgase Deutschland und Welt 2025" tabindex="0">
+        <table>
+          <caption>Treibhausgasemissionen 2025 (EDGAR, Schnellschätzung)</caption>
+          <thead><tr><th scope="col">Größe</th><th scope="col">Deutschland</th><th scope="col">Welt</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Summe in Mio. t CO₂-Äquivalent</th><td>660,4</td><td>54.149,2</td></tr>
+            <tr><th scope="row">Pro Kopf in t CO₂-Äquivalent</th><td>8,0</td><td>6,6</td></tr>
+            <tr><th scope="row">Veränderung gegen 1990</th><td>minus 46 %</td><td>nicht in dieser Tabelle</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Die Forschungsstelle der EU-Kommission (JRC) weist in ihrem EDGAR-Bericht 2026 für Deutschland <a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf#page=153">660,444 Millionen Tonnen und 8,010 Tonnen je Einwohner</a> aus, 1990 waren es 1.226,966 Millionen und 15,508 Tonnen. Der <a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf#page=13">Weltwert</a> liegt bei 54.149,2 Millionen Tonnen und 6,6 Tonnen je Kopf. Im Text steht: „Within the EU27, Germany contributes for 1.2% to the global total“. Der Vergleich umfasst neben Kohlendioxid weitere Treibhausgase. Landnutzung, Landnutzungsänderungen und Forstwirtschaft sind ausgeklammert.</p>
+      <p>Ich habe den Pro-Kopf-Wert verglichen: 8,010 geteilt durch 6,6 ergibt rund 1,21. Deutschland liegt demnach gut ein Fünftel über dem Weltmittel. Ob sich eine bestimmte Klimaschutzmaßnahme lohnt, lässt sich an diesem Verhältnis nicht ablesen.</p>
+      <p><strong>Grenzen:</strong> Die Zahlen für 2025 sind nach dem Bericht eine Schnellschätzung. Der Bericht gibt für Jahresänderungen eine Genauigkeit von etwa ±2 Prozent an und für die Weltsumme ein Unsicherheitsband von minus 10 bis plus 15 Prozent. Der Anteil in einem Jahr ist nicht Deutschlands Anteil an allen Emissionen seit Beginn der Industrialisierung.</p>
+      <h3>Wie viele Emissionen vermeiden erneuerbare Energien?</h3>
+      <p>Nach <a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">vorläufigen Berechnungen des Umweltbundesamts</a> vermieden erneuerbare Energien in Deutschland 2025 rund <strong>265 Millionen Tonnen CO₂-Äquivalente</strong>. Das Modell schätzt, wie viel fossile Energie sie bei Strom, Wärme und Verkehr ersetzt haben. <a href="/verstehen/#bilanz">Warum Nottuln einen Stromüberschuss nicht mit den Abgasen aus dem Verkehr verrechnen kann</a></p>
+      <p class="source">Quellen: <a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf#page=13">EDGAR 2026, PDF S. 13</a> und <a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf#page=153">S. 153</a>, <a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">UBA, 05.03.2026</a>.</p>
+    </section>
+
+    <section class="content-section" id="anteil">
+      <h2>Wie viel Strom in Deutschland kommt aus erneuerbaren Energien?</h2>
+      <p><strong>Kurz:</strong> Für 2025 findest du 55,1, 55,9 und 58,6 Prozent. Je nach Quelle geht es um Verbrauch, Erzeugung oder Einspeisung.</p>
+      <ul>
+        <li><strong>55,1 Prozent</strong> vom Bruttostromverbrauch, nach 54,4 Prozent 2024. Geteilt wird durch den Bruttostromverbrauch. Quelle: <a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">Umweltbundesamt/AGEE-Stat</a>.</li>
+        <li><strong>55,9 Prozent</strong> der öffentlichen Nettostromerzeugung, unverändert gegenüber 2024. Dabei zählt nur Strom, der ins öffentliche Netz eingespeist wird. Quelle: <a href="https://www.ise.fraunhofer.de/en/press-media/press-releases/2026/german-public-electricity-generation-in-2025-wind-and-solar-power-take-the-lead.html">Jahresauswertung des Fraunhofer ISE für 2025</a>.</li>
+        <li><strong>58,6 Prozent</strong> des in Deutschland erzeugten und ins Netz eingespeisten Stroms laut <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_073_43312.html">Destatis, vorläufige Ergebnisse vom März 2026</a>. Das sind 256,9 von 438,2 Milliarden Kilowattstunden. Die Bezeichnungen allein erklären nicht die gesamte Differenz zur Fraunhofer-Auswertung.</li>
+      </ul>
+      <p>Wind lieferte nach dem Umweltbundesamt <strong>134 Terawattstunden</strong> an Land und auf See zusammen. Fraunhofer ISE nennt 132 Terawattstunden Wind, davon rund 106 an Land und 26,1 auf See, in der öffentlichen Nettostromerzeugung. Die Quellen verwenden unterschiedliche Abgrenzungen. Ob das die ganze Differenz erklärt, geht aus den Mitteilungen nicht hervor.</p>
+      <p><strong>Was die Quote nicht sagt:</strong> Sie bezieht sich nur auf Strom. Am Bruttoendenergieverbrauch einschließlich Wärme und Verkehr hatten erneuerbare Energien 2025 laut Umweltbundesamt einen vorläufigen Anteil von 23,8 Prozent.</p>
+      <p class="source">Quellen: <a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">UBA vom 05.03.2026</a>, <a href="https://www.ise.fraunhofer.de/en/press-media/press-releases/2026/german-public-electricity-generation-in-2025-wind-and-solar-power-take-the-lead.html">Fraunhofer ISE, Pressemitteilung 2026</a>.</p>
+    </section>
+
+    <section class="content-section" id="sonderweg">
+      <h2>Geht Deutschland mit dem Ausbau der Windkraft einen Sonderweg?</h2>
+      <p><strong>Kurz:</strong> Der Windanteil an der Nettostromerzeugung lag in Deutschland 2025 über dem EU-Mittel und unter dem dänischen Anteil.</p>
+      <ul>
+        <li>Deutschland ist laut Ember mit 78 Gigawatt <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=20">nach installierter Windleistung weltweit auf Platz drei</a>. Auf China, Indien, die USA und Deutschland entfielen 2025 zusammen 82 Prozent der <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=63">weltweit neu installierten Windleistung</a>.</li>
+        <li>Weltweit erzeugte Wind 2025 <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=63">8,5 Prozent des Stroms</a>. In der EU waren es <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=64">17 Prozent</a>, also das Doppelte des globalen Mittels.</li>
+        <li>Dänemark lag mit <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=65">58 Prozent Windstrom</a> weit vorn. <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=65">15 Länder</a> erzeugten mehr als ein Fünftel ihres Stroms aus Wind, 2020 waren es neun.</li>
+        <li>Alle Erneuerbaren zusammen: Laut <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250319-1">Eurostat</a> stammten 2024 in der EU 46,9 Prozent der Nettostromerzeugung aus erneuerbaren Quellen. Dänemark hatte 88,4 Prozent, Luxemburg 5,1, Malta 15,1 und Tschechien 15,9 Prozent.</li>
+      </ul>
+      <h3>Wie hoch war der Windanteil bei gleicher Zählweise?</h3>
+      <p>Für 2025 habe ich bei <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?lang=en&amp;geo=DE&amp;geo=DK&amp;geo=EU27_2020&amp;siec=RA300&amp;siec=TOTAL&amp;sinceTimePeriod=2025-01&amp;untilTimePeriod=2025-12">Eurostat die zwölf Monatswerte</a> für Wind und für die gesamte Nettostromerzeugung addiert. Ich teile die Jahressummen, nicht die Monatsprozente. Beispiel Deutschland: 133.042 geteilt durch 447.451 Gigawattstunden ergibt 29,7 Prozent.</p>
+      <table><caption>2025, Nettostromerzeugung in GWh, Mengen gerundet</caption><thead><tr><th scope="col">Gebiet</th><th scope="col">Wind</th><th scope="col">Gesamt</th><th scope="col">Anteil</th></tr></thead><tbody>
+        <tr><th scope="row">EU</th><td>473.074</td><td>2.666.786</td><td>17,7 %</td></tr>
+        <tr><th scope="row">Deutschland</th><td>133.042</td><td>447.451</td><td>29,7 %</td></tr>
+        <tr><th scope="row">Dänemark</th><td>19.083</td><td>32.069</td><td>59,5 %</td></tr>
+      </tbody></table>
+      <p>Diese Werte weichen von Ember ab. Ich verwende für alle drei Zeilen dieselbe Eurostat-Reihe (nrg_cb_pem, RA300 und TOTAL, Abruf 18. Dezember 2026). Der Anteil an der Erzeugung ist kein Anteil am Verbrauch.</p>
+      <p class="source">Quellen: <a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf#page=63">Ember, Global Electricity Review 2026, PDF S. 20 und 63 bis 65</a>; <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250319-1">Eurostat, Meldung vom 19.03.2025</a>. Ember ist eine Denkfabrik für Energiedaten und wertet amtliche Statistiken aus.</p>
+    </section>
+
+    <section class="content-section" id="kreis">
+      <h2>Wie viel Strom verbraucht der Kreis Coesfeld, und wie viel kommt aus erneuerbaren Quellen?</h2>
+      <p><strong>Kurz:</strong> Für Ende 2023 nennt der Kreis 1.628 Gigawattstunden Verbrauch und 1.202 Gigawattstunden Ertrag aus erneuerbaren Energien. Das sind rechnerisch 73,8 Prozent. Die WN-Grafik vom Oktober 2025 kommt für dasselbe Jahr auf 123,2 Prozent. Sie setzt einen deutlich niedrigeren Verbrauch an. <a href="/faktenchecks/autarkie/">Wie beide Quoten zustande kommen</a>.</p>
+      <p>Für 2025 zeigt die <a href={sources.stromgrafik}>WN-Grafik vom 7. November 2026 (Foto auf Facebook)</a> 983,5 Millionen Kilowattstunden Ökostrom bei 751,3 Millionen Kilowattstunden Verbrauch. Das ergibt 130,9 Prozent für den Kreis. Auch die älteren Jahreswerte haben sich in dieser Ausgabe geändert. <a href="/faktenchecks/autarkie/#stromquoten">Die beiden Grafiken im Vergleich</a>.</p>
+      <div class="table-scroll" role="region" aria-label="Erneuerbarer Strom im Kreis Coesfeld, Stand 31.12.2023" tabindex="0">
+        <table>
+          <caption>Kreis Coesfeld, Stand 31.12.2023 (Zahlenspiegel 2026|2027, nach Energieatlas NRW)</caption>
+          <thead><tr><th scope="col">Quelle</th><th scope="col">Gigawattstunden im Jahr</th><th scope="col">Anteil am Verbrauch</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Windkraft</th><td>680,1</td><td>41,8 %</td></tr>
+            <tr><th scope="row">Photovoltaik</th><td>331,2</td><td>20,3 %</td></tr>
+            <tr><th scope="row">Biomasse</th><td>183,1</td><td>11,2 %</td></tr>
+            <tr><th scope="row">alle Erneuerbaren</th><td>1.202</td><td>73,8 %</td></tr>
+            <tr><th scope="row">Stromverbrauch</th><td>1.628</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Der Kreis weist im <a href="https://www.kreis-coesfeld.de/media/default/01-Buero-des-Landrats/Downloads/01.3/01_zahlenspiegel_2026_2027.pdf#page=17">Zahlenspiegel</a> als Quelle den Energieatlas NRW aus. Die Zeilen für Klärgas, Deponiegas und Wasserkraft sind sehr klein und hier weggelassen.</p>
+      <h3 id="muensterland">Wie viel Strom liefert der Wind im Münsterland?</h3>
+      <p>Für Nottuln nennt der Energieatlas NRW für 2024 neun Windenergieeinheiten mit zusammen 16.023 Megawattstunden Jahresertrag. Verglichen mit den 63 Gigawattstunden Nettostromverbrauch der Gemeinde entspricht das rund einem Viertel. Das ist eine Jahresbilanz, keine Messung des Stroms, der aus diesen Anlagen in Nottulner Steckdosen ankam.</p>
+      <p><strong>Lässt sich der Jahresertrag auf die sechs Windräder in Stockum umrechnen?</strong> Wer mit sechs Neunteln rechnet, setzt voraus, dass jedes neue Windrad so viel liefert wie der Durchschnitt von 2024. Schon in Darup stehen im Register 500 Kilowatt für eine Anlage von 1998 und 7.000 Kilowatt für eine geplante Anlage. <a href="/technik/#leistung">Warum die 14-fache Leistung nicht den 14-fachen Jahresertrag verspricht</a></p>
+      <table><caption>2024: Windstrom im Verhältnis zum Nettostromverbrauch. Energie in GWh.</caption>
+        <thead><tr><th scope="col">Gebiet</th><th scope="col">Wind</th><th scope="col">Verbrauch</th><th scope="col">Verhältnis</th></tr></thead>
+        <tbody>{[['Nottuln','16,0','63','25,4'],['Kreis Coesfeld','624,5','832','75,1'],['Kreis Borken','1.485,3','1.894','78,4'],['Stadt Münster','146,7','1.447','10,1'],['Kreis Steinfurt','1.169,7','2.286','51,2'],['Kreis Warendorf','682,7','1.360','50,2']].map(([area,wind,load,ratio])=><tr><th scope="row">{area}</th><td>{wind}</td><td>{load}</td><td>{ratio} %</td></tr>)}</tbody>
+      </table>
+      <p><strong>Warum sind es für den Kreis jetzt 832 statt 1.628 GWh?</strong> Die Tabellen beziehen sich auf unterschiedliche Jahre und Datenstände. Das LANUK beschreibt eine <a href="https://www.energieatlas.nrw.de/sites/default/files/2026-04/Methodik_Ergebnisse_Nettostromverbrauch-Gemeinden.pdf#page=5">geänderte Verteilung des Verbrauchs auf die Gemeinden</a>. Die Differenz belegt keine Halbierung des tatsächlichen Verbrauchs. Außerdem vergleiche ich hier Wind allein, oben alle erneuerbaren Energien.</p>
+      <details><summary>Die Rechnung nachvollziehen</summary><p>Quelle: LANUK NRW, <a href="https://www.energieatlas.nrw.de/service/daten">Energieatlas</a>, <a href="https://www.opengeodata.nrw.de/produkte/umwelt_klima/energie/ee/NW-Strom-VWE-Aggregiert_EPSG25832_Excel.xlsx">Strom nach Verwaltungseinheiten (Excel)</a>, Aktualisierung vom 13. November 2026. Für 2024 habe ich die Gemeinden nach Kreis zusammengefasst. Nottuln ist in der Kreiszeile enthalten. Spalte BE im Blatt „Bestand Gemeinden EE“ summiert und durch 1.000 geteilt ergibt GWh. Für Nordkirchen ist das Ertragsfeld leer, im selben Blatt sind null Windeinheiten verzeichnet. Der Nenner ist die Summe der Gemeindeangaben aus „Stromverbrauch“, Spalte G. Die Verbrauchswerte sind bereits auf ganze GWh gerundet. Ich berechne die Prozente vor dem Runden der Erträge.</p></details>
+      <p>Eine Jahresquote sagt nichts darüber, ob der Strom zur richtigen Zeit da ist. Das lässt sich im <a href="/verstehen/#strom">Rechenbeispiel zum Stromüberschuss</a> ausprobieren.</p>
+      <p><a href="/nutzen/">Was bringt ein Windrad im Vergleich zu anderen Stromquellen?</a> · <a href="/stockum/#versprechen">Die Haushaltszahl für Stockum im Ortsvergleich</a></p>
+      <p class="source">Quelle: <a href="https://www.kreis-coesfeld.de/media/default/01-Buero-des-Landrats/Downloads/01.3/01_zahlenspiegel_2026_2027.pdf#page=17">Kreis Coesfeld, Zahlenspiegel 2026|2027, S. 17</a>. Die Quote 73,8 Prozent steht dort als Anteil am Gesamtverbrauch.</p>
+    </section>
+
+    <section class="content-section" id="importe">
+      <h2>Importiert Deutschland Strom, obwohl es so viele Windräder gibt?</h2>
+      <p><strong>Kurz:</strong> Ja. Im selben Jahr hat Deutschland auch Strom exportiert. Fraunhofer ISE nennt für 2025 <strong>76,2 Terawattstunden Import</strong> und <strong>54,3 Terawattstunden Export</strong>. Übrig bleibt ein Importüberschuss von rund 21,9 Terawattstunden.</p>
+      <p>Destatis meldet für 2025 vorläufig einen anderen Importüberschuss: 79,6 minus 60,2 ergibt <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_073_43312.html">19,4 Terawattstunden</a>. Für den folgenden Vergleich verwende ich durchgehend die Fraunhofer-Zahlen.</p>
+      <p>Die Last im öffentlichen Netz lag laut Fraunhofer ISE bei 466 Terawattstunden. 21,9 geteilt durch 466 ergibt knapp 4,7 Prozent. Diese Rechnung stammt von mir. Sie vergleicht den Importsaldo mit der Netzlast und sagt nichts darüber, in welchen Stunden importiert wurde.</p>
+      <p><strong>Was die Zahl nicht zeigt:</strong> Aus der Jahressumme lässt sich nicht ablesen, in welchen Stunden und warum importiert wurde. Der Saldo erlaubt auch keinen Schluss, ob mehr oder weniger Windräder ihn verändern würden. Aussagen wie „Windräder machen uns abhängig vom Ausland“ oder „wir exportieren nur Überschuss“ lassen sich mit einer Jahreszahl weder belegen noch widerlegen. Dafür braucht es Daten je Stunde.</p>
+      <p class="source">Quelle: <a href="https://www.ise.fraunhofer.de/en/press-media/press-releases/2026/german-public-electricity-generation-in-2025-wind-and-solar-power-take-the-lead.html">Fraunhofer ISE, öffentliche Stromerzeugung 2025</a>.</p>
+    </section>
+
+    <section class="content-section" id="fossil">
+      <h2>Wie viel zahlt Deutschland für importierte Kohle, Öl und Gas?</h2>
+      <p>2025 gab Deutschland für Kohle, Öl und Gas <strong>66,8 Milliarden Euro mehr aus, als es durch den Export dieser Waren einnahm</strong>. 2024 waren es nach derselben <a href={sources.energyImports}>Außenhandelsstatistik (PDF, Tabelle 3)</a> 67,5 Milliarden. Strom ist nicht eingerechnet.</p>
+      <table><caption>2025: Saldo des Außenhandels mit Energieträgern (Einfuhr minus Ausfuhr), Milliarden Euro</caption><thead><tr><th scope="col">Energieträger</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody>
+        <tr><th scope="row">Erdöl, Erdölerzeugnisse und verwandte Waren</th><td>44,2</td><td>35,8</td></tr>
+        <tr><th scope="row">Gas (mit Transitmengen)</th><td>18,5</td><td>27,5</td></tr>
+        <tr><th scope="row">Kohle, Koks, Briketts</th><td>4,7</td><td>3,5</td></tr>
+        <tr><th scope="row">Summe fossile Energien</th><td>67,5</td><td>66,8</td></tr>
+      </tbody></table>
+      <p>Die AG Energiebilanzen übernimmt die Zahlen vom Statistischen Bundesamt. Die Einzelwerte sind gerundet. Gas umfasst hier neben Erdgas auch Flüssigpropan und Flüssigbutan. Mitgezählt wird auch Gas, das durch Deutschland in andere Länder fließt.</p>
+      <h3>Wie viel Energie importiert Deutschland?</h3>
+      <p>2025 hing die Energieversorgung zu <strong>65,6 Prozent</strong> von Einfuhren ab. Beim Mineralöl waren es mehr als 96 Prozent, bei der Steinkohle 100 Prozent. Braunkohle kam vollständig aus Deutschland (<a href={sources.energyImports}>Jahresbericht, PDF-S. 12</a>).</p>
+      <p>Beim Erdgas kommt es auf die Rechnung an. Laut <a href={sources.energyImports.replace('#page=12','#page=22')}>Tabelle 8 (PDF-S. 22, vorläufig)</a> führte Deutschland 3.454 Petajoule ein und 957 aus. Die Differenz von 2.497 Petajoule entsprach <strong>89 Prozent</strong> des Verbrauchs von 2.804 Petajoule. Das passt zum Text auf PDF-S. 12. Tabelle 8 nennt zusätzlich eine Importquote von 96,4 Prozent. Diese Zahl ergibt sich rechnerisch, wenn man die Einfuhr vor Abzug der Ausfuhr durch das gesamte Gasaufkommen teilt (3.454 von 3.582 Petajoule). Die Fußnote nennt allerdings den Verbrauch als Bezugsgröße.</p>
+      <h3>Woher kommen die 76 Milliarden Euro?</h3>
+      <p>Die <a href={sources.imports}>KfW (PDF)</a> bezifferte die Nettoimporte fossiler Brennstoffe für 2024 vorläufig auf etwa 76 Milliarden Euro. Schon beim Öl stehen dort 51 Milliarden gegenüber 44,2 Milliarden in der Tabelle oben. Wie sich die Abweichung vollständig erklärt, bleibt offen. Für den Jahresvergleich nutze ich deshalb durchgehend die AG Energiebilanzen.</p>
+      <p>Für 2025 kommt das <a href="https://www.oeko.de/fileadmin/oekodoc/Analyse-Energieimporte-2026-gesamt.pdf#page=8">Öko-Institut im Auftrag des WWF (PDF, S. 7 und 8)</a> auf 101 Milliarden Euro für Energieimporte und nach Abzug der Exporte auf rund 76 Milliarden. Davon ordnet es 34 Prozent dem Verkehr und 25 Prozent der Industrie zu.</p>
+      <h3>Welche Importe kann Windstrom ersetzen?</h3>
+      <p>Wenn ein Gaskraftwerk weniger läuft, braucht es weniger Brennstoff. Beim Auto oder der Heizung ändert sich durch mehr Windstrom allein nichts. In Nottuln entfielen laut <a href="https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=53891&amp;type=do#page=15">Energiebilanz für 2019 (Folien 14 und 15)</a> von rund 640 Gigawattstunden Endenergie rund 322 auf Verkehr, 260 auf Wärme und 58 auf Strom. Wer vom Benziner aufs Elektroauto umsteigt, kann auch beim Fahren Strom statt Öl nutzen.</p>
+    </section>
+
+    <section class="content-section" id="speicher">
+      <h2>Reichen Speicher und Netze, wenn der Wind nicht weht?</h2>
+      <p><strong>Kurz:</strong> Großbatterien sind nach den Registerzahlen klein gegenüber dem Verbrauch, und das Netz war 2024 weiterhin zuverlässig. Beides beantwortet die Frage nach der Zukunft nicht.</p>
+      <h3>Wie groß sind die Speicher?</h3>
+      <p>Die Bundesnetzagentur nennt für Großbatteriespeicher (mehr als 999 Kilowatt) mit dem Stand 15.10.2025 <strong>2,4 Gigawatt Bruttoleistung</strong> und <strong>3,2 Gigawattstunden nutzbare Kapazität</strong>. Gemeldet geplant sind rund 5,0 Gigawatt und 10,4 Gigawattstunden. Für Ende 2024 stehen dort rund 650 Netzanschlussanfragen mit zusammen 226 Gigawatt. Eine Anfrage ist keine Baugenehmigung und kein Bau.</p>
+      <p><strong>Welche Lücke sollen die Batterien füllen?</strong> Angenommen, nach Abzug der übrigen Erzeugung und der Importe fehlen 2 Gigawatt für eine Stunde. Dafür braucht man 2 Gigawattstunden. Die registrierten Großbatterien hätten zusammen rechnerisch genug Leistung (2,4 Gigawatt) und Energie (3,2 Gigawattstunden) für diese Stunde. Fehlen dieselben 2 Gigawatt zwölf Stunden lang, braucht man 24 Gigawattstunden, also das 7,5-Fache der nutzbaren Kapazität. Das Beispiel nimmt volle Speicher an und lässt Verluste und Netzengpässe außen vor.</p>
+      <p>Die gesamte Last im öffentlichen Netz ist eine andere Bezugsgröße. Bei 466 Terawattstunden im Jahr lag sie im Mittel bei rund 53 Gigawatt. Die gespeicherte Energie von 3,2 Gigawattstunden entspricht etwa 3,6 Minuten dieser Last. Liefern könnten die Großbatterien die 53 Gigawatt aber auch für diese kurze Zeit nicht: Ihre Bruttoleistung beträgt zusammen 2,4 Gigawatt. Pumpspeicher und Heimspeicher sind in diesem Vergleich nicht enthalten.</p>
+      <p>Ob Speicher, zusätzliche Erzeugung, Strom aus anderen Regionen oder eine Verschiebung des Verbrauchs helfen, hängt also von der Größe und Dauer der Lücke ab. <a href="/verstehen/#strom">Wie sich Bezug und Überschuss bei gleichem Gesamtverbrauch ändern</a>.</p>
+      <h3 id="dunkelflaute">Was passiert bei einer Dunkelflaute?</h3>
+      <p>Wenn Wind und Sonne wenig Strom liefern, können Speicher vor allem kurze Engpässe überbrücken. In zwei Szenarien der <a href={sources.monitoringStrom}>Bundesnetzagentur vom 16. Dezember 2026</a> reicht der Zubau von Kraftwerken am Markt allein nicht aus. Besonders ab 2032 gibt es im Modell zu viele Stunden, in denen das Angebot die Nachfrage nicht vollständig deckt. Reserven und zeitlich verschiebbarer Verbrauch können helfen.</p>
+      <p>Solche Stunden sind keine gemessenen Stromausfälle. <a href="/faktenchecks/dunkelflaute/">Woher die Zahl von 50 neuen Kraftwerken kommt</a>.</p>
+      <h3>Wie zuverlässig ist das Netz?</h3>
+      <p>Die Bundesnetzagentur meldet für 2024 durchschnittlich <strong>11,7 Minuten Stromausfall je Letztverbraucher</strong> (SAIDI), 2023 waren es 12,8 Minuten, das Zehnjahresmittel liegt bei 12,7 Minuten. Gezählt werden ungeplante Unterbrechungen über drei Minuten, ohne höhere Gewalt wie Extremwetter. Die Behörde sieht keinen negativen Trend bei langen Unterbrechungen. Das Zitat: „Die Stromversorgungsqualität in Deutschland ist weiterhin sehr zuverlässig.“</p>
+      <p>Wie oft Netzbetreiber eingreifen, um Engpässe zu vermeiden, und was das kostet, erfasst die Ausfallstatistik nicht.</p>
+      <p class="source">Quellen: <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Speicher/start.html">Bundesnetzagentur, Stromspeicher</a> (Registerstand 15.10.2025), <a href="https://www.bundesnetzagentur.de/1075952">Bundesnetzagentur, Versorgungsunterbrechungen 2024, 09.10.2025</a>. Last 466 TWh: <a href="https://www.ise.fraunhofer.de/en/press-media/press-releases/2026/german-public-electricity-generation-in-2025-wind-and-solar-power-take-the-lead.html">Fraunhofer ISE</a>.</p>
+    </section>
+
+    <section class="content-section" id="geld">
+      <h2>Bleibt das Geld in der Region?</h2>
+      <p><strong>Kurz:</strong> Das hängt unter anderem davon ab, wem die Anlagen und die Flächen gehören. Eine Studie im Auftrag des Bundeswirtschaftsministeriums rechnet vor, welche Anteile vor Ort bleiben können, und nennt Lücken.</p>
+      <ul>
+        <li>2023 entstanden durch Herstellung, Installation und Betrieb von Wind- und Solaranlagen rund <strong>10 Milliarden Euro direkte Wertschöpfung</strong>, davon über 60 Prozent durch Windenergie. Etwa 55 Prozent davon können in den Standortregionen verbleiben. Der Rest entsteht bei Herstellern und bei Installation und Wartung großer Anlagen, meist außerhalb.</li>
+        <li>Rund 2 Milliarden Euro entfallen auf Gewinne großer Anlagen. Sie fließen an die Eigentümer. 2019 gehörten nach einer älteren Untersuchung etwa 46 Prozent der Windleistung Eigentümern, die als regional ansässig gelten.</li>
+        <li>Kommunale Pachtflächen können laut Studie mehrere Zehntausend bis über 100.000 Euro pro Anlage bringen. Nicht jede Gemeinde nutzt das, und nicht für jede Anlage liegt ein Beteiligungsangebot nach § 6 EEG vor.</li>
+      </ul>
+      <p><strong>Grenzen:</strong> Das sind Modellrechnungen für ganz Deutschland. Die Studie sagt selbst, dass unklar ist, in welchem Umfang die Anteile in einzelnen Regionen bleiben. Eine Aussage für Nottuln folgt daraus nicht. Wie Gewerbesteuer, Pacht und Bürgerbeteiligung bei einzelnen Projekten aussehen, steht auf der Seite <a href="/buergerbeteiligung/#wirtschaft">Bürgerbeteiligung, Abschnitt Wirtschaft</a>.</p>
+      <p class="source">Quelle: <a href="https://www.berlin-institut.org/fileadmin/Redaktion/Publikationen/PDF/20260325_BI_IOEW_IWConsult_Regionale_Wertschoepfung_FA-08-24_Bericht-barrierefrei.pdf#page=14">Berlin-Institut, IÖW und IW Consult im Auftrag des Bundeswirtschaftsministeriums, Fassung vom 27.02.2026, Kurzfassung PDF S. 13 bis 15</a>.</p>
+    </section>
+
+    <section class="content-section content-section--sources" id="quellen">
+      <h2>Alle Quellen im Überblick</h2>
+      <ul class="source-list">
+        <li><a href="https://edgar.jrc.ec.europa.eu/booklet/GHG_emissions_of_all_world_countries_booklet_2026report.pdf">EDGAR, GHG emissions of all world countries, 2026 Report</a>: Treibhausgase, Daten der EU-Kommission</li>
+        <li><a href="https://www.umweltbundesamt.de/themen/erneuerbare-energien-in-deutschland-wachstum-2025">Umweltbundesamt, Erneuerbare Energien in Deutschland 2025</a></li>
+        <li><a href="https://www.ise.fraunhofer.de/en/press-media/press-releases/2026/german-public-electricity-generation-in-2025-wind-and-solar-power-take-the-lead.html">Fraunhofer ISE, öffentliche Stromerzeugung 2025</a></li>
+        <li><a href="https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf">Ember, Global Electricity Review 2026</a></li>
+        <li><a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250319-1">Eurostat, Strom aus erneuerbaren Quellen 2024</a></li>
+        <li><a href="https://www.kreis-coesfeld.de/media/default/01-Buero-des-Landrats/Downloads/01.3/01_zahlenspiegel_2026_2027.pdf#page=17">Kreis Coesfeld, Zahlenspiegel 2026|2027</a></li>
+        <li><a href="https://ag-energiebilanzen.de/wp-content/uploads/AGEB_Jahresbericht2025_20260828_dt.pdf">AG Energiebilanzen, Energieverbrauch in Deutschland 2025</a>: Importrechnung und Importabhängigkeit</li>
+        <li><a href="https://www.oeko.de/fileadmin/oekodoc/Analyse-Energieimporte-2026-gesamt.pdf">Öko-Institut, Energieimporte nach Deutschland und in die EU (Auftrag WWF), 2026</a></li>
+        <li><a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Volkswirtschaft-Kompakt/One-Pager-2025/VK-Nr.-251-April-2025-fossile-Importe.pdf">KfW Research, Fossile Importe, April 2025</a></li>
+        <li><a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Speicher/start.html">Bundesnetzagentur, Stromspeicher</a></li>
+        <li><a href="https://www.bundesnetzagentur.de/1075952">Bundesnetzagentur, Versorgungsunterbrechungen 2024</a></li>
+        <li><a href="https://www.berlin-institut.org/fileadmin/Redaktion/Publikationen/PDF/20260325_BI_IOEW_IWConsult_Regionale_Wertschoepfung_FA-08-24_Bericht-barrierefrei.pdf">Studie zur regionalen Wertschöpfung durch Erneuerbare Energien</a></li>
+      </ul>
+    </section>
+  </article>
+</Default>
+<style>
+  .energy table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.energy th,.energy td{padding:.52rem .45rem;border-bottom:1px solid var(--color-border);text-align:right}.energy th:first-child{text-align:left}.energy .table-scroll{overflow:auto}.energy h3{scroll-margin-top:6rem}@media(max-width:540px){.energy table{font-size:.89rem}.energy th,.energy td{padding:.5rem .17rem;hyphens:auto}.energy td{white-space:nowrap}}
+  .energy caption{caption-side:top;text-align:left;font-weight:600;padding:.4rem 0}
+  .energy .table-scroll{max-width:100%}
+  .energy .source-list{overflow-wrap:anywhere}
+</style>
