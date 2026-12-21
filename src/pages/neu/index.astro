@@ -8,7 +8,7 @@ const kinds = ['Alle', ...new Set(updates.map(item => item.kind))];
     <h1>Was ist neu?</h1>
     <p class="lead">Was ist gegenüber der veröffentlichten Website vom <time datetime="2026-09-10">10. September 2026</time> neu? Hier findest du neue Faktenchecks, Ergänzungen zu bestehenden Beiträgen und <a href="/methode/#korrekturen">Korrekturen früherer Aussagen</a>.</p>
     <p>Zum Einstieg: <a href="/einstieg/">die Debatte in fünf Minuten</a>, <a href="/stockum/#versprechen">die Angaben der Stadtwerke</a> und <a href="/vor-ort/#klimaziel">die Klimarechnung der Gemeinde</a>. Wer eine frühere Aussage nachprüfen möchte, findet hier <a href="/neu/?thema=Korrektur">meine Korrekturen</a>.</p>
-    <p>Für den Neuaufbau habe ich die früheren Aussagen noch einmal an den Originalquellen geprüft. {updates.filter(item=>item.kind==='Korrektur').length} Stellen habe ich korrigiert, weil sie falsch waren oder weiter gingen als ihr Beleg. Jede Korrektur nennt, was vorher dort stand und was stattdessen gilt.</p>
+    <p>Für den Neuaufbau habe ich die früheren Aussagen noch einmal an den Originalquellen geprüft. Hier habe ich {updates.filter(item=>item.kind==='Korrektur').length} Korrekturen dokumentiert. Bei jeder erkläre ich, was vorher dort stand, was daran falsch oder zu pauschal war und was stattdessen gilt.</p>
     <div class="filters" hidden role="group" aria-label="Meldungen eingrenzen">
       {kinds.map(kind=><button type="button" aria-pressed={kind==='Alle'}>{kind}</button>)}
     </div>

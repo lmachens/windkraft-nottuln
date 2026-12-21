@@ -68,17 +68,28 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
     }
     const frage = modal.querySelector<HTMLElement>('#frage')!;
     const stimme = modal.querySelector<HTMLElement>('#abschnitt-stimme')!;
+    const pendingVotes = new Map<string,HTMLElement>();
+    let dialogVersion = 0;
+    function setQuestion(negative: boolean) {
+      frage.textContent = negative ? 'Was hat dir gefehlt? (freiwillig)' : 'Fehler gefunden oder etwas unklar?';
+    }
     function openFeedback(key=path, label='Zur ganzen Seite', negative=false) {
-      if (modal.open) { if (negative) frage.textContent = 'Was hat dir gefehlt? (freiwillig)'; return; }
+      if (modal.open) return;
+      dialogVersion++;
       target = key;
       modal.querySelector('h2')!.textContent = label;
-      modal.querySelector('#frage')!.textContent = negative ? 'Was hat dir gefehlt? (freiwillig)' : 'Fehler gefunden oder etwas unklar?';
+      setQuestion(negative);
       modal.querySelector<HTMLAnchorElement>('#feedback-mail')!.href = 'mailto:kontakt@windkraft-nottuln.de?subject='+encodeURIComponent('Hinweis: https://windkraft-nottuln.de'+key);
       status.textContent = preview && negative ? 'Vorschau: Deine Stimme wurde nicht gesendet.' : '';
       // Abschnitte zeigen nur einen Knopf. Die Daumen stehen im Dialog.
       stimme.hidden = key === path;
       stimme.querySelector('.stimmen')?.remove();
-      if (key !== path) stimme.append(controls(key));
+      if (key !== path) {
+        // Beim erneuten Öffnen bleiben die Schalter bis zur Antwort gesperrt.
+        const group = pendingVotes.get(key) ?? controls(key);
+        stimme.append(group);
+        setQuestion(!!group.querySelector('[data-vote=runter][aria-pressed=true]'));
+      }
       form.hidden = false;
       form.reset();
       input.value = drafts.get(key) ?? '';
@@ -123,17 +134,28 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
         button.removeAttribute('aria-label');
         button.addEventListener('click', async () => {
           const zu = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.vote!;
+          const version = dialogVersion;
           votes.forEach(b => b.disabled = true);
+          pendingVotes.set(key,group);
           const error = await send({pfad:key,zu});
+          pendingVotes.delete(key);
           votes.forEach(b => b.disabled = false);
-          if (error && !preview) return message(error);
+          // Die Stimme gehört zum ursprünglichen Ziel, die Meldung nur zur passenden Ansicht.
+          const pageVote = key === path;
+          const active = pageVote ? version === dialogVersion && !modal.open : modal.open && stimme.contains(group);
+          if (error && !preview) {
+            if (active) message(error);
+            return;
+          }
           mark(zu);
           if (!preview) {
             try {
               if (zu) localStorage.setItem(storageKey,today()+':'+zu); else localStorage.removeItem(storageKey);
             } catch { /* Die Stimme wurde auch ohne Browserspeicher gezählt. */ }
           }
-          if (zu === 'runter') openFeedback(key,label,true);
+          if (!active) return;
+          if (!pageVote) setQuestion(zu === 'runter');
+          if (pageVote && zu === 'runter') openFeedback(path,undefined,true);
           else message(error || (zu ? 'Danke für deine Rückmeldung!' : 'Stimme zurückgenommen.'));
         });
       });

@@ -107,7 +107,7 @@ function issue(date:string, entries:Entry[]) {
 export const updates = [
   ...issue('2026-12-21', [
     { id:'amortisation', kind:'Korrektur', title:'Wann hat ein Windrad die Energie für seinen Bau wieder erzeugt?',
-      text:'Auf der Quellenseite standen 2,5 bis 4,5 Monate. Die Ökobilanz im Auftrag des Umweltbundesamts nennt für Windräder an Land 2,5 und 3,2 Monate im Vergleich mit dem deutschen Strommix. Mit dem dänischen Strommix sind es 5,9 und 7,6 Monate.',
+      text:'Auf der Quellenseite hatte ich pauschal 2,5 bis 4,5 Monate angegeben. Diese Spanne stimmt für den Vergleich mit dem deutschen Strommix von 2015. Die 4,5 Monate beziehen sich aber auf ein Windrad auf See. Für die beiden Standorte an Land nennt die Studie 2,5 und 3,2 Monate. Mit dem dänischen Strommix von 2015 sind es an Land 5,9 und 7,6 Monate.',
       href:'/#amortisation', action:'Die Rechnung und ihre Annahmen', source:'https://www.umweltbundesamt.de/system/files/medien/5750/publikationen/2021-05-06_cc_35-2021_oekobilanzen_windenergie_photovoltaik.pdf#page=307', cite:'Umweltbundesamt, Climate Change 35/2021, Tabelle 97 (PDF-S. 307)' },
     { id:'angebot-nrw', kind:'Recht', title:'Wann ist ein Beteiligungsangebot Pflicht?',
       text:'§ 6 EEG lässt dem Betreiber die Wahl. Das Bürgerenergiegesetz NRW kann ihn zu einem Angebot verpflichten. Warum daraus nicht zweimal 0,2 Cent je Kilowattstunde werden.',
