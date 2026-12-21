@@ -1,0 +1,14 @@
+---
+import { sources } from '../../data/updates';
+import CheckGraphic from '../CheckGraphic.astro';
+---
+<p class="lead" data-no-terms>„Auch 90 Prozent der Gewerbesteuer würden die Stadtwerke Münster in Nottuln zahlen.“ Das schreiben die <a href={sources.project}>Stadtwerke auf ihrer Projektseite</a> für den Windpark Stockum. Steht das so im Gesetz?</p>
+<p>Im <a href={sources.tax}>§ 29 des Gewerbesteuergesetzes</a> kommen tatsächlich neun Zehntel vor. <strong>Sie beziehen sich aber auf einen Zwischenschritt der Rechnung, nicht auf die Steuer, die am Ende gezahlt wird.</strong></p>
+<h2>Vom Messbetrag zur Steuer</h2>
+<p>Hat ein Betrieb Standorte in mehreren Gemeinden, teilt das Finanzamt zunächst den sogenannten Messbetrag auf. Bei Betrieben, die ausschließlich die im Gesetz genannten Wind- und Solaranlagen betreiben, zählt dabei zu neun Zehnteln, wo die Leistung installiert ist, und zu einem Zehntel, wo die Löhne gezahlt werden.</p>
+<p>Danach wendet jede Gemeinde <a href="https://www.gesetze-im-internet.de/gewstg/__16.html">ihren eigenen Hebesatz</a> an. Verschieb im Beispiel den Hebesatz von Gemeinde B und schau, was mit den 90 Prozent passiert:</p>
+<CheckGraphic id="gewerbesteuer" />
+<details class="calculation"><summary>Wie kommt der Anteil von 87,8 Prozent zustande?</summary><p>Der fiktive Betrieb fällt unter die Sonderregel und hat Betriebsstätten in A und B. Die gesamte installierte Leistung entfällt auf A, alle Arbeitslöhne auf B. A erhält deshalb 900 Euro des Messbetrags, B erhält 100 Euro. Bei einem Hebesatz von 400 Prozent werden daraus in A 3.600 Euro Steuer. Steigt der Hebesatz in B von 400 auf 500 Prozent, zahlt der Betrieb dort 500 statt 400 Euro. Auf A entfallen dann 3.600 von 4.100 Euro. Die Beträge und Hebesätze sind frei gewählt.</p></details>
+<h2>Haben die Stadtwerke also unrecht?</h2>
+<p>Nicht unbedingt. Sie sprechen über ihr eigenes Projekt und behaupten nicht, das Gesetz garantiere den Anteil. Die 90 Prozent können zutreffen, etwa wenn eine eigene Gesellschaft ausschließlich den Windpark betreibt und ein Teil der Lohnsumme woanders anfällt. Die beteiligten Gemeinden dürfen sich mit dem Unternehmen auch <a href="https://www.gesetze-im-internet.de/gewstg/__33.html">auf eine andere Aufteilung einigen</a>.</p>
+<p>Was mir auf der Projektseite fehlt, ist der Betrag. 90 Prozent von wenig ist wenig, und ohne Gewinn fällt in der Regel keine Gewerbesteuer an. Ich würde die Stadtwerke fragen: <strong>Welche Gesellschaft zahlt die Steuer, und ab welchem Jahr rechnet sie damit?</strong></p>

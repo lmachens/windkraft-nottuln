@@ -48,7 +48,7 @@ Die Suche in der Vorschau am fertigen Build testen. Nach Änderungen neu bauen. 
 | Inhalt | Einstieg |
 |---|---|
 | Themenseiten und Karte | [Seiten](src/pages/), [Anlagenkarte](src/pages/anlagen/index.astro) |
-| Einzelne Aussagen, Ergebnisse und Quellen | [Debattenbeiträge](src/data/debatte.ts) |
+| Einzelne Aussagen, Ergebnisse und Quellen | [Kurzfassungen](src/data/debatte.ts), [Artikeltexte](src/components/checks/) |
 | Lange Faktenchecks | [MDX-Dossiers](src/content/faktenchecks/), [Layout](src/layouts/FaktencheckLayout.astro) |
 | Begriffe und Grafiken | [ABC](src/data/begriffe.ts), [Faktenchecks](src/data/grafiken.ts), [Dossiers](src/data/dossierGrafiken.ts) |
 | Gemeinsame Darstellung | [Layouts](src/layouts/), [Komponenten](src/components/), [Stile](src/styles/) |

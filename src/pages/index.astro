@@ -44,18 +44,17 @@ const schema={'@context':'https://schema.org','@type':'WebSite',name:'Windkraft 
     <a href="#fledermausschutz">Fledermausschutz</a>
     <a href="#pfas">PFAS und Gesundheit</a>
     <a href="#braunkohle">Wind und Braunkohle</a>
-    <a href="#debatte">Faktenchecks</a>
+    <a href="#einnahmen">Geld für Nottuln</a>
   </nav>
-  <Lesefassung />
   <section class="wrap debate" aria-labelledby="debatte">
-    <div class="section-title"><h2 id="debatte">Aussagen aus Nottuln im Faktencheck</h2><a href="/faktenchecks/">Alle Faktenchecks</a></div>
+    <div class="section-title"><h2 id="debatte">Aussagen im Faktencheck</h2><a href="/faktenchecks/">Alle {debatte.length} Faktenchecks</a></div>
     <div class="debate-list">
       {debatte.slice(0,3).map(check => <a href={checkUrl(check.id)}>
-        <div><small>{check.medium}</small><h3>{check.question}</h3></div>
-        <p><strong>{check.finding}</strong>{check.answer}</p>
+        <small>{check.medium}</small><h3>{check.question}</h3><p>{check.finding}</p>
       </a>)}
     </div>
   </section>
+  <Lesefassung />
   <section class="wrap deep-reads" id="dossiers">
     <div class="section-title"><h2>Ausführlich geprüft</h2><a href="/faktenchecks/#dossiers">Alle Dossiers</a></div>
     <div class="local-reads">

@@ -1,0 +1,29 @@
+---
+import { sources } from '../../data/updates';
+import MuensterVergleich from '../MuensterVergleich.astro';
+interface Props { check: { origin: string; finding: string; answer: string; reference: string; original?: string } }
+const { check } = Astro.props;
+---
+<p class="lead" data-no-terms>{check.origin}</p>
+<p>Als ich das gelesen habe, habe ich mich gefragt: <strong>Wann hat Münster diese Flächen eigentlich gefunden?</strong></p>
+<p>Die Antwort steht auf <a href={sources.muensterIfm+'#page=69'}>Seite 69 des Münsteraner Flächenkonzepts von 2024</a>. Dort findest du alle fünf Bereiche, die die Verwaltung jetzt vorschlägt. Damals hielt die Stadt dort bis zu zehn Windräder für möglich.</p>
+<p>Damit könnte ich diesen Faktencheck eigentlich beenden. Aber dann würde ich eine andere Frage offenlassen: Wenn die Flächen schon 2024 bekannt waren, warum sprachen die Stadtwerke 2025 von einem nahezu ausgeschöpften Potenzial?</p>
+<h2 id="ratsbeschluss">Zwei Seiten im selben Protokoll</h2>
+<p>Am 11. September 2024 beschloss der Rat der Stadt Münster sein Flächenkonzept. Auf <a href={sources.muensterRat+'#page=26'}>Seite 26 der Niederschrift, Punkt 5</a>, ist von wenigen realistischen Möglichkeiten für weitere Windräder die Rede. Der entscheidende Zusatz lautet:</p>
+<blockquote data-no-terms>„innerhalb der bestehenden Windkonzentrationszonenplanung“</blockquote>
+<p>Das sind die Flächen, die die Stadt in ihrem Flächennutzungsplan schon für Windenergie ausgewiesen hatte. Wer dort bauen wollte, hatte laut Rat wenig Auswahl.</p>
+<p>Blätterst du <a href={sources.muensterRat+'#page=27'}>eine Seite weiter zu Punkt 5.3</a>, findest du den Auftrag, zusätzliche, zunächst als eingeschränkt geeignet bewertete Flächen genauer zu untersuchen. Und mit wem sollte die Verwaltung das tun?</p>
+<blockquote data-no-terms>„in Zusammenarbeit mit der Stadtwerke Münster GmbH und ggf. weiterer interessierter Unternehmen“</blockquote>
+<p>In den <a href={sources.muensterWn}>WN vom 8. November 2025 (WN+)</a> wird die Sprecherin der Stadtwerke mit den Worten zitiert, in Münster sei „das Flächenpotenzial für die Windenergie nahezu ausgeschöpft“. <strong>Für die bestehenden Zonen ist das nachvollziehbar. Bezogen auf das ganze Stadtgebiet ist mir das zu pauschal.</strong> Ob die Stadtwerke diese Unterscheidung gegenüber der Redaktion gemacht haben, weiß ich nicht. Im veröffentlichten Zitat fehlt sie.</p>
+<h2 id="vergleich">Welche Flächen blieben übrig?</h2>
+<p>Im <a href={check.original}>Beitrag der UBG vom 21. Dezember 2026</a> stimmt die Verteilung: drei mögliche Windräder in Handorf, je zwei in Nienberge und Wolbeck, eines in Hiltrup. Die UBG schreibt auch ausdrücklich, dass die Anlagen damit noch nicht genehmigt sind. Was mich an „Plötzlich ist wieder Platz für Windräder!“ stört, ist das Wort „plötzlich“.</p>
+<p>Der von der UBG verlinkte <a href={sources.muensterMsAktuell}>Artikel von ms-aktuell vom 18. Dezember</a> beschreibt die frühere, größere Auswahl. 2024 kam die Stadt auf bis zu <strong>16 Windräder in elf Bereichen</strong>. Davon entfielen zehn auf die fünf Bereiche, die heute noch zur Wahl stehen. In Nienberge und Wolbeck sieht die Verwaltung inzwischen jeweils ein Windrad weniger vor. So werden aus zehn möglichen Anlagen acht. Die übrigen sechs Bereiche möchte sie nicht weiterverfolgen.</p>
+<MuensterVergleich />
+<p>Was heißt „eingeschränkt geeignet“? Auf der <a href={sources.muensterPlan+'#page=7'}>Kanalinsel in Hiltrup</a> könnte ein Windrad die benachbarte Kläranlage mit Strom versorgen. Dort verlaufen aber auch wichtige Flugrouten von Fledermäusen. Die Stadt prüft deshalb auch eine Alternative südlich der Insel.</p>
+<p>Der Rat soll laut <a href={sources.muensterPlan+'#page=1'}>Vorlage vom 17. Dezember 2026</a> am 24. Februar 2027 entscheiden, welche Bereiche die Stadt weiterverfolgt. Das Konzept schafft <a href={sources.muensterConcept+'#page=2'}>kein Baurecht</a>. Die Verwaltung rechnet damit, dass in den nächsten Jahren <a href={sources.muensterPlan+'#page=8'}>ein Teil der acht Standorte</a> verwirklicht wird.</p>
+<h2>Hatte der frühere Stadtbaurat also recht?</h2>
+<p>Gerhard Joksch widersprach den Stadtwerken tatsächlich. Im <a href={sources.muensterJoksch}>zweiten von der UBG verlinkten Artikel (WN+, 13. November 2025)</a> verwies er auf zwei Gebiete im Regionalplan und darauf, dass größere Windräder ältere ersetzen könnten. Er vermutete auch, dass es schwierig sei, an die Grundstücke zu kommen.</p>
+<p>Dass Münster weitere Möglichkeiten hat, zeigt die neue Vorlage. Ob sich gerade die von Joksch genannten Flächen nutzen lassen, beantwortet sie nicht. Die fünf Bereiche auf der Karte stammen aus einer anderen Suche: Wo könnte die Stadt zusätzlich Baurecht schaffen?</p>
+<h2>Und was hat Nottuln damals geglaubt?</h2>
+<p>Die UBG fragt, ob die Gemeinde den Stadtwerken zu gutgläubig gefolgt sei. Der <a href={sources.project}>Vorbescheid des Kreises Coesfeld für Stockum</a> lag laut Stadtwerken bereits im Frühjahr 2025 vor, also vor dem WN-Artikel im November. Er war <a href="/stockum/">keine Baugenehmigung</a>. Was die Gemeinde vorher mit den Stadtwerken besprochen und wie kritisch sie nachgefragt hat, geht aus den beiden Artikeln nicht hervor.</p>
+<p>Die Forderung der UBG, die Möglichkeiten vor der eigenen Haustür offenzulegen, finde ich berechtigt. Ich würde die Stadtwerke deshalb fragen: <strong>Welche Flächen waren im November 2025 mit „nahezu ausgeschöpft“ gemeint? Und wie weit war damals die Prüfung der zusätzlichen Flächen?</strong></p>

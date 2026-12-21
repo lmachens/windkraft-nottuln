@@ -1,0 +1,105 @@
+---
+import { sources } from '../data/updates';
+
+// Positions on a schematic, not coordinates. IFM fig. 36 vs. V/0558/2026 p. 8 and annex 2 p. 20.
+const areas = [
+  { name: 'Rüschhaus I', x: 32, y: 35, old: 1, next: 1 },
+  { name: 'Rüschhaus II', x: 15, y: 30, old: 2, next: 1 },
+  { name: 'Alter Mühlenweg', x: 84, y: 54, old: 3, next: 3 },
+  { name: 'Alverskirchener Straße', x: 92, y: 69, old: 3, next: 2 },
+  { name: 'Kanalinsel', x: 54, y: 81, old: 1, next: 1 },
+  { name: 'Loevelingloh', x: 36, y: 71, old: 1, next: 0 },
+  { name: 'Vogelsangbusch', x: 83, y: 39, old: 1, next: 0 },
+  { name: 'Lütke Heide', x: 67, y: 48, old: 1, next: 0 },
+  { name: 'Havichhorster Mühle', x: 74, y: 25, old: 1, next: 0 },
+  { name: 'Hohe Ward / Waldfriedhof', x: 71, y: 81, old: 1, next: 0 },
+  { name: 'Heckkamp', x: 16, y: 47, old: 1, next: 0 },
+];
+const years = [{key:'old',label:'Konzept 2024'}, {key:'next',label:'Vorschlag 2026'}] as const;
+const totals = years.map(({key}) => areas.reduce((sum, area) => sum + area[key], 0));
+---
+<figure class="places" data-no-terms>
+  <figcaption>Wie viele Windräder kämen je Bereich infrage?</figcaption>
+  <div class="switch" role="group" aria-label="Planungsstand" hidden>
+    {years.map(({label,key}) => <button type="button" data-year={key} aria-pressed={key==='next'}>{label}</button>)}
+  </div>
+  <div class="compare">
+    <div class="visual" hidden>
+      <div class="map" role="group" aria-label="Prüfbereiche in Münster, schematisch, Norden oben">
+        <svg viewBox="0 0 300 360" aria-hidden="true">
+          <path d="M127 5L158 21 180 19 200 44 221 30 232 58 266 86 260 107 278 125 270 152 283 186 277 214 299 246 278 263 249 254 234 293 215 302 194 289 176 311 148 303 131 355 96 337 84 310 66 284 47 280 26 244 9 228 17 197 1 190 31 144 25 99 53 89 47 63 81 53 96 25 119 28Z"/>
+        </svg>
+        <span class="centre">Münster</span>
+        {areas.map(a => <button type="button" style={`left:${a.x}%;top:${a.y}%`} data-old={a.old} data-next={a.next} aria-label={`${a.name}: 2024 bis zu ${a.old}, 2026 ${a.next ? 'bis zu '+a.next : 'nicht empfohlen'}`}><span>{a.next || '×'}</span></button>)}
+      </div>
+      <output aria-live="polite"></output>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Prüfbereich</th><th scope="col">2024</th><th scope="col">2026</th></tr></thead>
+      <tbody>{areas.map(a => <tr><th scope="row">{a.name}</th><td>{a.old}</td><td>{a.next || <span aria-label="nicht empfohlen">×</span>}</td></tr>)}</tbody>
+      <tfoot><tr><th scope="row">Höchstens</th>{totals.map(n=><td>{n}</td>)}</tr></tfoot>
+    </table>
+  </div>
+  <small>× = nicht zur weiteren Prüfung empfohlen. Die Zahlen sind Obergrenzen, keine Bauzusagen. Die Skizze zeigt die Lage der elf Prüfbereiche, keine Maststandorte. Die beiden gesondert untersuchten Flächen an der A1 zählen nicht dazu.</small>
+  <small>Originale: <a href={sources.muensterIfm+'#page=69'}>Karte 2024</a>, <a href={sources.muensterKarte}>Karte 2026</a> und <a href={sources.muensterPlan+'#page=8'}>Empfehlung der Verwaltung, S. 8</a> (PDF).</small>
+</figure>
+<script>
+  const figure = document.querySelector<HTMLElement>('.places');
+  if (figure) {
+    const root = figure;
+    const years = root.querySelectorAll<HTMLButtonElement>('[data-year]');
+    const marks = root.querySelectorAll<HTMLButtonElement>('.map button');
+    const rows = root.querySelectorAll('tbody tr');
+    const info = root.querySelector('output')!;
+    function select(i: number) {
+      rows.forEach((row,j) => row.classList.toggle('picked',i===j));
+      marks.forEach((mark,j) => mark.setAttribute('aria-pressed',String(i===j)));
+      info.textContent = marks[i].getAttribute('aria-label');
+    }
+    function show(year: string) {
+      root.dataset.view = year;
+      years.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.year===year)));
+      marks.forEach(mark => {
+        const value = mark.dataset[year];
+        mark.querySelector('span')!.textContent = value==='0' ? '×' : value!;
+        mark.classList.toggle('omitted',value==='0');
+        mark.setAttribute('aria-pressed','false');
+      });
+      rows.forEach(r => r.classList.remove('picked'));
+      const count = Array.from(marks).filter(m => !m.classList.contains('omitted')).length;
+      const total = root.querySelectorAll('tfoot td')[year==='next' ? 1 : 0].textContent;
+      info.textContent = `${count} Bereiche für bis zu ${total} Windräder. Wähle einen Punkt für den Vergleich.`;
+    }
+    years.forEach(b => b.addEventListener('click', () => show(b.dataset.year!)));
+    marks.forEach((mark,i) => {
+      for (const event of ['focus','click','pointerenter']) mark.addEventListener(event, () => select(i));
+      rows[i].addEventListener('pointerenter', () => select(i));
+    });
+    show('next');
+    root.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden=false);
+  }
+</script>
+<style>
+  .places{--mark:#00835a;margin-block:1.75rem;border-block:1px solid var(--color-border);padding-block:1rem;font-size:1rem;line-height:1.35}
+  @media(prefers-color-scheme:dark){.places{--mark:#00ab7c}}
+  figcaption{font-size:1.15rem;font-weight:700;color:var(--color-primary-dark)}
+  .switch:not([hidden]){display:flex;gap:.3rem;margin:1rem auto 0;background:var(--color-primary-light);border-radius:.7rem;padding:.25rem;max-width:24rem}
+  button{color:var(--color-primary-dark);cursor:pointer;border:none;background:transparent;min-height:44px}
+  .switch button{flex:1;border-radius:.5rem;font-weight:600;line-height:1.2;padding:.3rem}
+  .switch [aria-pressed=true]{background:var(--color-white);box-shadow:inset 0 0 0 2px var(--mark)}
+  .compare{display:flex;align-items:center;gap:1rem;margin-block:1rem}
+  .visual{width:45%}.map{position:relative;max-width:330px;aspect-ratio:5/6;margin:auto}
+  svg{display:block;width:100%;fill:var(--color-primary-light);stroke:var(--color-border);stroke-width:1.6}
+  .centre,.map button{position:absolute;transform:translate(-50%,-50%)}.centre{top:54%;left:46%;font:1.1rem var(--font-display)}
+  .map button{width:44px;display:grid;place-items:center;border-radius:50%}
+  .map button span{display:grid;place-items:center;border:3px solid var(--mark);border-radius:50%;width:32px;height:32px;background:var(--color-white);font-weight:700}
+  .map .omitted span{border:1px dashed var(--color-text-muted);color:var(--color-text-muted);font-weight:400}
+  .map [aria-pressed=true] span{box-shadow:0 0 0 3px var(--color-white),0 0 0 5px var(--color-primary-dark)}
+  output{display:block;text-align:center;min-height:4.1em;font-weight:600;text-wrap:balance}
+  table{flex:1;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--color-border);padding:.38rem .25rem;text-align:center}th:first-child{text-align:left;overflow-wrap:anywhere}tbody th{font-weight:400}tfoot{font-weight:700}
+  [data-view=old] tr>:nth-child(2),[data-view=next] tr>:nth-child(3){background:var(--color-primary-light);font-weight:700}
+  .picked th{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+  small{display:block;margin-top:.65rem}
+  @media(max-width:700px){.compare{display:block}.visual,table{width:100%}.map{max-width:280px}th,td{padding-block:.3rem}}
+  @media print{.places .visual,.places .switch{display:none}.places{break-inside:avoid}}
+</style>

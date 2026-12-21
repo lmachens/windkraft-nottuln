@@ -34,7 +34,6 @@ const sorted = entries.sort((a, b) => dateOf(b).getTime() - dateOf(a).getTime())
         {hasGraphic(check.id) && <Fragment> · <a href={checkUrl(check.id)+'#grafik'} aria-label={'Zur Grafik: '+check.question}>Zur Grafik</a></Fragment>}
       </section>)}
       <p class="note">Hast du eine weitere Aussage entdeckt? <a href="mailto:kontakt@windkraft-nottuln.de?subject=Hinweis%20zum%20Faktencheck">Schick mir die Fundstelle</a>, möglichst mit Datum und dem ursprünglichen Wortlaut. Bitte lass private Kontaktdaten anderer Personen weg.</p>
-      <p class="stamp">Kurzchecks vom {edition}</p>
     </div>
     <section id="plakate">
       <h2>Was lässt sich an einem Plakat prüfen?</h2>

@@ -1,16 +1,17 @@
 ---
 import Default from '../../../layouts/Default.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import CheckGraphic from '../../../components/CheckGraphic.astro';
-import StockumTimeline from '../../../components/StockumTimeline.astro';
-import { hasGraphic } from '../../../data/grafiken';
 import { debatte, checkUrl } from '../../../data/debatte';
-import { formatDate, sources } from '../../../data/updates';
+import { formatDate } from '../../../data/updates';
 
 export function getStaticPaths() {
   return debatte.map(check => ({ params: {id: check.id}, props: {check} }));
 }
+// The article text lives in one component per check, named after its ID.
+const bodies = import.meta.glob('../../../components/checks/*.astro', {eager:true}) as Record<string, {default: any}>;
 const { check } = Astro.props;
+const Body = bodies[`../../../components/checks/${check.id}.astro`]?.default;
+if (!Body) throw new Error('Text zum Faktencheck fehlt: '+check.id);
 const url = checkUrl(check.id);
 const preview = new URL(`/og/checks/${check.id}.png`, Astro.site).href;
 ---
@@ -19,35 +20,7 @@ const preview = new URL(`/og/checks/${check.id}.png`, Astro.site).href;
   <article class="reader single">
     <p class="stamp">{check.medium} · Geprüft am <time datetime={check.reviewed}>{formatDate(check.reviewed)}</time> von Leon Machens</p>
     <h1>{check.question}</h1>
-    <p class="note"><strong>{check.finding}.</strong> {check.answer}</p>
-    <h2>Was wurde gesagt?</h2>
-    <p data-no-terms>{check.origin}</p>
-    <p class="stamp">Fundstelle: {'original' in check ? <a href={check.original}>{check.reference}</a> : check.reference}</p>
-    {check.id==='autarkie' && 'takeaway' in check && <div id="grafik">
-      <h2>Warum kann trotz Überschuss Strom fehlen?</h2>
-      <p>Ein fiktiver Ort braucht jede Stunde 4 Megawattstunden (MWh) Strom. In vier Stunden erzeugen seine Windräder 20 MWh. Das sind 125 Prozent des Bedarfs. Ohne Speicher kann der Ort mit dem Überschuss aus der zweiten Stunde die Lücke in der vierten nicht schließen.</p>
-      <CheckGraphic id="stunden" />
-      <details class="calculation">
-        <summary>{check.hinge}</summary>
-        <p>{check.explanation}</p>
-        <CheckGraphic id="autarkie" />
-        <p>{check.takeaway}</p>
-      </details>
-    </div>}
-    {check.id==='autarkie' && <>
-      <h2 id="stromquoten">Was hat sich in der neueren WN-Grafik geändert?</h2>
-      <p>Die <a href={sources.stromgrafik}>Grafik vom 7. November 2026, Seite 24, geteilt von Gegenwind Nottuln</a> zeigt für 2025 einen neuen Höchstwert: 983,5 Millionen Kilowattstunden Ökostrom geteilt durch 751,3 Millionen Kilowattstunden Verbrauch ergeben <strong>130,9 Prozent für den Kreis</strong>. Gegenwind weist zu Recht darauf hin, dass die Quote allein weder Kosten noch Eingriffe in die Landschaft beziffert.</p>
-      <p>Auch für 2024 stehen jetzt andere Zahlen in der Zeitung. Der Verbrauch ist mit 764,9 Millionen Kilowattstunden gleich geblieben. Beim Ökostrom stehen dort 955,4 statt 957,2 Millionen Kilowattstunden. Das ergibt 124,9 statt 125,1 Prozent.</p>
-      <p>Für 2023 nennt die neuere Grafik 922,5 statt 934,9 Millionen Kilowattstunden Ökostrom. Warum die WN für dieselben Jahre andere Mengen ausweisen, geht aus den beiden Grafiken nicht hervor. Der Vergleich mit dem Kreis oben verwendet die Ausgabe vom Oktober 2025.</p>
-    </>}
-    {check.id!=='autarkie' && <>
-      <h2>{check.hinge}</h2>
-      {check.id==='sieben-anlagen' && <StockumTimeline />}
-      {hasGraphic(check.id) && <CheckGraphic id={check.id} />}
-      <p>{check.explanation}</p>
-    </>}
-    {check.id==='gewerbesteuer' && <details class="calculation"><summary>Wie kommt der Anteil von 87,8 Prozent zustande?</summary><p>Der fiktive Betrieb fällt unter die Sonderregel und hat Betriebsstätten in A und B. Die gesamte installierte Leistung entfällt auf A, alle Arbeitslöhne auf B. A erhält deshalb 900 Euro des Messbetrags, B erhält 100 Euro. Bei einem Hebesatz von 400 Prozent werden daraus in A 3.600 Euro Steuer. Steigt der Hebesatz in B von 400 auf 500 Prozent, zahlt der Betrieb dort 500 statt 400 Euro. Auf A entfallen dann 3.600 von 4.100 Euro. Die Beträge und Hebesätze sind frei gewählt.</p></details>}
-    {check.id!=='autarkie' && 'takeaway' in check && <p>{check.takeaway}</p>}
+    <Body check={check} />
     <h2>Zum Nachprüfen</h2>
     <ul>{check.proof.map(([href,label]) => <li><a href={href}>{label}</a></li>)}</ul>
     <p>Weiterlesen: <a href={check.more[0]}>{check.more[1]}</a></p>
@@ -82,11 +55,11 @@ const preview = new URL(`/og/checks/${check.id}.png`, Astro.site).href;
   }
 </script>
 <style>
-  .calculation{margin:1rem 0;border-block:1px solid var(--color-border)}
-  .calculation > summary{padding:.8rem 0;font-weight:600;color:var(--color-primary);line-height:1.35}
+  .single :global(.calculation){margin:1rem 0;border-block:1px solid var(--color-border)}
+  .single :global(.calculation > summary){padding:.8rem 0;font-weight:600;color:var(--color-primary);line-height:1.35}
   .single h1{font-size:clamp(1.95rem,4vw,3.15rem);text-wrap:pretty}
-  .single h2{margin-top:1.75rem;font-size:clamp(1.55rem,2.4vw,2rem)}
-  .note strong{display:block;color:var(--color-primary-dark);margin-bottom:.25rem;font-size:1.15em}
+  .single :global(h2){margin-top:1.75rem;font-size:clamp(1.55rem,2.4vw,2rem)}
+  .single :global(.note strong){display:block;color:var(--color-primary-dark);margin-bottom:.25rem;font-size:1.15em}
   .single nav{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.4rem;border-top:1px solid var(--color-border);padding-top:1.35rem;margin-top:1.75rem}
   .single nav :global(button){background:var(--ink);color:white;border:2px solid var(--color-primary);border-radius:.5rem;padding:.45rem 1rem;font-weight:600}
   .single nav :global(button:hover){text-decoration:underline;text-underline-offset:.2em}
