@@ -7,7 +7,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-7a2.5 2.5 0 0 1 3 3l-1 4h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"/></svg>
       <span>{text}</span>
     </button>)}
-    <button type="button" data-hint aria-haspopup="dialog" title="Fehler gefunden? Hinweis zu diesem Abschnitt geben" aria-label="Hinweis zu diesem Abschnitt geben">
+    <button type="button" data-hint aria-haspopup="dialog" title="Rückmeldung zu diesem Abschnitt geben" aria-label="Rückmeldung zu diesem Abschnitt geben">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM12 7v4M12 14h.01"/></svg>
     </button>
   </span>
@@ -21,6 +21,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
 <dialog id="rueckmeldung" aria-labelledby="feedback-title" data-pagefind-ignore>
   <button type="button" id="schliessen" aria-label="Schließen">×</button>
   <h2 id="feedback-title"></h2>
+  <div id="abschnitt-stimme" class="feedback-row" hidden><strong>War das hilfreich?</strong></div>
   <form method="dialog">
     <label><span id="frage"></span><textarea name="text" rows="4" required minlength="3" maxlength="4000"></textarea></label>
     <label>E-Mail für Rückfragen (freiwillig)<input type="email" autocomplete="email" name="email" maxlength="254" /></label>
@@ -48,6 +49,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
     let timer: number;
     function message(text:string) {
       clearTimeout(timer);
+      if (modal.open) { status.textContent = text; return; }
       toast.textContent = text;
       timer = window.setTimeout(()=>toast.textContent='',4500);
     }
@@ -64,13 +66,19 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
       } catch { /* Bei Netzfehlern den Text im Formular lassen. */ }
       return 'Der Eingang konnte nicht bestätigt werden. Du kannst mir auch eine E-Mail schreiben.';
     }
+    const frage = modal.querySelector<HTMLElement>('#frage')!;
+    const stimme = modal.querySelector<HTMLElement>('#abschnitt-stimme')!;
     function openFeedback(key=path, label='Zur ganzen Seite', negative=false) {
-      if (modal.open) return;
+      if (modal.open) { if (negative) frage.textContent = 'Was hat dir gefehlt? (freiwillig)'; return; }
       target = key;
       modal.querySelector('h2')!.textContent = label;
       modal.querySelector('#frage')!.textContent = negative ? 'Was hat dir gefehlt? (freiwillig)' : 'Fehler gefunden oder etwas unklar?';
       modal.querySelector<HTMLAnchorElement>('#feedback-mail')!.href = 'mailto:kontakt@windkraft-nottuln.de?subject='+encodeURIComponent('Hinweis: https://windkraft-nottuln.de'+key);
       status.textContent = preview && negative ? 'Vorschau: Deine Stimme wurde nicht gesendet.' : '';
+      // Abschnitte zeigen nur einen Knopf. Die Daumen stehen im Dialog.
+      stimme.hidden = key === path;
+      stimme.querySelector('.stimmen')?.remove();
+      if (key !== path) stimme.append(controls(key));
       form.hidden = false;
       form.reset();
       input.value = drafts.get(key) ?? '';
@@ -98,7 +106,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
       const hint = group.querySelector<HTMLButtonElement>('[data-hint]')!;
       if (label) {
         group.classList.add('abschnitt-tools');
-        group.querySelectorAll('button > span').forEach(el => el.remove());
+        group.querySelectorAll('[data-vote]').forEach(el => el.remove());
         hint.addEventListener('click',()=>openFeedback(key,label));
       } else hint.remove();
       const votes = group.querySelectorAll<HTMLButtonElement>('[data-vote]');
@@ -112,8 +120,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
         if (date === today()) mark(vote); else if (date) localStorage.removeItem(storageKey);
       } catch { /* Ohne Browserspeicher weiter. */ }
       votes.forEach(button => {
-        if (label) button.setAttribute('aria-label', button.title+': '+label);
-        else button.removeAttribute('aria-label');
+        button.removeAttribute('aria-label');
         button.addEventListener('click', async () => {
           const zu = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.vote!;
           votes.forEach(b => b.disabled = true);
@@ -137,7 +144,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
     footer.hidden = false;
     document.querySelectorAll<HTMLElement>('main [data-abschnitt]').forEach(heading=>{
       const label = heading.textContent!.trim();
-      // Die Namen der drei Bedienelemente gehören nicht zum vorgelesenen Titel.
+      // Der Name des Bedienelements gehört nicht zum vorgelesenen Titel.
       if (!heading.hasAttribute('aria-label') && !heading.hasAttribute('aria-labelledby')) heading.setAttribute('aria-label', label);
       heading.append(controls(path+'#'+heading.dataset.abschnitt, label));
     });
@@ -162,6 +169,8 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
   #stimmstatus:not(:empty){position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);z-index:2000;width:max-content;max-width:90vw;background:var(--color-primary-dark);color:var(--color-white);padding:.6rem 1rem;border-radius:.7rem;box-shadow:var(--shadow-md);pointer-events:none}
   #rueckmeldung{margin:auto;padding:clamp(1rem,4vw,2rem);border:1px solid var(--color-border);border-radius:1rem;background:var(--color-white);color:var(--color-text);width:min(31rem,100% - 1.5rem);max-height:90dvh;overflow:auto;line-height:1.45}
   #rueckmeldung::backdrop{background:#062333a8}
+  #rueckmeldung #abschnitt-stimme{margin-top:1rem}
+  #rueckmeldung .stimmen button{min-height:40px;padding:.35rem .9rem}
   #rueckmeldung h2{font-size:1.5rem;margin-right:2rem;overflow-wrap:anywhere}
   #rueckmeldung #schliessen{position:absolute;top:.5rem;right:.5rem;font-size:1.45rem;padding:.2rem;width:44px}
   #rueckmeldung :is(label:not([hidden]),small){display:block;margin-block:1rem}

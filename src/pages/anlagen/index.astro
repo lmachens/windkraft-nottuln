@@ -108,7 +108,7 @@ const clientData = {
 };
 
 const meta = {
-  title: 'Windkraftanlagen bei Nottuln – Karte und Tabelle (Stand 16.12.2026)',
+  title: 'Windkraftanlagen bei Nottuln | Karte und Tabelle (Stand 16.12.2026)',
   description: `${gesamt} im Marktstammdatenregister erfasste Windenergieeinheiten im 8-km-Radius um Nottuln als Karte und Tabelle, mit Verfahrensstand zu Buxtrup, Stockum und Darup. Registerabruf 16.12.2026.`,
   ogDescription: 'Karte und Tabelle der Windkraftanlagen im Umkreis von Nottuln mit Registerstatus und Verfahrensstand, Stand 16.12.2026.',
 };
@@ -295,11 +295,11 @@ const meta = {
                         <div class="stat-card__label">Registerplanung ({planung.length} Anlagen)</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-card__number">{range(betrieb)[0]}–{range(betrieb)[1]} m</div>
+                        <div class="stat-card__number">{range(betrieb)[0]} bis {range(betrieb)[1]} m</div>
                         <div class="stat-card__label">Höhe Bestand (rechnerisch)</div>
                     </div>
                     <div class="stat-card stat-card--accent">
-                        <div class="stat-card__number">{range(planung)[0]}–{range(planung)[1]} m</div>
+                        <div class="stat-card__number">{range(planung)[0]} bis {range(planung)[1]} m</div>
                         <div class="stat-card__label">Höhe Registerplanung (rechnerisch)</div>
                     </div>
                 </div>
@@ -761,7 +761,7 @@ const meta = {
             const p = feature.properties;
             layer.bindPopup(
                 '<strong>Windenergiebereich (Regionalplan)</strong><br>' +
-                p.name + ' — ' + p.size_ha + ' ha' +
+                p.name + ', ' + p.size_ha + ' ha' +
                 '<br><span style="font-size: 0.85em; color: var(--color-text-muted);">Regionalplan 2025. Verfahrensstand und Ausnahmen sind gesondert zu prüfen.</span>'
             );
             // Label im Polygon-Zentrum

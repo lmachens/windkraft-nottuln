@@ -1,6 +1,6 @@
 // Alias for /sitemap-index.xml at the historical /sitemap.xml path.
 // @astrojs/sitemap generates /sitemap-index.xml + /sitemap-0.xml; many
-// crawlers (and our old links) point at /sitemap.xml — this endpoint
+// crawlers (and our old links) point at /sitemap.xml - this endpoint
 // emits a sitemapindex pointing at the same /sitemap-0.xml so both URLs
 // stay valid.
 

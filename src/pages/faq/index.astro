@@ -190,11 +190,11 @@ const groups: Group[] = [
           <p><strong>Weitere Schutzmaßnahmen:</strong> Abschnitt 2 der Anlage nennt unter anderem die Abschaltung bei landwirtschaftlichen Bewirtschaftungsereignissen wie Mahd (wirksam insbesondere für Rotmilan, Schwarzmilan, Rohrweihe, Schreiadler und Weißstorch), attraktive Ausweichnahrungsflächen, weniger attraktive Flächen am Mastfuß und die Wahl des Standorts. Das Antikollisionssystem kommt dort „derzeit nur für den Rotmilan“ in Frage.</p>
           <p><strong>Was ist in Buxtrup vorgesehen?</strong> Der <a href="${sources.buxtrupWildlife}">Umweltbericht zum Planentwurf (S. 57 und 58, PDF)</a> nennt für den Rotmilan unter anderem Abschaltungen bei Feldarbeiten, als Alternativen eine Abschaltung vom 15. Juni bis 31. Juli oder ein Antikollisionssystem. Das sind Vorschläge, keine bereits verfügten Auflagen.</p>
           <p><strong>Todesursachen:</strong> Von 624 untersuchten Todesfällen bei voll flugfähigen Rotmilanen ordnete ein Forschungsteam 24 Windrädern zu. <a href="/forschung/#rotmilan-todesursachen">Der Vergleich schließt auch unsichere Zuordnungen ein.</a> Das Projekt LIFE EUROKITE wertet Sender von Rotmilanen aus. Das Projekt nennt unter anderem 195 Vergiftungen und 54 illegale Abschüsse (September 2024). Es nennt auch 506 Senderausfälle. Ein ausgefallener Sender ist keine Todesursache. Für Kollisionen mit Windrädern finde ich in dieser Übersicht keinen eigenen Anteil. Die Fälle lassen sich nicht auf alle Rotmilane in Deutschland hochrechnen.</p>
-          <p><strong>Bauhöhe:</strong> Die Vogelwarte berichtet zu Skrabal et al. (2025) über ein niedrigeres Kollisionsrisiko bei größerem Abstand der Rotorunterkante zum Boden, aber ein höheres bei größerem Rotordurchmesser. Die Gesamthöhe allein reicht also nicht zur Beurteilung. <a href="/forschung/#technik">Was die Senderdaten zeigen</a>.</p>
+          <p><strong>Bauhöhe:</strong> Der Schweizerische Nationalfonds berichtet zu Skrabal et al. (2025) über ein niedrigeres Kollisionsrisiko bei größerem Abstand der Rotorunterkante zum Boden, aber ein höheres bei größerem Rotordurchmesser. Die Gesamthöhe allein reicht also nicht zur Beurteilung. <a href="/forschung/#technik">Was die Senderdaten zeigen</a>.</p>
           <p><strong>Grenze:</strong> Die Entfernungen beziehen sich auf Brutplätze, nicht auf den Abstand zu einer Siedlung.</p>`,
         sources: [
           ['BNatSchG, Anlage 1 zu § 45b', 'https://www.gesetze-im-internet.de/bnatschg_2009/anlage_1.html'],
-          ['Skrabal et al. 2025 (Vogelwarte-Meldung)', 'https://www.presseportal.ch/de/pm/100002863/100936241'],
+          ['Skrabal et al. 2025 (Pressemitteilung des Schweizerischen Nationalfonds)', 'https://www.presseportal.ch/de/pm/100002863/100936241'],
           ['LIFE EUROKITE', 'https://www.life-eurokite.eu/en/our-birds/numbers-facts.html'],
         ],
       },
@@ -352,7 +352,7 @@ const groups: Group[] = [
         short:
           'Windräder laufen nur bei passendem Wind, werden aber auch aus anderen Gründen abgeschaltet: Wartung, Schattenwurf, Fledermaus- und Vogelschutz, Eis oder Netzengpässe.',
         body: `
-          <p><strong>Wind:</strong> Die Anlagen erzeugen nicht ständig ihre Nennleistung. Als Kennzahl dient die Zahl der Volllaststunden: die Stunden, in denen eine Anlage bei voller Leistung dieselbe Jahresmenge erzeugt hätte. Sie ist je nach Standort und Anlagentyp verschieden.</p>
+          <p><strong>Wind:</strong> Die Anlagen erzeugen nicht ständig ihre Nennleistung. Als Kennzahl dient die Zahl der Volllaststunden: die Stunden, in denen eine Anlage bei voller Leistung dieselbe Jahresmenge erzeugt hätte. Sie ist je nach Standort und Anlagentyp verschieden. Die <a href="${sources.lcoe.replace('#page=5','#page=17')}">Fraunhofer-ISE-Studie von 2024 (PDF-S. 17)</a> rechnet für Windräder an Land mit 1.800 Volllaststunden im Binnenland, 2.500 in Norddeutschland und 3.200 an windreichen Standorten nahe der Küste. Das sind Annahmen für Beispielstandorte, keine Messwerte für Nottuln.</p>
           <p><strong>Wie lange hat sich der Rotor gedreht?</strong> Ein Windrad mit sechs Megawatt Nennleistung liefert in 2.000 Stunden bei voller Leistung zwölf Millionen Kilowattstunden. Läuft es 4.000 Stunden mit halber Leistung, kommt dieselbe Menge zusammen. In beiden Fällen sind es 2.000 Volllaststunden. Wie lange es stillstand, verrät die Zahl also nicht. <a href="/anlagen/#rechenbeispiel">Mit anderen Werten rechnen</a></p>
           <p><strong>Netzengpässe:</strong> Wenn Leitungen überlastet wären, können Netzbetreiber Anlagen abregeln lassen. Dafür kann es einen <a href="#eeg-verguetung">finanziellen Ausgleich</a> geben. <a href="#redispatch-kosten">Was das 2025 gekostet hat</a></p>
           <p><strong>Netzausbau:</strong> Amprion meldet für Ultranet (Gleichstromverbindung NRW nach Baden-Württemberg) den ersten Energiefluss Anfang Dezember 2026, damit beginne die Inbetriebnahme. Bei SuedLink sollen zwei Erdkabel zusammen vier Gigawatt von Norden nach Süden übertragen. Das ist die geplante Leistung, keine Angabe zur tatsächlich transportierten Strommenge.</p>`,
@@ -556,9 +556,9 @@ const faqSchemaJson = JSON.stringify(faqSchema).replace(/</g, '\\u003c');
 
 const n = allItems.length;
 const meta = {
-  title: 'FAQ – Häufige Fragen zu Windkraft in Nottuln (Kreis Coesfeld)',
+  title: 'FAQ | Häufige Fragen zu Windkraft in Nottuln (Kreis Coesfeld)',
   description: `${n} Fragen zu Windkraft in Nottuln, kurz beantwortet und mit Primärquellen belegt: Gesundheit und Lärm, Artenschutz, Netze, Finanzen, Verfahren. Stand ${STAND}.`,
-  ogTitle: 'FAQ – Häufige Fragen zu Windkraft in Nottuln',
+  ogTitle: 'FAQ | Häufige Fragen zu Windkraft in Nottuln',
   ogDescription: `${n} Fragen und Antworten zu Windkraft mit Quellen, Grenzen der Aussage und Stand ${STAND}.`,
 };
 ---
@@ -571,7 +571,7 @@ const meta = {
 >
   <Fragment slot="head-extras">
     <meta name="keywords" content="Windkraft FAQ, Windenergie Fragen, Nottuln, Infraschall Windrad, Rotmilan Windkraft, Fledermäuse Windenergie, Immobilienwerte Windrad, EEG Vergütung" />
-    <meta name="twitter:title" content="FAQ – Windkraft Nottuln" />
+    <meta name="twitter:title" content="FAQ | Windkraft Nottuln" />
     <meta name="twitter:description" content={meta.ogDescription} />
     <script type="application/ld+json" set:html={faqSchemaJson} />
   </Fragment>
