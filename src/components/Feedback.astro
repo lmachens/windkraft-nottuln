@@ -22,11 +22,12 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
   <button type="button" id="schliessen" aria-label="Schließen">×</button>
   <h2 id="feedback-title"></h2>
   <div id="abschnitt-stimme" class="feedback-row" hidden><strong>War das hilfreich?</strong></div>
+  <p role="status" id="stimme-meldung"></p>
   <form method="dialog">
     <label><span id="frage"></span><textarea name="text" rows="4" required minlength="3" maxlength="4000"></textarea></label>
     <label>E-Mail für Rückfragen (freiwillig)<input type="email" autocomplete="email" name="email" maxlength="254" /></label>
     <label hidden>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-    <small>Dein Hinweis geht privat an mich. Die Übermittlung läuft über nottuln.blog. <a href="/datenschutz/#rueckmeldungen" target="_blank" rel="noopener">Datenschutz</a></small>
+    <small>Dein Hinweis geht privat an mich. Die Übermittlung läuft über nottuln.blog, der Text geht auch an meinen privaten Discord-Kanal. <a href="/datenschutz/#rueckmeldungen" target="_blank" rel="noopener">Datenschutz</a></small>
     <button type="submit">Hinweis senden</button>
   </form>
   <p role="status" id="hinweis-status"></p>
@@ -40,6 +41,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
     const submit = form.querySelector('button')!;
     const input = form.querySelector('textarea')!;
     const status = modal.querySelector<HTMLElement>('#hinweis-status')!;
+    const voteStatus = modal.querySelector<HTMLElement>('#stimme-meldung')!;
     const toast = document.querySelector<HTMLElement>('#stimmstatus')!;
     const template = document.querySelector<HTMLTemplateElement>('#feedback-tools')!;
     const path = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href).pathname;
@@ -49,7 +51,8 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
     let timer: number;
     function message(text:string) {
       clearTimeout(timer);
-      if (modal.open) { status.textContent = text; return; }
+      // Meldungen zur Stimme stehen bei den Daumen, nicht am Sendeknopf des Hinweises.
+      if (modal.open) { voteStatus.textContent = text; return; }
       toast.textContent = text;
       timer = window.setTimeout(()=>toast.textContent='',4500);
     }
@@ -71,16 +74,23 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
     const pendingVotes = new Map<string,HTMLElement>();
     let dialogVersion = 0;
     function setQuestion(negative: boolean) {
-      frage.textContent = negative ? 'Was hat dir gefehlt? (freiwillig)' : 'Fehler gefunden oder etwas unklar?';
+      frage.textContent = negative ? 'Was hat dir gefehlt?' : 'Fehler gefunden oder etwas unklar?';
+    }
+    function voteMessage(zu: string|null) {
+      if (preview) return 'Lokale Vorschau: Es wurde nichts gesendet.';
+      if (!zu) return 'Stimme zurückgenommen.';
+      return zu === 'runter' ? 'Danke, deine Stimme ist gezählt. Ein Hinweis dazu ist freiwillig.' : 'Danke für deine Rückmeldung!';
     }
     function openFeedback(key=path, label='Zur ganzen Seite', negative=false) {
       if (modal.open) return;
       dialogVersion++;
+      toast.textContent = '';
       target = key;
       modal.querySelector('h2')!.textContent = label;
       setQuestion(negative);
       modal.querySelector<HTMLAnchorElement>('#feedback-mail')!.href = 'mailto:kontakt@windkraft-nottuln.de?subject='+encodeURIComponent('Hinweis: https://windkraft-nottuln.de'+key);
-      status.textContent = preview && negative ? 'Vorschau: Deine Stimme wurde nicht gesendet.' : '';
+      status.textContent = '';
+      voteStatus.textContent = negative ? voteMessage('runter') : '';
       // Abschnitte zeigen nur einen Knopf. Die Daumen stehen im Dialog.
       stimme.hidden = key === path;
       stimme.querySelector('.stimmen')?.remove();
@@ -108,8 +118,10 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
       const error = await send({pfad,...Object.fromEntries(new FormData(form))});
       submit.disabled = false;
       if (!error) drafts.delete(pfad);
+      const result = error || 'Danke! Dein Hinweis ist angekommen.';
+      if (!modal.open) { message(result); return; }
       if (pfad !== target) return;
-      status.textContent = error || 'Danke! Dein Hinweis ist angekommen.';
+      status.textContent = result;
       if (!error) { form.reset(); form.hidden = true; }
     });
     function controls(key:string, label?:string) {
@@ -133,10 +145,13 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
       votes.forEach(button => {
         button.removeAttribute('aria-label');
         button.addEventListener('click', async () => {
+          const vorher = group.querySelector<HTMLElement>('[data-vote][aria-pressed=true]')?.dataset.vote ?? null;
           const zu = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.vote!;
           const version = dialogVersion;
           votes.forEach(b => b.disabled = true);
           pendingVotes.set(key,group);
+          // Sofort anzeigen, bei einem Fehler zurücksetzen.
+          mark(zu);
           const error = await send({pfad:key,zu});
           pendingVotes.delete(key);
           votes.forEach(b => b.disabled = false);
@@ -144,10 +159,10 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
           const pageVote = key === path;
           const active = pageVote ? version === dialogVersion && !modal.open : modal.open && stimme.contains(group);
           if (error && !preview) {
-            if (active) message(error);
+            mark(vorher);
+            if (active || !modal.open) message(error);
             return;
           }
-          mark(zu);
           if (!preview) {
             try {
               if (zu) localStorage.setItem(storageKey,today()+':'+zu); else localStorage.removeItem(storageKey);
@@ -156,7 +171,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
           if (!active) return;
           if (!pageVote) setQuestion(zu === 'runter');
           if (pageVote && zu === 'runter') openFeedback(path,undefined,true);
-          else message(error || (zu ? 'Danke für deine Rückmeldung!' : 'Stimme zurückgenommen.'));
+          else message(voteMessage(zu));
         });
       });
       return group;
@@ -179,8 +194,10 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
   .stimmen.abschnitt-tools{gap:.48rem;margin-inline-start:.55rem;white-space:nowrap;letter-spacing:normal}
   .stimmen button,#rueckmeldung button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:transparent;color:var(--color-text);border:1px solid var(--color-border);border-radius:99px;min-height:44px;padding:.5rem 1rem;font:600 1rem var(--font-body)}
   main .stimmen button{width:2.1rem;min-height:2.1rem;height:2.1rem;padding:0;color:var(--color-text-muted)}
-  .stimmen button:is(:hover,:focus-visible),#rueckmeldung button:hover{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-light)}
-  .stimmen button[aria-pressed=true],#rueckmeldung button[type=submit]{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-white)}
+  .stimmen button:focus-visible{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-light)}
+  /* Auf Touchgeräten bliebe der Hover-Zustand nach dem Tippen stehen und sähe wie eine Auswahl aus. */
+  @media (hover:hover){.stimmen button:hover,#rueckmeldung button:hover{border-color:var(--color-primary);color:var(--color-primary);background:var(--color-primary-light)}}
+  .stimmen button[aria-pressed=true],#rueckmeldung .stimmen button[aria-pressed=true],#rueckmeldung button[type=submit]{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-white)}
   .stimmen svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   main .abschnitt-tools svg{width:16px;height:16px}
   .stimmen [data-vote=runter] svg{transform:rotate(180deg)}
@@ -197,6 +214,7 @@ const thumbs = [['hoch','Hilfreich','Ja'],['runter','Nicht hilfreich','Nein']];
   #rueckmeldung #schliessen{position:absolute;top:.5rem;right:.5rem;font-size:1.45rem;padding:.2rem;width:44px}
   #rueckmeldung :is(label:not([hidden]),small){display:block;margin-block:1rem}
   #rueckmeldung :is(input,textarea){width:100%;padding:.55rem;border-radius:.4rem;border:1px solid var(--color-text-muted);font:inherit;color:inherit;background:var(--color-bg)}
+  #rueckmeldung button[type=submit]:disabled{opacity:.6;cursor:progress}
   #rueckmeldung [role=status]{display:block;margin-top:.4rem}
   @media print{.stimmen,#seitenfeedback,#rueckmeldung,#stimmstatus{display:none!important}}
 </style>
