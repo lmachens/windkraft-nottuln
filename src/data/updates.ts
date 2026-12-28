@@ -121,10 +121,10 @@ export const updates = [
   ...issue('2026-12-28', [
     { id:'hauswert-land', kind:'Forschung', title:'Alte Häuser und Häuser auf dem Land verlieren mehr',
       text:'Beim Hauswert stand auf der Seite für Anwohner bisher nur der Durchschnitt von bis zu 7,1 Prozent. Dieselbe Studie nennt auf dem Land und bei alten Häusern höhere Abschläge. Das steht jetzt dabei. Bei den Versuchen zu Infraschall und WLAN habe ich ergänzt, was sie nicht zeigen können.',
-      href:'/betroffenheit/#falschinformationen', action:'Die Zahlen zum Hauswert', source:sources.rwiPaper+'#page=20', cite:'Frondel und andere, Ruhr Economic Papers 791 (2019), S. 15' },
+      href:'/betroffenheit/#falschinformationen', action:'Die Zahlen zum Hauswert', source:sources.rwiPaper+'#page=20', cite:'RWI-Studie zu Windrädern und Hauspreisen, Frondel und andere (2019), S. 15' },
     { id:'falschinformationen', kind:'Einordnung', title:'Wenn Falschinformationen Angst machen',
       text:'Auf der Seite für Anwohner stand bisher nicht deutlich genug, was mich an falschen oder unbelegten Warnungen stört. Jetzt gibt es dazu einen eigenen Abschnitt mit drei Beispielen und der Frage, was solche Meldungen auslösen können. Die Seite ist außerdem neu geordnet: Was du selbst tun kannst, steht jetzt am Ende.',
-      href:'/betroffenheit/#falschinformationen', action:'Beispiele und Belege', source:'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/111_2024_texte_infraschallkommunikation.pdf#page=40', cite:'Umweltbundesamt, TEXTE 111/2024, S. 38, 40 und 41' },
+      href:'/betroffenheit/#falschinformationen', action:'Beispiele und Belege', source:'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/111_2024_texte_infraschallkommunikation.pdf#page=40', cite:'Umweltbundesamt: Aufklärungskonzept zu Infraschall (2024), S. 38, 40 und 41' },
     { id:'autobahn-a43', kind:'Vor Ort', title:'An der A 43 laufen schon drei Windräder',
       text:'Warum nicht an der Autobahn bauen? Meine Antwort begann bisher mit dem Straßenrecht. Jetzt steht am Anfang, was es in Nottuln schon gibt und nach welchen Kriterien die Flächen ausgewählt wurden. Dazu habe ich gezählt, wie viele Windräder in NRW nah an einer Autobahn stehen.',
       href:'/faq/#standort', action:'Standorte an der Autobahn', source:sources.regionText+'#page=139', cite:'Regionalplan Münsterland 2025, textliche Festlegungen, S. 123 bis 126 (PDF-S. 139 bis 142)' },
