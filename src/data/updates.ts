@@ -67,6 +67,8 @@ export const sources = {
   darupVote: 'https://nottuln.blog/sitzungsbericht/rat-2026-12-15#top-7-7',
   court: 'https://www.bverwg.de/pm/2026/91',
   noise: 'https://doi.org/10.3390/ijerph23121496',
+  noiseField: 'https://www.umweltbundesamt.de/system/files/medien/479/publikationen/texte_69-2022_geraeuschwirkungen_bei_der_nutzung_von_windenergie_an_land.pdf',
+  windPotential: 'https://www.lanuv.nrw.de/fileadmin/lanuvpubl/3_fachberichte/Potenzialstudie-Windenergie-NRW.pdf',
   residents: 'https://eta-publications.lbl.gov/sites/default/files/hubner_et_al._2019_monitoring_annoyance_and_stress_effects_of_wind_turbines_on_nearby_residents.pdf',
   regionText: 'https://www.brms.nrw.de/system/files/media/document/file/32_rp-msl_1_textliche_festlegungen.pdf',
   windInfrasound: 'https://www.umweltbundesamt.de/system/files?file=medien/4031/publikationen/umid_01-2021-infraschall.pdf#page=8',
@@ -117,10 +119,10 @@ function issue(date:string, entries:Entry[]) {
 export const updates = [
   ...issue('2026-12-28', [
     { id:'autobahn-a43', kind:'Vor Ort', title:'An der A 43 laufen schon drei Windräder',
-      text:'Warum nicht an der Autobahn bauen? Meine Antwort begann bisher mit dem Straßenrecht. Jetzt steht am Anfang, was es in Nottuln schon gibt und nach welchen Kriterien die Flächen ausgewählt wurden.',
+      text:'Warum nicht an der Autobahn bauen? Meine Antwort begann bisher mit dem Straßenrecht. Jetzt steht am Anfang, was es in Nottuln schon gibt und nach welchen Kriterien die Flächen ausgewählt wurden. Dazu habe ich gezählt, wie viele Windräder in NRW nah an einer Autobahn stehen.',
       href:'/faq/#standort', action:'Standorte an der Autobahn', source:sources.regionText+'#page=139', cite:'Regionalplan Münsterland 2025, textliche Festlegungen, S. 123 bis 126 (PDF-S. 139 bis 142)' },
     { id:'belastung', kind:'Forschung', title:'Was kann Anwohner belasten?',
-      text:'Die Seite für Anwohner erklärte den Nocebo-Effekt ausführlich, die Belastung selbst aber kaum. Das habe ich ergänzt: wie viele Menschen sich in Befragungen stark belästigt fühlten und welche Rolle eine als fair erlebte Planung spielt.',
+      text:'Die Seite für Anwohner erklärte den Nocebo-Effekt ausführlich, die Belastung selbst aber kaum. Das habe ich ergänzt: wie viele Menschen sich in Befragungen stark belästigt fühlten und welche Rolle eine als fair erlebte Planung spielt. Eine Untersuchung an fünf deutschen Windparks zeigt, ab welchem Pegel die Belästigung deutlich zunimmt.',
       href:'/betroffenheit/#belastung', action:'Ergebnisse und Grenzen der Befragungen', source:sources.residents+'#page=7', cite:'Hübner und andere, Environment International 2019, PDF-S. 5 bis 9' },
   ]),
   ...issue('2026-12-21', [
