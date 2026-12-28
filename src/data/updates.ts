@@ -101,6 +101,7 @@ export const sources = {
   buergeng: 'https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng',
   plan: 'https://recht.nrw.de/lrgv/gesetz/01072026-landesplanungsgesetz-nordrhein-westfalen/',
   prices: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10990128/',
+  windCosts: 'https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/Energie/eeg-eb-wal-kostensituation-2024.pdf?__blob=publicationFile&v=12',
   rwiPaper: 'https://www.rwi-essen.de/fileadmin/press_import/media/content/pages/publikationen/ruhr-economic-papers/rep_18_791.pdf',
   heuer: 'https://www.rwi-essen.de/en/rwi/team/person/publications/detail/distance-and-intensity-effects-of-renewable-energy-8197',
 };
@@ -118,6 +119,9 @@ function issue(date:string, entries:Entry[]) {
 }
 export const updates = [
   ...issue('2026-12-28', [
+    { id:'hauswert-land', kind:'Forschung', title:'Alte Häuser und Häuser auf dem Land verlieren mehr',
+      text:'Beim Hauswert stand auf der Seite für Anwohner bisher nur der Durchschnitt von bis zu 7,1 Prozent. Dieselbe Studie nennt auf dem Land und bei alten Häusern höhere Abschläge. Das steht jetzt dabei. Bei den Versuchen zu Infraschall und WLAN habe ich ergänzt, was sie nicht zeigen können.',
+      href:'/betroffenheit/#falschinformationen', action:'Die Zahlen zum Hauswert', source:sources.rwiPaper+'#page=20', cite:'Frondel und andere, Ruhr Economic Papers 791 (2019), S. 15' },
     { id:'falschinformationen', kind:'Einordnung', title:'Wenn Falschinformationen Angst machen',
       text:'Auf der Seite für Anwohner stand bisher nicht deutlich genug, was mich an falschen oder unbelegten Warnungen stört. Jetzt gibt es dazu einen eigenen Abschnitt mit drei Beispielen und der Frage, was solche Meldungen auslösen können. Die Seite ist außerdem neu geordnet: Was du selbst tun kannst, steht jetzt am Ende.',
       href:'/betroffenheit/#falschinformationen', action:'Beispiele und Belege', source:'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/111_2024_texte_infraschallkommunikation.pdf#page=40', cite:'Umweltbundesamt, TEXTE 111/2024, S. 38, 40 und 41' },
@@ -192,7 +196,7 @@ export const updates = [
   ...issue('2026-12-18', [
     { id:'nocebo-australien', kind:'Korrektur', title:'Wann meldeten sich Anwohner in Australien?',
       text:'Auf der Startseite stand, Beschwerden seien erst nach Aktivitäten von Windkraftgegnern aufgetreten. Es gab auch frühere Meldungen. Die Studie erfasste, wann sich Menschen über Lärm oder gesundheitliche Probleme beschwerten, nicht wann ihre Symptome begannen.',
-      href:'/betroffenheit/#australien', action:'Die australische Untersuchung', source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3797792/', cite:'Chapman und andere (2013), Kurzfassung' },
+      href:'/betroffenheit/#australien', action:'Die australische Untersuchung', source:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3797792/', cite:'Chapman und andere (2013)' },
     { id:'vogelvergleich', kind:'Korrektur', title:'Wie viele Vögel sterben im Verkehr und an Windrädern?',
       text:'Auf der Startseite hatte ich 70 Millionen tote Vögel pro Jahr dem Straßenverkehr zugerechnet. Der NABU meint Straße und Bahn zusammen. Auch den Anteil von unter 0,1 Prozent für Windräder ziehe ich zurück. Die Schätzungen liefern keine Gesamtzahl aller Vogeltodesfälle.',
       href:'/#vogelvergleich', action:'Die Schätzungen vergleichen', source:sources.birdEstimates, cite:'NABU: Gefahren für Vögel, Abschnitte Verkehr und Windenergieanlagen' },
