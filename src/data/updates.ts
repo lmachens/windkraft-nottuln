@@ -67,6 +67,8 @@ export const sources = {
   darupVote: 'https://nottuln.blog/sitzungsbericht/rat-2026-12-15#top-7-7',
   court: 'https://www.bverwg.de/pm/2026/91',
   noise: 'https://doi.org/10.3390/ijerph23121496',
+  residents: 'https://eta-publications.lbl.gov/sites/default/files/hubner_et_al._2019_monitoring_annoyance_and_stress_effects_of_wind_turbines_on_nearby_residents.pdf',
+  regionText: 'https://www.brms.nrw.de/system/files/media/document/file/32_rp-msl_1_textliche_festlegungen.pdf',
   windInfrasound: 'https://www.umweltbundesamt.de/system/files?file=medien/4031/publikationen/umid_01-2021-infraschall.pdf#page=8',
   lowFrequency: 'https://doi.org/10.4103/nah.nah_117_26',
   e138: 'https://cdn.prod.website-files.com/64c38ca9b1a2e59bd5b7d64a/690223febf5928cab9c6635d_Datenblatt%20E-138%20EP3.pdf#page=2',
@@ -113,6 +115,14 @@ function issue(date:string, entries:Entry[]) {
   return entries.map(item => ({...item, date}));
 }
 export const updates = [
+  ...issue('2026-12-28', [
+    { id:'autobahn-a43', kind:'Vor Ort', title:'An der A 43 laufen schon drei Windräder',
+      text:'Warum nicht an der Autobahn bauen? Meine Antwort begann bisher mit dem Straßenrecht. Jetzt steht am Anfang, was es in Nottuln schon gibt und nach welchen Kriterien die Flächen ausgewählt wurden.',
+      href:'/faq/#standort', action:'Standorte an der Autobahn', source:sources.regionText+'#page=139', cite:'Regionalplan Münsterland 2025, textliche Festlegungen, S. 123 bis 126 (PDF-S. 139 bis 142)' },
+    { id:'belastung', kind:'Forschung', title:'Was kann Anwohner belasten?',
+      text:'Die Seite für Anwohner erklärte den Nocebo-Effekt ausführlich, die Belastung selbst aber kaum. Das habe ich ergänzt: wie viele Menschen sich in Befragungen stark belästigt fühlten und welche Rolle eine als fair erlebte Planung spielt.',
+      href:'/betroffenheit/#belastung', action:'Ergebnisse und Grenzen der Befragungen', source:sources.residents+'#page=7', cite:'Hübner und andere, Environment International 2019, PDF-S. 5 bis 9' },
+  ]),
   ...issue('2026-12-21', [
     { id:'eeg-2027', kind:'Recht', title:'Was ändert das neue EEG für Gemeinden und Betreiber?',
       text:'Der Bundesrat hat das Gesetz am 18. Dezember passieren lassen. Betreiber dürfen Gemeinden künftig 0,3 statt 0,2 Cent je Kilowattstunde anbieten. Neue geförderte Windräder sollen bei hohen Strompreisen einen Teil der Einnahmen abgeben.',
