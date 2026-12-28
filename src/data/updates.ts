@@ -120,12 +120,12 @@ export const updates = [
   ...issue('2026-12-28', [
     { id:'falschinformationen', kind:'Einordnung', title:'Wenn Falschinformationen Angst machen',
       text:'Auf der Seite für Anwohner stand bisher nicht deutlich genug, was mich an falschen oder unbelegten Warnungen stört. Jetzt gibt es dazu einen eigenen Abschnitt mit drei Beispielen und der Frage, was solche Meldungen auslösen können. Die Seite ist außerdem neu geordnet: Was du selbst tun kannst, steht jetzt am Ende.',
-      href:'/betroffenheit/#falschinformationen', action:'Beispiele und Belege', source:'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/111_2024_texte_infraschallkommunikation.pdf#page=40', cite:'Umweltbundesamt, TEXTE 111/2024, S. 36, 40 und 41' },
+      href:'/betroffenheit/#falschinformationen', action:'Beispiele und Belege', source:'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/111_2024_texte_infraschallkommunikation.pdf#page=40', cite:'Umweltbundesamt, TEXTE 111/2024, S. 38, 40 und 41' },
     { id:'autobahn-a43', kind:'Vor Ort', title:'An der A 43 laufen schon drei Windräder',
       text:'Warum nicht an der Autobahn bauen? Meine Antwort begann bisher mit dem Straßenrecht. Jetzt steht am Anfang, was es in Nottuln schon gibt und nach welchen Kriterien die Flächen ausgewählt wurden. Dazu habe ich gezählt, wie viele Windräder in NRW nah an einer Autobahn stehen.',
       href:'/faq/#standort', action:'Standorte an der Autobahn', source:sources.regionText+'#page=139', cite:'Regionalplan Münsterland 2025, textliche Festlegungen, S. 123 bis 126 (PDF-S. 139 bis 142)' },
     { id:'belastung', kind:'Forschung', title:'Was kann Anwohner belasten?',
-      text:'Die Seite für Anwohner erklärte den Nocebo-Effekt ausführlich, die Belastung selbst aber kaum. Das habe ich ergänzt: wie viele Menschen sich in Befragungen stark belästigt fühlten und welche Rolle eine als fair erlebte Planung spielt. Eine Untersuchung an fünf deutschen Windparks zeigt, ab welchem Pegel die Belästigung deutlich zunimmt.',
+      text:'Die Seite für Anwohner erklärte den Nocebo-Effekt ausführlich, die Belastung selbst aber kaum. Das habe ich ergänzt: wie viele Menschen sich in Befragungen stark belästigt fühlten und welche Rolle eine als fair erlebte Planung spielt. Dazu kommt eine Untersuchung an fünf deutschen Windparks, die Belästigung und berechneten Schallpegel vergleicht.',
       href:'/betroffenheit/#belastung', action:'Ergebnisse und Grenzen der Befragungen', source:sources.residents+'#page=7', cite:'Hübner und andere, Environment International 2019, PDF-S. 5 bis 9' },
   ]),
   ...issue('2026-12-21', [
