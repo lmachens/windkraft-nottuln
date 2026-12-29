@@ -125,6 +125,9 @@ export const updates = [
     { id:'jeder-euro', kind:'Korrektur', title:'„Jeder Euro bleibt in der Region“ war falsch',
       text:'Dieser Satz stand bis zum 30. April 2026 auf der Startseite. Ich hatte ihn damals geändert, aber hier nicht vermerkt. Schulte zitiert ihn in einem Video vom August und kritisiert ihn zu Recht.',
       href:'/dokumentation/faktencheck-prof-schulte.html#claim29', action:'Was daran falsch war', source:'https://www.youtube.com/watch?v=bwHrzIwdgAk&t=427s', cite:'CumTempore, Video 08, Teil 1, ab 07:07' },
+    { id:'stillstand-tage', kind:'Einordnung', title:'Wie lange stehen Windräder still?',
+      text:'Schulte sprach in Nottuln von etwa 60 Tagen Stillstand im Jahr. Bisher fehlte dazu ein Vergleich. Betreiberdaten für sieben Windräder ergeben zusammengerechnet 29 bis 90 Tage. Ganze Tage am Stück belegen sie nicht.',
+      href:'/dokumentation/faktencheck-schulte-vortrag-nottuln.html#claim10', action:'Zahlen, auch aus dem Münsterland', source:'https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/58_2025_cc.pdf#page=40', cite:'Umweltbundesamt, Fachbericht Windenergie (2025), S. 39 und 40' },
   ]),
   ...issue('2026-12-28', [
     { id:'hauswert-land', kind:'Forschung', title:'Alte Häuser und Häuser auf dem Land verlieren mehr',
