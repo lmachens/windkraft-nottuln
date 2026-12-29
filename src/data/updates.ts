@@ -118,6 +118,14 @@ function issue(date:string, entries:Entry[]) {
   return entries.map(item => ({...item, date}));
 }
 export const updates = [
+  ...issue('2026-12-29', [
+    { id:'schulte-neue-videos', kind:'Faktencheck', title:'Vier neue Videos von Andreas Schulte geprüft',
+      text:'Wurden alle Ziele der Energiewende verfehlt? Kostet das EEG jeden Bürger 200 Euro im Jahr, während 11 Euro zurückkommen? Dreizehn Punkte sind neu. Zwei Aussagen von Schulte sind im Kern belegt, eine davon betrifft diese Website.',
+      href:'/dokumentation/faktencheck-prof-schulte.html#claim36', action:'Welche Ziele erreicht wurden', source:'https://www.umweltbundesamt.de/presse/pressemitteilungen/finale-klimabilanz-2020-emissionen-sanken-um-41', cite:'Umweltbundesamt, Klimabilanz 2020' },
+    { id:'jeder-euro', kind:'Korrektur', title:'„Jeder Euro bleibt in der Region“ war falsch',
+      text:'Dieser Satz stand bis zum 30. April 2026 auf der Startseite. Ich hatte ihn damals geändert, aber hier nicht vermerkt. Schulte zitiert ihn in einem Video vom August und kritisiert ihn zu Recht.',
+      href:'/dokumentation/faktencheck-prof-schulte.html#claim29', action:'Was daran falsch war', source:'https://www.youtube.com/watch?v=bwHrzIwdgAk&t=427s', cite:'CumTempore, Video 08, Teil 1, ab 07:07' },
+  ]),
   ...issue('2026-12-28', [
     { id:'hauswert-land', kind:'Forschung', title:'Alte Häuser und Häuser auf dem Land verlieren mehr',
       text:'Beim Hauswert stand auf der Seite für Anwohner bisher nur der Durchschnitt von bis zu 7,1 Prozent. Dieselbe Studie nennt auf dem Land und bei alten Häusern höhere Abschläge. Das steht jetzt dabei. Bei den Versuchen zu Infraschall und WLAN habe ich ergänzt, was sie nicht zeigen können.',
