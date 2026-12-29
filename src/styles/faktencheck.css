@@ -78,7 +78,7 @@
   .bewertung-orange { color: #ffbd8b; }
   .content tr:hover td { background: var(--color-primary-light); }
 }
-.source { font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-border); line-height: 1.6; }
+.source { display: block; font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-border); line-height: 1.6; }
 .source a { color: var(--color-primary); }
 
 
