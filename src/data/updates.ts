@@ -97,6 +97,11 @@ export const sources = {
   rewert: 'https://www.iwes.fraunhofer.de/de/forschungsprojekte/aktuelle-projekte/rewert.html',
   tax: 'https://www.gesetze-im-internet.de/gewstg/__29.html',
   eeg: 'https://www.gesetze-im-internet.de/eeg_2014/__6.html',
+  eegGazette: 'https://www.recht.bund.de/bgbl/1/2026/426/regelungstext.pdf?__blob=publicationFile&v=1#page=65',
+  eegTransition: 'https://www.gesetze-im-internet.de/eeg_2014/__100.html',
+  eegApproval: 'https://www.gesetze-im-internet.de/eeg_2014/__104.html',
+  eegContribution: 'https://www.gesetze-im-internet.de/eeg_2014/__21d.html',
+  windFeb27: 'https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/01022027/artikel.html',
   eeg2027: 'https://www.bundesrat.de/drs.html?id=735-26',
   buergeng: 'https://recht.nrw.de/lrgv/gesetz/22052026-buergerenergiegesetz-nrw-buergeng',
   plan: 'https://recht.nrw.de/lrgv/gesetz/01072026-landesplanungsgesetz-nordrhein-westfalen/',
@@ -118,6 +123,17 @@ function issue(date:string, entries:Entry[]) {
   return entries.map(item => ({...item, date}));
 }
 export const updates = [
+  ...issue('2027-01-01', [
+    { id:'stockum-antrag-2027', kind:'Vor Ort', title:'Stockum: Stadtwerke erwarten den Antrag Anfang 2027',
+      text:'Bisher nannten sie 2026. Die Stadtwerke stellen nach eigener Angabe die Unterlagen für sechs Windräder zusammen. Das bestätigt keinen Antragseingang beim Kreis.',
+      href:'/stockum/#antrag', action:'Den Zeitplan nachlesen', source:sources.project, cite:'Stadtwerke Münster, Projektseite abgerufen am 1. Januar 2027' },
+    { id:'stockum-gemeinde', kind:'Faktencheck', title:'Wann bekäme Nottuln 100.000 Euro im Jahr?',
+      text:'Die Stadtwerke nennen für Stockum 0,2 Cent je erzeugter Kilowattstunde. Damit rechne ich ihr Beispiel nach. Die neue gesetzliche Obergrenze von 0,3 Cent ist keine Zusage.',
+      href:'/faktenchecks/stockum-gemeinde/', action:'Die beiden Rechnungen vergleichen', source:sources.project, cite:'Stadtwerke Münster, Abschnitt „Wie kann ich mich beteiligen?“' },
+    { id:'eeg-in-kraft', kind:'Recht', title:'EEG 2027: Was gilt schon, was braucht noch eine Genehmigung?',
+      text:'Die freiwillige Gemeindebeteiligung ist seit Januar neu geregelt. Für die Förderung zählt die EU-Genehmigung, für eine Pachtgrenze zusätzlich eine Verordnung. Auch die Beispiele zu Strompreis und Erstattung sind aktualisiert.',
+      href:'/gesetze/#eeg-2027', action:'Die Regeln auseinanderhalten', source:sources.eegGazette, cite:'Bundesgesetzblatt 2026 I Nr. 426, Art. 9, S. 65' },
+  ]),
   ...issue('2026-12-29', [
     { id:'schulte-neue-videos', kind:'Faktencheck', title:'Vier neue Videos von Andreas Schulte geprüft',
       text:'Wurden alle Ziele der Energiewende verfehlt? Kostet das EEG jeden Bürger 200 Euro im Jahr, während 11 Euro zurückkommen? Fünfzehn Punkte sind neu. Zwei Aussagen von Schulte sind im Kern belegt, eine davon betrifft diese Website.',

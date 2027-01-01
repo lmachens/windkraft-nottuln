@@ -7,7 +7,7 @@ const total = 10_000_000 * .002;
 ---
 <fieldset class="scene share" id="gemeindeanteil" data-no-terms>
   <legend>Wann bekommt die Nachbargemeinde Geld?</legend>
-  <p>Ein Beispiel mit zwei erfundenen Gemeinden. Ein Windrad steht in A. Der Betreiber bietet für 10 Millionen anrechenbare Kilowattstunden im Jahr je 0,2 Cent an (<a href="/gesetze/#eeg-2027">ab 2027 sollen bis zu 0,3 Cent erlaubt sein</a>). Das sind <strong>20.000 Euro im Jahr</strong>. Was ändert sich, wenn der Turm näher an B steht?</p>
+  <p>Ein Beispiel mit zwei erfundenen Gemeinden. Ein Windrad steht in A. Der Betreiber bietet für 10 Millionen tatsächlich erzeugte Kilowattstunden im Jahr je 0,2 Cent an, wie auf der <a href={sources.project}>Projektseite für Stockum</a>. Er schöpft die <a href="/gesetze/#eeg6">erlaubten 0,3 Cent</a> also nicht aus. Das sind <strong>20.000 Euro im Jahr</strong>. Was ändert sich, wenn der Turm näher an B steht?</p>
   <div class="switch">
     {locations.map((text,i)=><label><input type="radio" name="standort" value={i} checked={i===0}/>{text}</label>)}
   </div>

@@ -8,6 +8,18 @@ export const checkUrl = (id: string) => `/faktenchecks/${id}/`;
 // Keep IDs for old fragment links as well as for the individual pages.
 export const debatte = [
   {
+    id: 'stockum-gemeinde', medium: 'Projektseite der Stadtwerke', reviewed: '2027-01-01',
+    keywords: 'Gemeindebeteiligung Stockum sechsstelliger Betrag EEG Stromerzeugung Haushalte',
+    question: 'Bringt Stockum Nottuln mindestens 100.000 Euro im Jahr?',
+    finding: 'Bei 0,2 Cent müssten 50 Millionen kWh auf Nottuln entfallen',
+    answer: 'Das ist rechnerisch möglich. Wie viel Nottuln bekäme, hängt vom Ertrag der einzelnen Windräder und vom Flächenanteil der Gemeinde rund um jeden Turm ab.',
+    origin: 'Die Stadtwerke Münster nennen für Stockum 0,2 Cent je erzeugter Kilowattstunde und schreiben: „Allein für Nottuln wäre das pro Jahr ein sechsstelliger Betrag.“',
+    reference: 'Stadtwerke Münster, „Wie kann ich mich beteiligen?“, abgerufen am 1. Januar 2027',
+    original: sources.project,
+    proof: [[sources.project,'Stadtwerke Münster: sechs Windräder und rund 30.000 Haushalte'],[sources.eeg,'§ 6 Abs. 2 EEG: Gesamtbetrag und Verteilung nach Flächenanteilen']],
+    more: ['/stockum/#versprechen','Was sich mit 0,3 Cent ändern würde'],
+  },
+  {
     id: 'muenster-flaechen', medium: 'UBG Nottuln und Stadtwerke Münster', reviewed: '2026-12-21',
     keywords: 'Weihnachtswunder Platz Windräder Flächenpotenzial Gerhard Joksch Nienberge Rüschhaus Handorf Wolbeck Hiltrup IFM',
     question: 'Hatte Münster wirklich kaum noch Platz für Windräder?',
@@ -171,7 +183,7 @@ export const debatte = [
     more: ['/technik/#lebenszyklus','Was zur Umweltbilanz eines Windrads gehört'],
   },
   {
-    id: 'festpreis', medium: 'Facebook', reviewed: '2026-12-21',
+    id: 'festpreis', medium: 'Facebook', reviewed: '2027-01-01',
     keywords: 'Marktprämie Direktvermarktung Einspeisevergütung Börsenpreis Festpreis EEG',
     question: '20 Jahre lang ein fester Preis für Windstrom?',
     finding: 'Förderdauer und Verkaufspreis verwechselt',
@@ -179,7 +191,7 @@ export const debatte = [
     origin: 'Auf der Facebook-Seite von Gegenwind Nottuln wurde ein Beitrag aus der Gruppe Gegenwind Erzgebirge geteilt. Darin ist von der „garantierten Abnahme zu festen Preisen über 20 Jahre“ die Rede. Der Text spricht auch negative Börsenpreise an. Hier geht es um die Festpreis-Aussage für große neue Windräder.',
     reference: 'Geteilter Beitrag „Die Wahrheit über das ‚Geschäftsmodell‘ Windkraft“, Datumsanzeige 10. Januar ohne Jahreszahl',
     original: 'https://www.facebook.com/permalink.php?story_fbid=pfbid02Tuk4yZfF9BuvSut549yn2Kem3joCcsjbdnbJDYwa8vyHKmmogfkv377k9vp91oNel&id=61580415275018',
-    proof: [[eeg+'__25.html','§ 25 EEG: Beginn und Dauer der Förderung'],[eeg+'__11.html','§ 11 EEG: physikalische und kaufmännische Abnahme'],[eeg+'__20.html','§ 20 EEG: Voraussetzungen der Marktprämie'],[eeg+'__21.html','§ 21 EEG: Wann gibt es stattdessen eine Einspeisevergütung?'],[eeg+'anlage_1.html','Anlage 1 EEG: Zeiträume und Berechnung nach Nr. 2 und 4'],[eeg+'__51.html','§ 51 EEG: Negative Preise und Ausnahmen']],
+    proof: [[eeg+'__25.html','§ 25 EEG: Beginn und Dauer der Förderung'],[eeg+'__11.html','§ 11 EEG: physikalische und kaufmännische Abnahme'],[eeg+'__20.html','§ 20 EEG: Voraussetzungen der Marktprämie'],[eeg+'__21.html','§ 21 EEG: Wann gibt es stattdessen eine Einspeisevergütung?'],[eeg+'anlage_1.html','Anlage 1 EEG: Marktprämie und Refinanzierungsbeitrag nach Nr. 2 bis 4'],[sources.eegContribution,'§ 21d EEG: Wann der Betreiber zahlt'],[sources.eegApproval,'§ 104 EEG: Genehmigungsvorbehalt'],[eeg+'__51.html','§ 51 EEG: Negative Preise und Ausnahmen']],
     more: ['/faq/#eeg-verguetung','Wann es für eine Abschaltung einen Ausgleich gibt'],
   },
   {
