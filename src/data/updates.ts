@@ -1,5 +1,12 @@
 // An event date is not a publication or review date. Keep the primary evidence with each change.
 export const sources = {
+  bhkg: 'https://recht.nrw.de/lrgv/gesetz/24122026-gesetz-ueber-den-brandschutz-die-hilfeleistung-und-den-katastrophenschutz/',
+  brandschutzplan: 'https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=67646&type=do',
+  brandschutzRat: 'https://www.nottuln.de/sessionnet/sessionnetbi/getfile.php?id=68045&type=do',
+  feuerwehrSatzung: 'https://www.nottuln.de/fileadmin/media/PDF/Ortsrecht/5-8_Satzung_ueber_die_Erhebung_von_Kostenersatz_und_Entgelte_in_der_Gemeinde_Nottuln_bei_Einsaetzen_der_Feuerwehr.pdf',
+  feuerwehrPaderborn: 'https://www.kreis-paderborn.de/kreis_paderborn-wAssets/docs/66-umweltamt/veroeffentlichungen/veroeffentlichungen-immissionsschutz/bekanntmachungen-21a-9-bimschv/41777-24-rentec-Weine-GmbH-Co.-KG.pdf#page=13',
+  feuerwehrBw: 'https://www.landtag-bw.de/resource/blob/253976/afe7f558e1f3a935f10b50dc5ffd5401/17_0507_D.pdf',
+  feuerwehrNds: 'https://www.landtag-niedersachsen.de/drucksachen/drucksachen_19_10000/08501-09000/19-08848.pdf',
   pfasHealth: 'https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_deutsch/gekommen-um-zu-bleiben-per-und-polyfluorierte-alkylsubstanzen-pfas-in-lebensmitteln-und-der-umwelt.pdf#page=8',
   pfasIntake: 'https://www.efsa.europa.eu/en/topics/per-and-polyfluoroalkyl-substances-pfas',
   energyImports: 'https://ag-energiebilanzen.de/wp-content/uploads/AGEB_Jahresbericht2025_20260828_dt.pdf#page=12',
@@ -123,6 +130,11 @@ function issue(date:string, entries:Entry[]) {
   return entries.map(item => ({...item, date}));
 }
 export const updates = [
+  ...issue('2027-01-02', [
+    { id:'feuerwehr-kosten', kind:'Vor Ort', title:'Wer bezahlt die Feuerwehr, wenn ein Windrad brennt?',
+      text:'Eine Leserfrage zu Stockum. Feuerwehr und Ausbildung zahlt die öffentliche Hand, den Brandschutz am Windrad der Betreiber. Im Nottulner Brandschutzbedarfsplan kommen Windräder nicht vor.',
+      href:'/faq/#feuerwehr', action:'Wer was bezahlt', source:sources.brandschutzplan+'#page=19', cite:'Gemeinde Nottuln, Brandschutzbedarfsplan vom 7. November 2025, S. 19 bis 25' },
+  ]),
   ...issue('2027-01-01', [
     { id:'stockum-antrag-2027', kind:'Vor Ort', title:'Stockum: Stadtwerke erwarten den Antrag Anfang 2027',
       text:'Bisher nannten sie 2026. Die Stadtwerke stellen nach eigener Angabe die Unterlagen für sechs Windräder zusammen. Das bestätigt keinen Antragseingang beim Kreis.',
