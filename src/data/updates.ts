@@ -7,6 +7,15 @@ export const sources = {
   feuerwehrPaderborn: 'https://www.kreis-paderborn.de/kreis_paderborn-wAssets/docs/66-umweltamt/veroeffentlichungen/veroeffentlichungen-immissionsschutz/bekanntmachungen-21a-9-bimschv/41777-24-rentec-Weine-GmbH-Co.-KG.pdf#page=13',
   feuerwehrBw: 'https://www.landtag-bw.de/resource/blob/253976/afe7f558e1f3a935f10b50dc5ffd5401/17_0507_D.pdf',
   feuerwehrNds: 'https://www.landtag-niedersachsen.de/drucksachen/drucksachen_19_10000/08501-09000/19-08848.pdf',
+  feuerwehrDuelmen: 'https://www.feuerwehr-duelmen.de/index.php?option=com_content&view=category&layout=blog&id=43&Itemid=107&limitstart=16',
+  brandHessen: 'https://www.buergerforum-energiewende-hessen.de/bfeh/giessen_06_06_2018/Faktenpapier_Sicherheit_Windenergieanlagen_2018.pdf#page=14',
+  brandBr: 'https://www.br.de/nachrichten/bayern/faktenfuchs-kein-klima-gau-durch-windrad-brand-in-kitzingen,VMorT3u',
+  brandWald: 'https://www.br.de/nachrichten/wissen/wenn-ein-windrad-im-wald-brennt-so-selten-so-gefaehrlich,UmfAKhh',
+  brandAuto: 'https://www.gdv.de/gdv/themen/mobilitaet/dossier-elektromobilitaet/e-autos-elektroauto-braende-statistik-182792',
+  brandAutoQuote: 'https://www.gdv.de/gdv/medien/medieninformationen/an-silvester-brennen-jedes-jahr-rund-1-000-autos-222930',
+  brandDestatis: 'https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Transport-Verkehr/Unternehmen-Infrastruktur-Fahrzeugbestand/Tabellen/fahrzeugbestand.html',
+  brandWelt: 'https://publications.iafss.org/publications/fss/11/983/view/fss_11-983.pdf#page=4',
+  brandVfdb: 'https://www.vfdb.de/media/doc/technischeberichte/TB_04_01_Leitfaden_IngMethoden_4Auflage_2020-03-26.pdf#page=368',
   pfasHealth: 'https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_deutsch/gekommen-um-zu-bleiben-per-und-polyfluorierte-alkylsubstanzen-pfas-in-lebensmitteln-und-der-umwelt.pdf#page=8',
   pfasIntake: 'https://www.efsa.europa.eu/en/topics/per-and-polyfluoroalkyl-substances-pfas',
   energyImports: 'https://ag-energiebilanzen.de/wp-content/uploads/AGEB_Jahresbericht2025_20260828_dt.pdf#page=12',
@@ -131,6 +140,9 @@ function issue(date:string, entries:Entry[]) {
 }
 export const updates = [
   ...issue('2027-01-02', [
+    { id:'brandrisiko', kind:'Einordnung', title:'Wie oft brennt ein Windrad?',
+      text:'In Deutschland werden im Jahr ungefähr 3 Brände je 10.000 Windräder bekannt, es können mehr sein. Dazu Zahlen für Autos, Wohnen und Industrie und was der Vergleich nicht hergibt.',
+      href:'/faq/#brand', action:'Zum Vergleich', source:sources.brandHessen, cite:'Bürgerforum Energiewende Hessen, Faktenpapier 2018, S. 14' },
     { id:'feuerwehr-kosten', kind:'Vor Ort', title:'Wer bezahlt die Feuerwehr, wenn ein Windrad brennt?',
       text:'Eine Leserfrage zu Stockum. Feuerwehr und Ausbildung zahlt die öffentliche Hand, den Brandschutz am Windrad der Betreiber. Im Nottulner Brandschutzbedarfsplan kommen Windräder nicht vor.',
       href:'/faq/#feuerwehr', action:'Wer was bezahlt', source:sources.brandschutzplan+'#page=19', cite:'Gemeinde Nottuln, Brandschutzbedarfsplan vom 7. November 2025, S. 19 bis 25' },
